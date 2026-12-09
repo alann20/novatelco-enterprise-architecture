@@ -300,7 +300,7 @@ y generar valor sostenible mediante la convergencia entre negocio y tecnología.
 
 10. **Continuous Innovation & Evolution:** La arquitectura debe evolucionar continuamente mediante experimentación, adopción controlada de nuevas tecnologías, modernización progresiva y mejora continua, evitando dependencias tecnológicas que limiten la innovación y competitividad.
 
-> No estamos modernizando aplicaciones. Estamos rediseñando la capacidad de NovaTelco para competir, innovar y operar en una economía digital.
+> No me limito a modernizar aplicaciones; diseño y transformo las capacidades empresariales de NovaTelco para fortalecer su competitividad, acelerar la innovación y evolucionar su modelo operativo en una economía digital.
 
 ---
 
@@ -337,6 +337,7 @@ Su modelo actual presenta características propias de una operadora tradicional:
 La arquitectura objetivo propone un modelo operativo basado en capacidades digitales y componentes reutilizables.
 
 ### Modelo de negocio objetivo
+El modelo de negocio objetivo de NovaTelco se estructura en cinco segmentos estratégicos que permiten diversificar sus fuentes de ingresos, fortalecer su posicionamiento competitivo y evolucionar hacia un ecosistema digital integrado. **En B2C, prioriza experiencias digitales personalizadas mediante telefonía móvil, banda ancha, entretenimiento y servicios digitales; en B2B, ofrece conectividad empresarial inteligente a través de SD-WAN, VPN, conectividad dedicada, IoT y Cloud Connectivity**. El segmento B2B2X impulsa la creación de nuevos ecosistemas de servicios mediante Network-as-a-Service, APIs de red, Network Slicing y plataformas para partners. Por su parte, Wholesale monetiza la infraestructura y capacidad de red a través de roaming, interconexión y acceso mayorista; mientras que Digital Services amplía las oportunidades de negocio mediante servicios de identidad digital, analítica, ciberseguridad e inteligencia artificial. Esta evolución posiciona a NovaTelco como un habilitador de servicios digitales, más allá de su función tradicional como proveedor de conectividad.
 
 | Segmento | Propuesta de valor | Servicios |
 |---|---|---|
@@ -345,8 +346,12 @@ La arquitectura objetivo propone un modelo operativo basado en capacidades digit
 | B2B2X | Ecosistema de servicios digitales | Network-as-a-Service, APIs de red, Network Slicing, plataformas para partners |
 | Wholesale | Comercialización de infraestructura y capacidad | Roaming, interconexión, acceso mayorista |
 | Digital Services | Monetización de capacidades tecnológicas | Identidad, analítica, seguridad y servicios basados en IA |
+| Cloud & Edge Services | Infraestructura distribuida y procesamiento de baja latencia. | Edge Computing, Cloud Hosting, Colocation, Multi-Cloud Connectivity e Infraestructura como Servicio (IaaS). |
+| IoT & Connected Solutions| Digitalización y conectividad inteligente de activos y operaciones. | IoT Industrial, Smart Cities, Smart Logistics, telemetría, gestión de dispositivos y conectividad M2M.|
+| Network Intelligence & Automation | Redes autónomas, optimizadas y orientadas a datos. | AIOps, Autonomous Networks, Network Analytics, mantenimiento predictivo, automatización OSS/BSS y optimización de red.|
 
 ## 1.2 Objetivos estratégicos y KPIs
+**NovaTelco establece un conjunto de objetivos estratégicos orientados a mejorar su eficiencia operativa, fortalecer la experiencia del cliente, acelerar la innovación y diversificar sus fuentes de ingresos.** El programa de transformación plantea, en un horizonte de 24 meses, reducir el OPEX en un 20%, incrementar el NPS de 30 a 50 puntos, disminuir el Time-to-Market de 120 a 30 días y aumentar el ARPU en un 12%. Asimismo, busca elevar la disponibilidad de los servicios críticos del 99.90% al 99.99%, incrementar la automatización operativa del 20% al 70%, modernizar el 80% de los componentes de aplicaciones mediante arquitecturas desacopladas y reducir los incidentes recurrentes en un 40%. Estos indicadores representan metas ilustrativas que deberán contrastarse y validarse contra las líneas base financieras y operativas de NovaTelco para establecer compromisos realistas, medibles y alineados con la estrategia empresarial.
 
 Los siguientes valores son objetivos ilustrativos para el programa de transformación. Deberán validarse contra la línea base financiera y operativa de NovaTelco.
 
@@ -363,6 +368,8 @@ Los siguientes valores son objetivos ilustrativos para el programa de transforma
 
 ### Relación entre estrategia y arquitectura
 
+La arquitectura empresarial de NovaTelco establece una conexión directa entre los objetivos estratégicos del negocio, las capacidades que habilitan su cumplimiento y las soluciones tecnológicas que permiten materializarlos. **Para reducir el OPEX, se impulsa la capacidad de operaciones autónomas mediante AIOps, automatización y modelos Closed-Loop; para mejorar la experiencia del cliente y el NPS, se fortalece la gestión omnicanal mediante CRM, inteligencia artificial y Customer 360.** La aceleración del Time-to-Market se habilita a través de capacidades de gestión de productos digitales, apoyadas en estándares TM Forum como TMF620, TMF622 y ODA, mientras que el incremento del ARPU se aborda mediante estrategias de monetización de productos, billing convergente y personalización de ofertas. La monetización de infraestructura se desarrolla mediante modelos Network-as-a-Service, Network APIs, 5G Slicing y MEF LSO; finalmente, la disponibilidad , confiabilidad de los servicios se fortalecen con observabilidad, AIOps y mecanismos de autorrecuperación (Self-Healing). Esta trazabilidad permite asegurar que cada inversión tecnológica responda a una necesidad empresarial y contribuya a resultados medibles.
+
 | Objetivo empresarial | Capacidad habilitadora | Solución arquitectónica |
 |---|---|---|
 | Reducir OPEX | Autonomous Operations | AIOps, automatización, Closed-Loop |
@@ -374,9 +381,10 @@ Los siguientes valores son objetivos ilustrativos para el programa de transforma
 
 ## 1.3 Mapeo de procesos empresariales: TM Forum eTOM
 
-Se adopta el Business Process Framework de TM Forum como referencia para estructurar los procesos operativos y administrativos.
+Para estructurar y estandarizar los procesos empresariales de NovaTelco, se adopta el **Business Process Framework (eTOM) de TM Forum como modelo de referencia**, proporcionando una visión integral de las actividades estratégicas, operativas y administrativas de la organización. Este modelo permite organizar los procesos en tres grandes dominios: **Strategy, Infrastructure & Product (SIP)**, responsable de definir la estrategia empresarial, desarrollar la infraestructura y gestionar el ciclo de vida de los productos; **Operations**, enfocado en la ejecución de los procesos de aprovisionamiento (Fulfillment), aseguramiento de la calidad , continuidad de los servicios (Assurance) y facturación (Billing);  **Enterprise Management**, orientado a la gestión corporativa mediante capacidades de finanzas, recursos humanos, riesgos, seguridad y gobierno. Su adopción establece un lenguaje común entre las áreas de negocio y tecnología, facilita la identificación de capacidades, reduce la fragmentación operativa y proporciona una base para evolucionar hacia un modelo de operación integrado, automatizado y alineado con la arquitectura objetivo de NovaTelco.
 
 ### Dominios de alto nivel
+El modelo TM Forum eTOM estructura los procesos empresariales de NovaTelco en tres dominios de alto nivel: **Strategy, Infrastructure & Product (SIP)**, responsable de definir la estrategia, desarrollar la infraestructura y gestionar el ciclo de vida de productos y servicios mediante capacidades como Product Strategy, Resource Development y Product Lifecycle; **Operations**, enfocado en gestionar el ciclo de vida operativo a través de procesos de aprovisionamiento *(Fulfillment)*, aseguramiento y continuidad del servicio (Assurance) y facturación *(Billing)*;  **Enterprise Management**, orientado a la gestión integral de la organización mediante capacidades de finanzas *(Finance)*, recursos humanos (HR), gestión de riesgos *(Risk)*, seguridad *(Security)* y gobierno *(Governance)*. Esta estructura proporciona un marco común para alinear los procesos de negocio, facilitar la integración entre áreas y evolucionar hacia un modelo operativo estandarizado, eficiente y automatizado.
 
 | Dominio eTOM | Responsabilidad | Capacidades principales |
 |---|---|---|
@@ -386,56 +394,110 @@ Se adopta el Business Process Framework de TM Forum como referencia para estruct
 
 ### Descomposición de procesos
 
-**A. Strategy, Infrastructure & Product**
+La **descomposición de procesos de NovaTelco toma como referencia el modelo TM Forum eTOM, organizando las actividades empresariales en tres dominios** que conectan la estrategia, el desarrollo de productos e infraestructura, la operación de servicios y la gestión corporativa. Esta estructura permite identificar responsabilidades, establecer relaciones entre procesos y capacidades, reducir duplicidades y definir oportunidades de integración, automatización y optimización dentro de la arquitectura empresarial objetivo.
 
-- Product Lifecycle Management.
-- Product Portfolio Management.
-- Infrastructure Lifecycle Management.
-- Service Development.
-- Resource Development.
-- Enterprise Architecture Planning.
 
-**B. Operations**
-
-- Customer Relationship Management.
-- Order Handling.
-- Service Configuration and Activation.
-- Resource Provisioning.
-- Service Assurance.
-- Resource Trouble Management.
-- Usage and Billing Management.
-- Customer Problem Management.
-
-**C. Enterprise Management**
-
-- Financial Management.
-- Human Resource Management.
-- Enterprise Risk Management.
-- Security Management.
-- Regulatory Compliance.
-- Supplier and Partner Management.
-- Enterprise Governance.
+| Dominio | Procesos empresariales | Responsabilidades principales |
+|---|---|---|
+| **A. Strategy, Infrastructure & Product** | Product Lifecycle Management | Gestionar el ciclo de vida de productos y servicios. |
+| **A. Strategy, Infrastructure & Product** | Product Portfolio Management | Administrar el portafolio y la evolución de productos. |
+| **A. Strategy, Infrastructure & Product** | Infrastructure Lifecycle Management | Planificar y gestionar el ciclo de vida de la infraestructura. |
+| **A. Strategy, Infrastructure & Product** | Service Development | Diseñar y desarrollar nuevos servicios. |
+| **A. Strategy, Infrastructure & Product** | Resource Development | Desarrollar y evolucionar los recursos tecnológicos y de red. |
+| **A. Strategy, Infrastructure & Product** | Enterprise Architecture Planning | Definir arquitecturas objetivo, principios y roadmaps empresariales. |
+| **B. Operations** | Customer Relationship Management | Gestionar las relaciones y la interacción con clientes. |
+| **B. Operations** | Order Handling | Administrar y procesar las órdenes de productos y servicios. |
+| **B. Operations** | Service Configuration and Activation | Configurar y activar los servicios contratados. |
+| **B. Operations** | Resource Provisioning | Asignar y habilitar los recursos necesarios para prestar servicios. |
+| **B. Operations** | Service Assurance | Garantizar la calidad, continuidad y desempeño de los servicios. |
+| **B. Operations** | Resource Trouble Management | Detectar, gestionar y resolver fallas en los recursos de red. |
+| **B. Operations** | Usage and Billing Management | Registrar el consumo y gestionar la facturación. |
+| **B. Operations** | Customer Problem Management | Atender y resolver problemas reportados por los clientes. |
+| **C. Enterprise Management** | Financial Management | Administrar presupuestos, costos, inversiones y resultados financieros. |
+| **C. Enterprise Management** | Human Resource Management | Gestionar talento, capacidades y recursos humanos. |
+| **C. Enterprise Management** | Enterprise Risk Management | Identificar, evaluar y gestionar riesgos empresariales. |
+| **C. Enterprise Management** | Security Management | Establecer controles y gestionar la seguridad empresarial. |
+| **C. Enterprise Management** | Regulatory Compliance | Asegurar el cumplimiento de obligaciones regulatorias. |
+| **C. Enterprise Management** | Supplier and Partner Management | Gestionar proveedores, socios y relaciones estratégicas. |
+| **C. Enterprise Management** | Enterprise Governance | Establecer mecanismos de gobierno, supervisión y toma de decisiones. |
 
 ## 1.4 Business Capability Map
 
-El mapa de capacidades representa lo que NovaTelco debe poder hacer independientemente de las aplicaciones que utilice.
+El **Business Capability Map de NovaTelco** representa de manera jerárquica las capacidades empresariales que la organización necesita desarrollar para ejecutar su estrategia, gestionar sus operaciones y evolucionar su modelo de negocio en el sector de las telecomunicaciones. El modelo se estructura en tres niveles: **Capability L1 (dominios empresariales), Capability L2 (capacidades de negocio) y Capability L3 (subcapacidades funcionales)**.
 
-| Capability L1 | Capability L2 |
-|---|---|
-| **1. Strategy & Governance** | Enterprise Strategy, Enterprise Architecture, Portfolio Management, Technology Governance |
-| **2. Product Management** | Product Catalog, Product Lifecycle, Product Pricing, Product Innovation |
-| **3. Customer Management** | Customer 360, Customer Identity, Customer Experience, Customer Engagement |
-| **4. Commerce Management** | Product Ordering, Order Orchestration, Billing, Charging, Revenue Management |
-| **5. Service Management** | Service Catalog, Service Inventory, Service Orchestration, Service Activation |
-| **6. Network Management** | Network Planning, Network Inventory, Network Configuration, Network Assurance |
-| **7. Partner Management** | Partner Onboarding, API Monetization, Wholesale Management, Ecosystem Management |
-| **8. Data Management** | Data Governance, Data Quality, Data Engineering, Data Products, Analytics |
-| **9. AI & Automation** | AI Governance, MLOps, LLMOps, AIOps, Autonomous Operations |
-| **10. Security & Risk** | IAM, CIAM, Zero Trust, Cybersecurity, Privacy, Compliance |
-| **11. Cloud & Infrastructure** | Cloud Management, Kubernetes Platform, Edge Computing, Infrastructure Automation |
-| **12. Enterprise Management** | Finance, Procurement, HR, Legal, Risk Management |
+Esta descomposición permite establecer una visión detallada de lo que la organización debe ser capaz de hacer, independientemente de las aplicaciones, plataformas o proveedores tecnológicos que utilice. Asimismo, facilita evaluar la madurez de las capacidades, identificar brechas, asignar responsabilidades, establecer prioridades de inversión y construir roadmaps de transformación.
+
+El mapa constituye una referencia para mantener la trazabilidad entre la estrategia empresarial, los procesos de negocio, la arquitectura de soluciones, los datos y las plataformas tecnológicas.
+
+
+| Capability L1 | Capability L2 | Capability L3 |
+|---|---|---|
+| **1. Strategy & Governance** | Enterprise Strategy | Strategic Planning, Business Model Management, Strategic Objectives, Business Performance Management |
+| **1. Strategy & Governance** | Enterprise Architecture | Business Architecture, Data Architecture, Application Architecture, Technology Architecture, Architecture Roadmapping 
+| **1. Strategy & Governance** | Portfolio Management | Project Portfolio Management, Investment Management, Demand Management, Benefits Realization |
+| **1. Strategy & Governance** | Technology Governance | IT Policies, Architecture Governance, Technology Standards, Technology Risk Management |
+| **2. Product Management** | Product Catalog | Product Definition, Product Specification, Product Bundling, Product Catalog Governance |
+| **2. Product Management** | Product Lifecycle | Product Design, Product Development, Product Launch, Product Retirement |
+| **2. Product Management** | Product Pricing | Pricing Strategy, Discount Management, Tariff Management, Price Optimization |
+| **2. Product Management** | Product Innovation | Market Research, Product Innovation Pipeline, Digital Product Development, Service Innovation |
+| **3. Customer Management** | Customer 360 | Customer Data Integration, Customer Profile Management, Customer Segmentation, Customer Insights |
+| **3. Customer Management** | Customer Identity | Customer Identification, Identity Verification, Identity Lifecycle, Customer Access Management |
+| **3. Customer Management** | Customer Experience | Customer Journey Management, Experience Analytics, Customer Satisfaction, Omnichannel Experience |
+| **3. Customer Management** | Customer Engagement | Campaign Management, Customer Interaction, Loyalty Management, Customer Retention |
+| **4. Commerce Management** | Product Ordering | Order Capture, Order Validation, Order Tracking, Order Management |
+| **4. Commerce Management** | Order Orchestration | Order Decomposition, Order Routing, Order Fulfillment Coordination, Order Exception Management |
+| **4. Commerce Management** | Billing | Billing Account Management, Bill Calculation, Invoice Generation, Billing Adjustments |
+| **4. Commerce Management** | Charging | Online Charging, Offline Charging, Usage Rating, Balance Management |
+| **4. Commerce Management** | Revenue Management | Revenue Assurance, Revenue Leakage Management, Revenue Recognition, Collections Management |
+| **5. Service Management** | Service Catalog | Service Definition, Service Specification, Service Qualification, Service Catalog Governance |
+| **5. Service Management** | Service Inventory | Service Instance Management, Service Relationship Management, Service Configuration Repository, Service Lifecycle Tracking |
+| **5. Service Management** | Service Orchestration | Service Decomposition, Service Workflow Management, Service Resource Mapping, Service Automation |
+| **5. Service Management** | Service Activation | Service Provisioning, Service Configuration, Service Testing, Service Activation Validation |
+| **6. Network Management** | Network Planning | Network Capacity Planning, Network Design, Coverage Planning, Network Expansion Planning |
+| **6. Network Management** | Network Inventory | Physical Network Inventory, Logical Network Inventory, Network Topology Management, Resource Relationship Management |
+| **6. Network Management** | Network Configuration | Network Configuration Management, Network Change Management, Network Parameter Management, Configuration Compliance |
+| **6. Network Management** | Network Assurance | Network Monitoring, Fault Management, Performance Management, Network Optimization |
+| **7. Partner Management** | Partner Onboarding | Partner Registration, Partner Due Diligence, Contract Management, Partner Integration |
+| **7. Partner Management** | API Monetization | API Product Management, API Catalog, API Usage Management, API Revenue Management |
+| **7. Partner Management** | Wholesale Management | Wholesale Product Management, Interconnection Management, Roaming Management, Wholesale Billing |
+| **7. Partner Management** | Ecosystem Management | Partner Relationship Management, Ecosystem Governance, Partner Performance, Digital Marketplace Management |
+| **8. Data Management** | Data Governance | Data Ownership, Data Stewardship, Data Policies, Data Lineage, Data Classification |
+| **8. Data Management** | Data Quality | Data Profiling, Data Quality Rules, Data Cleansing, Data Quality Monitoring |
+| **8. Data Management** | Data Engineering | Data Ingestion, Data Integration, Data Transformation, Data Pipeline Orchestration |
+| **8. Data Management** | Data Products | Data Product Design, Data Product Development, Data Product Catalog, Data Product Lifecycle |
+| **8. Data Management** | Analytics | Business Intelligence, Descriptive Analytics, Predictive Analytics, Prescriptive Analytics |
+| **9. AI & Automation** | AI Governance | AI Policies, AI Risk Management, AI Model Governance, Responsible AI, AI Compliance |
+| **9. AI & Automation** | MLOps | Model Development, Model Training, Model Deployment, Model Monitoring, Model Lifecycle Management |
+| **9. AI & Automation** | LLMOps | LLM Development, Prompt Management, RAG Management, LLM Evaluation, LLM Observability |
+| **9. AI & Automation** | AIOps | Event Correlation, Anomaly Detection, Predictive Operations, Intelligent Incident Management |
+| **9. AI & Automation** | Autonomous Operations | Closed-Loop Automation, Self-Healing Networks, Automated Remediation, Autonomous Service Management |
+| **10. Security & Risk** | IAM | Identity Lifecycle Management, Authentication, Authorization, Privileged Access Management |
+| **10. Security & Risk** | CIAM | Customer Authentication, Customer Authorization, Consent Management, Customer Identity Federation |
+| **10. Security & Risk** | Zero Trust | Continuous Verification, Least Privilege Access, Microsegmentation, Device Trust |
+| **10. Security & Risk** | Cybersecurity | Threat Detection, Vulnerability Management, Security Operations, Incident Response |
+| **10. Security & Risk** | Privacy | Data Privacy Management, Consent Governance, Data Subject Rights, Privacy Impact Assessment |
+| **10. Security & Risk** | Compliance | Regulatory Compliance, Security Controls, Audit Management, Compliance Monitoring |
+| **11. Cloud & Infrastructure** | Cloud Management | Cloud Governance, Cloud Cost Management, Cloud Resource Management, Multi-Cloud Management |
+| **11. Cloud & Infrastructure** | Kubernetes Platform | Cluster Management, Container Orchestration, Platform Engineering, Workload Management |
+| **11. Cloud & Infrastructure** | Edge Computing | Edge Infrastructure Management, Edge Workload Deployment, Edge Connectivity, Edge Monitoring |
+| **11. Cloud & Infrastructure** | Infrastructure Automation | Infrastructure as Code, Configuration Automation, CI/CD Infrastructure, Automated Provisioning |
+| **12. Enterprise Management** | Finance | Financial Planning, Budget Management, Cost Accounting, Financial Reporting |
+| **12. Enterprise Management** | Procurement | Supplier Sourcing, Purchasing Management, Contract Administration, Procurement Performance |
+| **12. Enterprise Management** | HR | Workforce Planning, Talent Acquisition, Learning and Development, Performance Management |
+| **12. Enterprise Management** | Legal | Contract Governance, Legal Advisory, Intellectual Property Management, Legal Compliance |
+| **12. Enterprise Management** | Risk Management | Enterprise Risk Assessment, Operational Risk, Business Continuity, Risk Monitoring |
+
+### Consideraciones de arquitectura
+La arquitectura de capacidades de NovaTelco se organiza en tres niveles jerárquicos que permiten descomponer y estructurar las funciones del negocio. **L1 – Business Domains** agrupa las principales áreas de capacidades empresariales; **L2 – Business Capabilities** identifica las capacidades específicas que la organización necesita desarrollar, operar y gestionar; **L3 – Sub-Capabilities** descompone cada capacidad en funciones y responsabilidades más detalladas. Esta estructura proporciona trazabilidad entre la estrategia y la operación, facilita la evaluación de madurez, la identificación de brechas y la definición de iniciativas de transformación, manteniendo independencia respecto de las soluciones y plataformas tecnológicas.
+
+- **L1 – Business Domains:** agrupa las principales áreas de capacidades empresariales.
+- **L2 – Business Capabilities:** representa las capacidades específicas que NovaTelco necesita desarrollar y gestionar.
+- **L3 – Sub-Capabilities:** descompone cada capacidad en funciones y responsabilidades más específicas.
+
+> **Nota:** Esta estructura constituye una propuesta de referencia para NovaTelco. Puede utilizarse como base para evaluar la madurez de capacidades, identificar brechas y establecer relaciones con procesos eTOM, aplicaciones, datos, servicios y componentes tecnológicos.
 
 ### Modelo de trazabilidad empresarial
+El **Modelo de Trazabilidad Empresarial de NovaTelco establece la relación entre la estrategia corporativa y su implementación tecnológica, asegurando que cada inversión y componente arquitectónico contribuya a los objetivos del negocio**. La trazabilidad inicia con la Business Strategy, que se traduce en objetivos estratégicos y capacidades empresariales; estas capacidades se materializan mediante los procesos de negocio definidos en *TM Forum eTOM*, que posteriormente se habilitan a través de los componentes de TM Forum ODA. El **modelo de información SID** proporciona la estructura semántica para gestionar e intercambiar información empresarial, mientras que las **TM Forum Open APIs** facilitan la interoperabilidad e integración entre los componentes. Esta arquitectura se despliega sobre una plataforma Cloud Native, que habilita la prestación de servicios de red y servicios digitales. Finalmente, los resultados se miden mediante indicadores clave de desempeño (Business KPIs), cuyos resultados permiten retroalimentar y ajustar los objetivos estratégicos, estableciendo un ciclo continuo de alineación, medición y mejora empresarial.
 
 ```mermaid
 flowchart TD
@@ -455,27 +517,196 @@ flowchart TD
 
 # 2. Arquitectura de Aplicaciones (TM Forum ODA)
 
+La Arquitectura de Aplicaciones objetivo de NovaTelco establece la evolución del ecosistema tecnológico desde una **estructura monolítica hacia un modelo modular, interoperable y desacoplado, basado en TM Forum Open Digital Architecture (ODA)**. Este enfoque organiza las soluciones alrededor de componentes alineados con las capacidades empresariales, permitiendo que cada uno exponga sus funcionalidades mediante APIs y eventos estandarizados. La arquitectura adopta principios como Component-Based Architecture, API-First Development, Domain-Driven Design y Event-Driven Architecture, utilizando microservicios cuando las necesidades del dominio, escalabilidad y autonomía de despliegue lo justifiquen. Asimismo, promueve el bajo acoplamiento, la reutilización de capacidades de negocio, los servicios sin estado cuando resulte apropiado y la independencia en el ciclo de vida de los componentes. Con ello, NovaTelco busca mejorar la agilidad, escalabilidad, mantenibilidad e interoperabilidad de sus plataformas, facilitando la innovación y la incorporación progresiva de nuevos servicios digitales.
+
+```mermaid
+flowchart TB
+    %% Canales digitales
+    subgraph CH["1. Digital Channels"]
+        WEB["Web Portal"]
+        APP["Mobile App"]
+        B2B["B2B Customer Portal"]
+        PARTNER["Partner Portal"]
+        CARE["Contact Center"]
+    end
+
+    %% Capa de experiencia
+    subgraph CX["2. Experience & Engagement Layer"]
+        CRM["Customer Experience Management"]
+        CIAM["Customer Identity & Access Management"]
+        OMNI["Omnichannel Engagement"]
+    end
+
+    %% Capa de componentes ODA
+    subgraph ODA["3. TM Forum Open Digital Architecture - ODA"]
+        subgraph BIZ["Business & Commerce Components"]
+            PRODUCT["Product Catalog Management"]
+            ORDER["Product Order Management"]
+            CUSTOMER["Customer Management"]
+            BILLING["Billing Management"]
+            CHARGING["Charging Management"]
+            PARTNER_MGMT["Partner Management"]
+        end
+
+        subgraph SERVICE["Service Management Components"]
+            SERVICE_CATALOG["Service Catalog"]
+            SERVICE_ORDER["Service Order Management"]
+            SERVICE_INVENTORY["Service Inventory"]
+            SERVICE_ORCH["Service Orchestration"]
+            ACTIVATION["Service Activation"]
+        end
+
+        subgraph RESOURCE["Resource & Network Components"]
+            RESOURCE_INVENTORY["Resource Inventory"]
+            RESOURCE_ORDER["Resource Order Management"]
+            NETWORK_CONFIG["Network Configuration"]
+            NETWORK_ASSURANCE["Network Assurance"]
+            NETWORK_ORCH["Network Orchestration"]
+        end
+
+        subgraph DATA["Data & Intelligence Components"]
+            DATA_GOV["Data Governance"]
+            DATA_PLATFORM["Data Platform"]
+            ANALYTICS["Analytics & BI"]
+            AI["AI / ML Platform"]
+            AIOPS["AIOps & Automation"]
+        end
+    end
+
+    %% Integración
+    subgraph INT["4. Integration & Interoperability Layer"]
+        API["TM Forum Open APIs"]
+        APIGW["API Gateway & Management"]
+        ESB["Integration Services"]
+        EVENT["Event Bus / Streaming"]
+        IAM["Enterprise IAM"]
+    end
+
+    %% Plataforma
+    subgraph CLOUD["5. Cloud Native Platform"]
+        K8S["Kubernetes Platform"]
+        MESH["Service Mesh"]
+        CICD["CI/CD & DevSecOps"]
+        OBS["Observability"]
+        SEC["Cloud Security"]
+        INFRA["Cloud & Edge Infrastructure"]
+    end
+
+    %% Sistemas de red
+    subgraph NETWORK["6. Network & External Systems"]
+        OSS["Legacy OSS"]
+        BSS["Legacy BSS"]
+        CORE["Mobile Core 4G/5G"]
+        RAN["Radio Access Network"]
+        FIXED["Fixed Network"]
+        PARTNER_SYS["External Partner Systems"]
+    end
+
+    %% Canales a experiencia
+    WEB --> CRM
+    APP --> CRM
+    B2B --> CRM
+    PARTNER --> OMNI
+    CARE --> CRM
+    CRM --> CIAM
+    CRM --> OMNI
+
+    %% Experiencia a ODA
+    OMNI --> CUSTOMER
+    CRM --> PRODUCT
+    CRM --> ORDER
+
+    %% Business flows
+    PRODUCT --> ORDER
+    ORDER --> SERVICE_ORDER
+    ORDER --> BILLING
+    BILLING --> CHARGING
+
+    %% Service flows
+    SERVICE_ORDER --> SERVICE_ORCH
+    SERVICE_ORCH --> SERVICE_INVENTORY
+    SERVICE_ORCH --> ACTIVATION
+    ACTIVATION --> RESOURCE_ORDER
+
+    %% Resource flows
+    RESOURCE_ORDER --> NETWORK_ORCH
+    NETWORK_ORCH --> RESOURCE_INVENTORY
+    NETWORK_ORCH --> NETWORK_CONFIG
+    NETWORK_CONFIG --> NETWORK_ASSURANCE
+
+    %% Data and AI
+    CUSTOMER --> DATA_PLATFORM
+    PRODUCT --> DATA_PLATFORM
+    SERVICE_INVENTORY --> DATA_PLATFORM
+    RESOURCE_INVENTORY --> DATA_PLATFORM
+    DATA_PLATFORM --> DATA_GOV
+    DATA_PLATFORM --> ANALYTICS
+    DATA_PLATFORM --> AI
+    AI --> AIOPS
+    AIOPS --> NETWORK_ASSURANCE
+
+    %% Integration
+    ODA <--> API
+    API --> APIGW
+    ODA <--> EVENT
+    APIGW <--> ESB
+    IAM --> APIGW
+
+    %% Cloud deployment
+    APIGW --> K8S
+    EVENT --> K8S
+    ESB --> K8S
+    K8S --> MESH
+    K8S --> CICD
+    K8S --> OBS
+    K8S --> SEC
+    K8S --> INFRA
+
+    %% External systems
+    NETWORK_ORCH <--> OSS
+    BILLING <--> BSS
+    NETWORK_CONFIG <--> CORE
+    NETWORK_CONFIG <--> RAN
+    NETWORK_CONFIG <--> FIXED
+    PARTNER_MGMT <--> PARTNER_SYS
+
+    %% Styling
+    classDef channel fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef oda fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef integration fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef cloud fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef network fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+
+    class WEB,APP,B2B,PARTNER,CARE channel
+    class PRODUCT,ORDER,CUSTOMER,BILLING,CHARGING,PARTNER_MGMT,SERVICE_CATALOG,SERVICE_ORDER,SERVICE_INVENTORY,SERVICE_ORCH,ACTIVATION,RESOURCE_INVENTORY,RESOURCE_ORDER,NETWORK_CONFIG,NETWORK_ASSURANCE,NETWORK_ORCH,DATA_GOV,DATA_PLATFORM,ANALYTICS,AI,AIOPS oda
+    class API,APIGW,ESB,EVENT,IAM integration
+    class K8S,MESH,CICD,OBS,SEC,INFRA cloud
+    class OSS,BSS,CORE,RAN,FIXED,PARTNER_SYS network
+```
+
 ## 2.1 Visión de arquitectura objetivo
 
-NovaTelco reemplazará progresivamente su arquitectura monolítica por un ecosistema de componentes modulares, interoperables y desacoplados.
-
-El modelo objetivo utiliza TM Forum Open Digital Architecture (ODA).
-
-Los componentes se organizan alrededor de capacidades empresariales, exponiendo funcionalidades mediante APIs y eventos.
+La visión de arquitectura objetivo de NovaTelco **contempla la evolución progresiva de su ecosistema tecnológico, pasando de una arquitectura monolítica hacia un modelo modular, interoperable y desacoplado, basado en TM Forum Open Digital Architecture (ODA)**. Este enfoque organiza las soluciones tecnológicas mediante componentes alineados con las capacidades empresariales, permitiendo gestionar sus funcionalidades de forma independiente y facilitar su reutilización e integración a través de APIs estandarizadas y mecanismos de comunicación orientados a eventos. Con esta transformación, NovaTelco busca incrementar la agilidad operativa, reducir el acoplamiento entre sistemas, acelerar la incorporación de nuevos servicios y establecer una plataforma tecnológica flexible, escalable y preparada para la evolución del negocio digital.
 
 ### Principios de diseño
 
-- Component-Based Architecture.
-- API-First Development.
-- Domain-Driven Design.
-- Microservices Architecture cuando exista justificación de dominio y escalabilidad.
-- Event-Driven Architecture.
-- Loose Coupling.
-- Stateless Services cuando resulte apropiado.
-- Independently Deployable Components.
-- Reusable Business Capabilities.
+La arquitectura de aplicaciones de NovaTelco se fundamenta en principios de diseño orientados a construir un ecosistema tecnológico modular, interoperable, escalable y sostenible. Estos principios promueven la organización de las soluciones mediante componentes alineados con las capacidades del negocio, la exposición de funcionalidades a través de APIs, la separación de responsabilidades por dominios y la comunicación basada en eventos. **Establecer criterios para reducir el acoplamiento, favorecer la reutilización y permitir la evolución y el despliegue independiente de los componentes**. La adopción de microservicios y servicios sin estado se realizará cuando las características del dominio, los requerimientos operativos y las necesidades de escalabilidad lo justifiquen, evitando complejidad tecnológica innecesaria.
+
+| Principio | Descripción | Aplicación en NovaTelco | Beneficio arquitectónico |
+|---|---|---|---|
+| Component-Based Architecture | Organizar las soluciones mediante componentes modulares alineados con capacidades empresariales. | Estructurar el ecosistema ODA en componentes funcionales de negocio, servicio, recursos y datos. | Modularidad, mantenibilidad y evolución independiente. |
+| API-First Development | Diseñar las interfaces de integración antes de implementar las funcionalidades. | Exponer capacidades mediante TM Forum Open APIs y contratos estandarizados. | Interoperabilidad, reutilización e integración consistente. |
+| Domain-Driven Design | Organizar las soluciones de acuerdo con dominios y subdominios del negocio. | Delimitar contextos funcionales como Customer, Product, Service, Resource y Partner Management. | Separación de responsabilidades y menor acoplamiento entre dominios. |
+| Microservices Architecture | Implementar servicios pequeños e independientes cuando exista justificación funcional y técnica. | Aplicar microservicios en dominios que requieran escalabilidad diferenciada, autonomía o ciclos de despliegue independientes. | Escalabilidad selectiva, flexibilidad y autonomía operativa. |
+| Event-Driven Architecture | Facilitar la comunicación asíncrona mediante eventos de negocio y tecnológicos. | Integrar componentes mediante mecanismos de mensajería, publicación y suscripción de eventos. | Desacoplamiento temporal, capacidad de respuesta y procesamiento distribuido. |
+| Loose Coupling | Minimizar las dependencias directas entre componentes y sistemas. | Utilizar APIs, contratos de integración y eventos para evitar dependencias rígidas. | Flexibilidad, mantenibilidad y menor impacto ante cambios. |
+| Stateless Services | Diseñar servicios que no dependan de mantener estado de sesión local cuando resulte apropiado. | Gestionar el estado mediante mecanismos externos, persistencia especializada o servicios administrados. | Escalabilidad horizontal, resiliencia y facilidad de recuperación. |
+| Independently Deployable Components | Permitir que los componentes evolucionen y se desplieguen de manera independiente. | Establecer pipelines CI/CD, versionamiento y automatización de despliegues por componente. | Agilidad de entrega, reducción del riesgo y autonomía tecnológica. |
+| Reusable Business Capabilities | Diseñar capacidades empresariales para que puedan consumirse desde distintos canales y soluciones. | Exponer funcionalidades compartidas de clientes, productos, órdenes, servicios y recursos. | Reutilización, consistencia empresarial y reducción de duplicidad. |
 
 ## 2.2 Descomposición funcional ODA
+
+La descomposición funcional de la arquitectura ODA de NovaTelco organiza las capacidades de aplicaciones en seis dominios funcionales, agrupando componentes de acuerdo con sus responsabilidades dentro de la operación del negocio. **Engagement Management** gestiona la interacción omnicanal con clientes mediante canales digitales y centros de contacto; Party Management centraliza la información y administración de clientes, personas y organizaciones; **Core Commerce Management** habilita la gestión del catálogo de productos, órdenes, facturación y monetización de servicios; **Production** coordina la orquestación de servicios, la administración de recursos y la operación de red; **Intelligence Management** incorpora capacidades de analítica, inteligencia artificial y gestión de decisiones para optimizar los procesos empresariales; **Integration Management** proporciona los mecanismos de interoperabilidad mediante APIs, eventos y servicios de integración. Esta estructura permite distribuir las responsabilidades funcionales, reducir el acoplamiento entre dominios y establecer una base modular y escalable para la evolución del ecosistema tecnológico de NovaTelco.
 
 | Dominio funcional | Componentes | Responsabilidad |
 |---|---|---|
@@ -488,58 +719,67 @@ Los componentes se organizan alrededor de capacidades empresariales, exponiendo 
 
 ### 2.2.1 Engagement Management
 
-Componentes:
+El dominio **Engagement Management** tiene como objetivo gestionar la interacción entre NovaTelco y sus clientes a través de canales físicos y digitales, proporcionando una experiencia omnicanal consistente, personalizada y continua. Centraliza los puntos de contacto y los mecanismos de atención, permitiendo que los usuarios consulten información, administren sus servicios, realicen solicitudes y reciban asistencia sin importar el canal utilizado. Asimismo, facilita la integración de herramientas de autoservicio, asistentes virtuales y gestión de notificaciones para mejorar la experiencia del cliente y reducir la carga operativa de los centros de atención.
 
-- Web Portal.
-- Mobile Application.
-- Digital Self-Service.
-- Contact Center.
-- Chatbot / Virtual Assistant.
-- Customer Interaction Management.
-- Notification Management.
 
-Objetivo: ofrecer una experiencia consistente entre canales físicos y digitales.
+| Componente | Responsabilidad |
+|---|---|
+| Web Portal | Proporcionar acceso a servicios, productos y funcionalidades mediante un portal web. |
+| Mobile Application | Permitir la gestión de productos y servicios desde dispositivos móviles. |
+| Digital Self-Service | Habilitar operaciones de consulta, contratación, soporte y autogestión digital. |
+| Contact Center | Centralizar la atención y asistencia a clientes mediante canales de contacto. |
+| Chatbot / Virtual Assistant | Automatizar consultas y proporcionar asistencia mediante inteligencia artificial y procesamiento de lenguaje natural. |
+| Customer Interaction Management | Gestionar las interacciones, solicitudes y comunicaciones con los clientes a través de distintos canales. |
+| Notification Management | Administrar el envío de notificaciones, alertas y comunicaciones relacionadas con productos y servicios. |
+
+>Objetivo: ofrecer una experiencia consistente entre canales físicos y digitales.
 
 ### 2.2.2 Party Management
 
-Componentes:
+El dominio Party Management centraliza la gestión de las personas, organizaciones y entidades que mantienen una relación con NovaTelco, proporcionando una visión consistente de clientes individuales y empresariales. Su responsabilidad comprende la administración de identidades, información de clientes, relaciones comerciales, estructuras organizacionales y preferencias de consentimiento para el tratamiento de datos personales. El modelo de información se fundamenta en entidades de referencia del TM Forum SID, como Party, Individual, Organization, Customer y CustomerAccount, con el propósito de mantener consistencia semántica, evitar duplicidades y facilitar la interoperabilidad entre los sistemas empresariales.
 
-- Party Management.
-- Customer Management.
-- Customer Identity.
-- Organization Management.
-- Customer Relationship Management.
-- Consent Management.
+| Componente | Responsabilidad |
+|---|---|
+| Party Management | Administrar la información centralizada de las partes que interactúan con NovaTelco, incluyendo personas y organizaciones. |
+| Customer Management | Gestionar el ciclo de vida del cliente, sus datos generales, clasificación, estado y relaciones comerciales. |
+| Customer Identity | Administrar las identidades digitales, atributos de identificación, autenticación y vinculación de usuarios. |
+| Organization Management | Gestionar la información de organizaciones, estructuras empresariales, unidades de negocio y relaciones jerárquicas. |
+| Customer Relationship Management | Administrar las relaciones, interacciones, oportunidades, solicitudes y actividades comerciales asociadas a los clientes. |
+| Consent Management | Registrar, administrar y controlar los consentimientos y preferencias de privacidad de los clientes para el tratamiento de sus datos personales. |
 
-Modelo de información basado en entidades SID como Party, Individual, Organization, Customer y CustomerAccount.
+>Modelo de información basado en entidades SID como Party, Individual, Organization, Customer y CustomerAccount.
 
 ### 2.2.3 Core Commerce Management
 
-| Capacidad | API de referencia |
-|---|---|
-| Product Catalog | TMF620 |
-| Product Ordering | TMF622 |
-| Product Inventory | TMF637 |
-| Customer Management | TMF629 |
-| Party Management | TMF632 |
-| Customer Bill Management | TMF678 |
-| Customer Account Management | TMF666 |
-| Payment Management | TMF676 |
+El dominio Core Commerce Management concentra las capacidades necesarias para gestionar el ciclo comercial de los productos y servicios de NovaTelco, desde su definición y disponibilidad en el catálogo hasta la recepción de órdenes, administración de inventarios comerciales, facturación y pagos. Su arquitectura se apoya en las APIs abiertas de TM Forum para estandarizar la comunicación entre componentes, facilitar la integración de los procesos comerciales y habilitar experiencias consistentes para los segmentos B2C, B2B, B2B2X y Wholesale. Las APIs deberán implementarse conforme a sus especificaciones, contratos y versiones oficiales vigentes de TM Forum, considerando los requerimientos funcionales y de interoperabilidad de cada solución.
 
-Las APIs deben implementarse conforme a las especificaciones y versiones oficiales vigentes de TM Forum.
+| Capacidad | API de referencia | Responsabilidad |
+|---|---|---|
+| Product Catalog | TMF620 | Consultar y administrar el catálogo de productos. |
+| Product Ordering | TMF622 | Gestionar las órdenes de productos. |
+| Product Inventory | TMF637 | Consultar y administrar el inventario de productos contratados. |
+| Customer Management | TMF629 | Gestionar la información y el ciclo de vida del cliente. |
+| Party Management | TMF632 | Administrar información de personas y organizaciones. |
+| Customer Bill Management | TMF678 | Consultar y gestionar las facturas de clientes. |
+| Customer Account Management | TMF666 | Administrar las cuentas comerciales de los clientes. |
+| Payment Management | TMF676 | Gestionar operaciones e información de pagos. |
+
+>Las APIs deben implementarse conforme a las especificaciones y versiones oficiales vigentes de TM Forum.
 
 ### 2.2.4 Production
 
-Componentes:
+El **dominio Production tiene como responsabilidad gestionar la provisión, activación, supervisión , operación de los servicios , recursos tecnológicos que permiten a NovaTelco entregar sus productos y servicios a los clientes**. Coordina el ciclo de vida de las órdenes de servicio, la administración de inventarios de servicios y recursos, la orquestación de actividades operativas y la gestión de las funciones de red. Asimismo, incorpora capacidades de activación, gestión de fallas y monitoreo del desempeño para garantizar la disponibilidad, continuidad y calidad de los servicios de telecomunicaciones. Su integración con los dominios comerciales y de gestión de clientes permite mantener la trazabilidad desde la contratación de un producto hasta su habilitación y operación.
 
-- Service Order Management.
-- Service Inventory.
-- Resource Inventory.
-- Service Orchestration.
-- Network Function Management.
-- Service Activation.
-- Fault Management.
-- Performance Management.
+| Componente | Responsabilidad |
+|---|---|
+| Service Order Management | Gestionar las órdenes de servicio, incluyendo su recepción, validación, seguimiento y cumplimiento. |
+| Service Inventory | Administrar el inventario de servicios activos, disponibles y configurados, manteniendo su ciclo de vida y relaciones. |
+| Resource Inventory | Gestionar el inventario de recursos lógicos y físicos de red, infraestructura y plataformas tecnológicas. |
+| Service Orchestration | Coordinar y automatizar los procesos de provisión, configuración y modificación de servicios de extremo a extremo. |
+| Network Function Management | Administrar las funciones de red, sus configuraciones, capacidades y ciclo de vida operativo. |
+| Service Activation | Ejecutar las actividades técnicas necesarias para habilitar y poner en operación los servicios contratados. |
+| Fault Management | Detectar, registrar, correlacionar y gestionar fallas e incidentes que afecten los servicios y recursos de red. |
+| Performance Management | Supervisar indicadores de rendimiento, capacidad y calidad de los servicios y recursos tecnológicos. |
 
 APIs de referencia:
 
@@ -554,35 +794,60 @@ APIs de referencia:
 
 ## 2.3 Arquitectura de integración
 
-Se propone una arquitectura híbrida de integración:
+La arquitectura de integración de NovaTelco adopta un modelo híbrido que combina mecanismos de comunicación sincrónicos y asincrónicos, con el propósito de garantizar la interoperabilidad, escalabilidad y desacoplamiento entre los componentes de la arquitectura ODA. La integración sincrónica permite atender solicitudes que requieren respuestas inmediatas mediante APIs REST/HTTP, contratos OpenAPI, mecanismos de autenticación y autorización basados en OAuth 2.0 y OpenID Connect, Webhooks y una capa centralizada de API Gateway. Por su parte, la integración asincrónica facilita la comunicación orientada a eventos, el procesamiento distribuido y la transmisión de información entre dominios mediante Apache Kafka, AsyncAPI y CloudEvents. Asimismo, se contempla Event Sourcing cuando las necesidades del dominio requieran conservar el historial de eventos como fuente de verdad. Este enfoque permite integrar sistemas OSS/BSS, plataformas digitales, servicios de red y soluciones empresariales, reduciendo dependencias directas y facilitando la evolución independiente de los componentes.
 
-**Sincrónica:**
-- REST/HTTP.
-- OpenAPI.
-- OAuth 2.0 / OpenID Connect.
-- Webhooks.
-- API Gateway.
 
-**Asincrónica:**
-- Apache Kafka.
-- AsyncAPI.
-- CloudEvents.
-- Event Streaming.
-- Event Sourcing cuando el dominio lo justifique.
+### 2.3.1 Integración sincrónica
+La integración sincrónica permite la comunicación directa entre sistemas y componentes mediante solicitudes y respuestas, siendo adecuada para operaciones que requieren validación inmediata, consulta de información o ejecución de transacciones. NovaTelco utilizará estándares y mecanismos de seguridad que permitan establecer contratos de integración consistentes, controlar el acceso a las APIs y administrar centralizadamente el tráfico entre consumidores y proveedores de servicios
+| Tecnología / Mecanismo | Responsabilidad | Uso en NovaTelco |
+|---|---|---|
+| REST/HTTP | Establecer comunicación mediante solicitudes y respuestas sobre protocolos HTTP. | Integrar componentes ODA, aplicaciones digitales, sistemas OSS/BSS y servicios empresariales. |
+| OpenAPI | Definir contratos, operaciones, parámetros y estructuras de las APIs REST. | Documentar, versionar y estandarizar las interfaces de integración, incluyendo TM Forum Open APIs. |
+| OAuth 2.0 / OpenID Connect | Gestionar autorización y autenticación basada en tokens e identidad. | Proteger el acceso a APIs y validar la identidad de usuarios, aplicaciones y consumidores autorizados. |
+| Webhooks | Notificar a sistemas externos cuando ocurre un evento o cambio relevante. | Enviar notificaciones sobre órdenes, pagos, cambios de estado y actualizaciones de servicios. |
+| API Gateway | Centralizar la exposición, administración, protección y monitoreo de APIs. | Aplicar políticas de seguridad, autenticación, rate limiting, enrutamiento, versionamiento y observabilidad. |
 
-### Patrones principales
+### 2.3.2 Integración asincrónica
 
-| Patrón | Aplicación |
-|---|---|
-| API Gateway | Exposición y protección de APIs |
-| Event Notification | Notificación de cambios de estado |
-| Publish/Subscribe | Comunicación desacoplada |
-| Saga Pattern | Transacciones distribuidas |
-| Outbox Pattern | Consistencia entre persistencia y eventos |
-| CQRS | Separación de consultas y comandos cuando aporte valor |
-| Strangler Fig | Modernización progresiva del legado |
+La integración asincrónica permite intercambiar información sin requerir que el emisor y el consumidor estén disponibles simultáneamente, favoreciendo el desacoplamiento temporal y la escalabilidad de los procesos distribuidos. NovaTelco utilizará una arquitectura orientada a eventos para comunicar cambios de estado y eventos de negocio entre dominios, habilitando procesamiento en tiempo real, integración de plataformas y automatización de operaciones. La adopción de Event Sourcing se evaluará de acuerdo con los requisitos de trazabilidad, auditoría y reconstrucción del estado de cada dominio.
+
+| Tecnología / Mecanismo | Responsabilidad | Uso en NovaTelco |
+|---|---|---|
+| Apache Kafka | Proporcionar una plataforma distribuida de mensajería y procesamiento de eventos. | Intercambiar eventos entre dominios, procesar telemetría de red, cambios de órdenes y eventos operativos. |
+| AsyncAPI | Definir y documentar contratos de APIs orientadas a eventos. | Estandarizar canales, mensajes, operaciones y esquemas de comunicación asincrónica. |
+| CloudEvents | Establecer un formato común para describir metadatos de eventos. | Normalizar la estructura de eventos generados por componentes ODA, plataformas y sistemas externos. |
+| Event Streaming | Permitir la publicación, distribución y procesamiento continuo de flujos de eventos. | Habilitar analítica en tiempo real, monitoreo de red, AIOps y automatización de procesos empresariales. |
+| Event Sourcing | Conservar los cambios de estado como una secuencia de eventos persistentes. | Aplicarlo en dominios que requieran trazabilidad histórica, auditoría y reconstrucción del estado de entidades y transacciones. |
+
+### 2.3.3 Patrones de arquitectura e integración
+La arquitectura de NovaTelco adoptará un conjunto de 20 patrones arquitectónicos y de integración orientados a implementar un ecosistema modular, API-First, cloud native, basado en microservicios y principios headless. Estos patrones permitirán desacoplar las capacidades empresariales, separar las responsabilidades de los componentes, facilitar la comunicación síncrona y asíncrona, y habilitar experiencias digitales independientes de los sistemas backend. Asimismo, establecerán mecanismos de resiliencia, escalabilidad, seguridad, interoperabilidad y modernización progresiva de las plataformas OSS/BSS, manteniendo la alineación con TM Forum ODA y los requerimientos operativos de la organización.
+
+| # | Patrón | Aplicación en NovaTelco |
+|---:|---|---|
+| 1 | Microservices Architecture | Descomponer las funcionalidades empresariales en servicios independientes, alineados con dominios y capacidades de negocio. |
+| 2 | API-First Architecture | Diseñar las interfaces y contratos de integración antes de implementar los componentes, utilizando TM Forum Open APIs y OpenAPI. |
+| 3 | Cloud Native Architecture | Construir soluciones basadas en contenedores, Kubernetes, automatización, escalabilidad y servicios distribuidos. |
+| 4 | Headless Architecture | Separar las capas de presentación y experiencia digital de los servicios backend, permitiendo múltiples canales de consumo. |
+| 5 | API Gateway | Centralizar la exposición, protección, autenticación, autorización y administración del tráfico de APIs. |
+| 6 | Backend for Frontend (BFF) | Proporcionar servicios backend especializados para adaptar las APIs a las necesidades de Web, Mobile y otros canales digitales. |
+| 7 | Event-Driven Architecture | Habilitar la comunicación asíncrona entre componentes mediante eventos de negocio y tecnológicos. |
+| 8 | Publish/Subscribe | Distribuir eventos a múltiples consumidores sin establecer dependencias directas entre productores y suscriptores. |
+| 9 | Event Notification | Notificar cambios de estado relacionados con clientes, órdenes, servicios y recursos de red. |
+| 10 | Event Sourcing | Conservar los cambios de estado como una secuencia de eventos para permitir trazabilidad y reconstrucción histórica cuando el dominio lo justifique. |
+| 11 | Saga Pattern | Coordinar transacciones distribuidas mediante secuencias de operaciones y mecanismos de compensación. |
+| 12 | Outbox Pattern | Mantener la consistencia entre las transacciones de persistencia y la publicación de eventos. |
+| 13 | CQRS (Command Query Responsibility Segregation) | Separar las operaciones de escritura y consulta cuando existan necesidades diferenciadas de rendimiento y escalabilidad. |
+| 14 | Strangler Fig Pattern | Modernizar progresivamente los sistemas OSS/BSS heredados mediante la sustitución gradual de funcionalidades. |
+| 15 | Service Mesh | Gestionar la comunicación entre microservicios mediante políticas de tráfico, seguridad, observabilidad y resiliencia. |
+| 16 | Circuit Breaker | Evitar la propagación de fallas entre servicios mediante mecanismos de aislamiento y recuperación. |
+| 17 | Retry & Timeout | Gestionar errores transitorios y controlar los tiempos de espera en las comunicaciones entre componentes. |
+| 18 | Database per Service | Mantener la independencia de persistencia de los microservicios, evitando el acoplamiento directo entre sus bases de datos. |
+| 19 | Sidecar Pattern | Extender las capacidades de los componentes mediante procesos auxiliares para observabilidad, seguridad, configuración o comunicación. |
+| 20 | Hexagonal Architecture (Ports and Adapters) | Aislar la lógica de negocio de las tecnologías externas mediante puertos y adaptadores, facilitando pruebas, mantenimiento e interoperabilidad. |
 
 ### Diagrama de bloques funcionales ODA
+
+El **diagrama de bloques funcionales ODA de NovaTelco representa la organización e interacción de los principales dominios funcionales que conforman la arquitectura de aplicaciones objetivo, mostrando cómo se integran las capacidades de atención digital, gestión de clientes, comercio, producción e inteligencia empresarial**. Los canales de interacción de Engagement Management se conectan mediante una capa de integración que centraliza el acceso a los componentes a través de APIs y mecanismos de comunicación orientados a eventos. Party Management administra la información, identidad y consentimiento de los clientes; Core Commerce Management gestiona el catálogo de productos, las órdenes, la facturación y los inventarios comerciales; mientras que Production coordina la orquestación, inventarios, aprovisionamiento y activación de servicios. Por su parte, Intelligence Management integra las capacidades de datos, analítica e inteligencia artificial para habilitar decisiones y experiencias inteligentes, incluyendo asistentes virtuales. En conjunto, el modelo establece la trazabilidad del flujo funcional desde la interacción del cliente y la contratación de productos hasta la provisión de servicios, la operación y la optimización mediante inteligencia empresarial.
 
 ```mermaid
 flowchart TB
@@ -649,6 +914,7 @@ flowchart TB
     DATA --> AI
     AI --> BOT
 ```
+---
 
 ## 2.4 Estrategia de modernización del legado
 
