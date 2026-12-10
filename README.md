@@ -918,7 +918,7 @@ flowchart TB
 
 ## 2.4 Estrategia de modernización del legado
 
-No se realizará una sustitución total del OSS/BSS en una sola fase.
+La **estrategia de modernización del legado de NovaTelco contempla una evolución progresiva de las plataformas monolíticas OSS/BSS hacia una arquitectura modular, interoperable y alineada con TM Forum ODA, evitando una sustitución tecnológica total en una sola fase**. Para ello, se adoptará el patrón Strangler Fig, mediante el cual se identificarán y separarán gradualmente las capacidades funcionales del monolito, se establecerán APIs de fachada para desacoplar las integraciones existentes y se implementarán componentes ODA independientes que asumirán progresivamente las responsabilidades de los sistemas heredados. La migración de operaciones se realizará de manera controlada, validando la paridad funcional, la integridad de los datos y la continuidad operativa antes de retirar cada funcionalidad legacy. Durante la transición, los sistemas monolíticos permanecerán como sistemas de registro (Systems of Record) para los dominios que aún no hayan sido migrados, estableciendo mecanismos de sincronización, trazabilidad y control de consistencia para evitar duplicidad, pérdida de información o interrupciones en los servicios.
 
 Se utilizará el patrón Strangler Fig:
 
@@ -929,49 +929,157 @@ Se utilizará el patrón Strangler Fig:
 5. Redirigir progresivamente las operaciones.
 6. Retirar funcionalidades legacy cuando exista paridad funcional y operativa.
 
-El monolito se mantendrá como sistema de registro para los dominios aún no migrados, evitando inconsistencias y pérdida de información.
+>El monolito se mantendrá como sistema de registro para los dominios aún no migrados, evitando inconsistencias y pérdida de información.
 
 ---
 
 # 3. Arquitectura de Datos (SID & Data Mesh)
+La arquitectura de datos de NovaTelco se fundamenta en la integración del modelo de información empresarial **TM Forum SID (Shared Information/Data Model) con el enfoque Data Mesh**, estableciendo una estructura semántica estandarizada, distribuida y orientada a dominios de negocio. El *modelo SID* proporciona un marco de referencia para definir las entidades, relaciones y conceptos de información compartidos entre los sistemas de telecomunicaciones, mientras que Data Mesh promueve la descentralización de la gestión de datos, asignando responsabilidades a los dominios que los generan y consumen. Esta arquitectura incorpora principios de gobierno federado, propiedad de datos por dominio, datos como producto y plataformas de autoservicio, complementados con capacidades de calidad, catalogación, linaje, seguridad y observabilidad. Con ello, NovaTelco busca reducir los silos de información, mejorar la interoperabilidad entre sus plataformas OSS/BSS, habilitar capacidades analíticas y de inteligencia artificial, y consolidar una base de datos confiable para la toma de decisiones y la evolución de sus servicios digitales.
 
 ## 3.1 Visión de datos
 
-El objetivo es convertir los datos de NovaTelco en activos empresariales reutilizables, confiables, interoperables y gobernados.
-
-Se adoptará TM Forum SID como referencia semántica y Data Mesh como modelo operativo para distribuir la responsabilidad de los datos entre dominios.
+La visión de datos de NovaTelco consiste en transformar la información empresarial en activos estratégicos, reutilizables, confiables, interoperables y gobernados, capaces de generar valor a través de las operaciones, los servicios digitales y la toma de decisiones. Para alcanzar este objetivo, se adoptará TM Forum SID (Shared Information/Data Model) como referencia semántica para estandarizar las entidades, atributos y relaciones de información, facilitando la interoperabilidad entre los dominios de negocio y las plataformas OSS/BSS. Complementariamente, se implementará **Data Mesh como modelo operativo para descentralizar la propiedad y gestión de los datos, asignando responsabilidades a los dominios que los producen y consumen bajo un esquema de gobierno federado**. Este enfoque permitirá establecer productos de datos con responsables definidos, criterios de calidad, metadatos, linaje, seguridad y contratos de consumo, consolidando un ecosistema de información preparado para analítica avanzada, inteligencia artificial y monetización de datos.
 
 ### Principios
+La arquitectura de datos de NovaTelco se regirá por principios orientados a garantizar que la información sea tratada como un activo empresarial estratégico, con responsabilidades claramente definidas y mecanismos de gobierno distribuidos entre los dominios de negocio. **Se adoptará un enfoque basado en Data Mesh, donde cada dominio será responsable de la calidad, administración y publicación de sus productos de datos, bajo estándares corporativos y políticas de gobierno federado**. Asimismo, se establecerá una plataforma de autoservicio que facilite el descubrimiento, integración y consumo de información, complementada con una arquitectura basada en metadatos, controles de calidad desde el diseño y mecanismos de trazabilidad y observabilidad. Estos principios permitirán mantener la interoperabilidad semántica mediante TM Forum SID, reducir los silos de información y habilitar productos de datos confiables para analítica, inteligencia artificial y toma de decisiones.
 
-- Data as a Product.
-- Domain Data Ownership.
-- Federated Governance.
-- Self-Service Data Platform.
-- Metadata-Driven Architecture.
-- Data Quality by Design.
-- Data Lineage and Observability.
+| Principio | Descripción | Aplicación en NovaTelco | Beneficio empresarial |
+|---|---|---|---|
+| Data as a Product | Tratar los datos como productos empresariales con responsables, consumidores, contratos y niveles de servicio definidos. | Publicar productos de datos por dominio, como Customer 360, Product Inventory, Network Performance y Service Usage. | Incrementar la confianza, reutilización y disponibilidad de la información. |
+| Domain Data Ownership | Asignar la propiedad y responsabilidad de los datos a los dominios que los generan y administran. | Establecer responsables de datos en Customer, Product, Service, Resource y Network Management. | Mejorar la rendición de cuentas y reducir la dependencia de equipos centralizados. |
+| Federated Governance | Distribuir las responsabilidades de gobierno bajo políticas, estándares y controles corporativos comunes. | Definir políticas compartidas de calidad, seguridad, privacidad, clasificación y cumplimiento regulatorio. | Mantener autonomía de los dominios con consistencia y control empresarial. |
+| Self-Service Data Platform | Proporcionar capacidades tecnológicas para que los dominios publiquen, descubran y consuman datos de manera autónoma. | Implementar servicios de catalogación, integración, almacenamiento, procesamiento y acceso a productos de datos. | Acelerar la disponibilidad y el consumo de información. |
+| Metadata-Driven Architecture | Utilizar metadatos técnicos, funcionales y de negocio para administrar y contextualizar los activos de información. | Incorporar catálogo empresarial, glosario de negocio, clasificación, contratos y metadatos alineados con TM Forum SID. | Mejorar el descubrimiento, interoperabilidad y comprensión de los datos. |
+| Data Quality by Design | Incorporar controles de calidad desde el diseño y durante todo el ciclo de vida de los datos. | Establecer reglas de completitud, exactitud, consistencia, unicidad, validez y oportunidad en cada dominio. | Incrementar la confiabilidad y reducir errores en procesos y decisiones. |
+| Data Lineage and Observability | Mantener trazabilidad del origen, transformación, movimiento y consumo de los datos, supervisando su comportamiento. | Implementar linaje de extremo a extremo, monitoreo de pipelines, métricas de calidad y alertas operativas. | Facilitar auditorías, análisis de impacto, resolución de incidentes y cumplimiento. |
 
 ## 3.2 TM Forum SID como modelo canónico
 
-El Shared Information/Data Model (SID) establece un lenguaje común entre los dominios de negocio.
+El TM Forum SID (Shared Information/Data Model) se adoptará como modelo de información de referencia para establecer un lenguaje semántico común entre los dominios empresariales y tecnológicos de NovaTelco. Su propósito es estandarizar la definición, estructura y relaciones de las entidades de información, reduciendo las inconsistencias semánticas y facilitando la interoperabilidad entre las plataformas OSS/BSS, los componentes ODA y los productos de datos. **El modelo permitirá representar de manera consistente conceptos empresariales como Party, Customer, Product, Service, Resource, Agreement y Billing, proporcionando una base común para el diseño de modelos de datos, contratos de APIs, integraciones y soluciones analíticas**. Servirá como referencia para alinear los modelos físicos y lógicos de cada dominio, sin imponer una estructura de almacenamiento única, permitiendo que NovaTelco mantenga autonomía tecnológica y evolución independiente de sus plataformas de datos.
 
+```mermaid
+flowchart TB
+    subgraph BUSINESS["Dominios empresariales"]
+        PARTY["Party"]
+        CUSTOMER["Customer"]
+        PRODUCT["Product"]
+        SERVICE["Service"]
+        RESOURCE["Resource"]
+        AGREEMENT["Agreement"]
+        BILLING["Billing"]
+    end
+
+    subgraph SID["TM Forum SID - Canonical Information Model"]
+        CANONICAL["Shared Information / Data Model"]
+        ENTITIES["Entidades, atributos y relaciones"]
+        SEMANTIC["Modelo semántico común"]
+
+        CANONICAL --> ENTITIES
+        ENTITIES --> SEMANTIC
+    end
+
+    subgraph DATA["Arquitectura de datos"]
+        CONCEPTUAL["Modelo conceptual"]
+        LOGICAL["Modelo lógico"]
+        PHYSICAL["Modelos físicos por dominio"]
+        MAPPING["Entity Mapping"]
+        CONTRACTS["Data Contracts"]
+    end
+
+    subgraph INTEGRATION["Interoperabilidad e integración"]
+        API["TM Forum Open APIs"]
+        REST["REST / OpenAPI"]
+        EVENTS["Event Streaming"]
+    end
+
+    subgraph PLATFORMS["Ecosistema tecnológico"]
+        OSS["OSS Platforms"]
+        BSS["BSS Platforms"]
+        ODA["ODA Components"]
+        MESH["Data Mesh"]
+        PRODUCTS["Data Products"]
+        ANALYTICS["Analytics & AI"]
+    end
+
+    PARTY --> CANONICAL
+    CUSTOMER --> CANONICAL
+    PRODUCT --> CANONICAL
+    SERVICE --> CANONICAL
+    RESOURCE --> CANONICAL
+    AGREEMENT --> CANONICAL
+    BILLING --> CANONICAL
+
+    SEMANTIC --> CONCEPTUAL
+    CONCEPTUAL --> LOGICAL
+    LOGICAL --> MAPPING
+    MAPPING --> PHYSICAL
+    LOGICAL --> CONTRACTS
+
+    CONTRACTS --> API
+    CONTRACTS --> REST
+    CONTRACTS --> EVENTS
+
+    API --> ODA
+    REST --> OSS
+    REST --> BSS
+    EVENTS --> ODA
+
+    PHYSICAL --> MESH
+    MESH --> PRODUCTS
+    PRODUCTS --> ANALYTICS
+    ODA --> OSS
+    ODA --> BSS
+
+    classDef canonical fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef domain fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef data fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef integration fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef platform fill:#e5e7eb,stroke:#64748b,color:#1f2937
+
+    class CANONICAL,ENTITIES,SEMANTIC canonical
+    class PARTY,CUSTOMER,PRODUCT,SERVICE,RESOURCE,AGREEMENT,BILLING domain
+    class CONCEPTUAL,LOGICAL,PHYSICAL,MAPPING,CONTRACTS data
+    class API,REST,EVENTS integration
+    class OSS,BSS,ODA,MESH,PRODUCTS,ANALYTICS platform
+```
+---
+
+### Estrategia de implementación del modelo canónico
+La implementación del modelo canónico de información de NovaTelco se apoyará en un conjunto de capacidades que permitirán establecer una gestión de datos estandarizada, interoperable y gobernada, tomando TM Forum SID como referencia semántica empresarial. Para ello, se definirán correspondencias entre las entidades del modelo SID y los modelos internos de cada dominio mediante procesos de Entity Mapping, complementados con Data Contracts que establecerán esquemas, atributos, reglas de validación y versiones para el intercambio de información. Asimismo, los modelos de datos de las APIs se alinearán con las estructuras de referencia, mientras que las capacidades de Master Data Management permitirán administrar entidades maestras como Party, Customer y Product. Finalmente, Metadata Management, Data Quality y Data Governance asegurarán la trazabilidad, confiabilidad, propiedad y control de los activos de información, fortaleciendo la interoperabilidad entre las plataformas OSS/BSS, los componentes ODA y los productos de datos de NovaTelco.
+| Capacidad | Implementación en NovaTelco | Resultado |
+|---|---|---|
+| Canonical Data Model | Adoptar SID como referencia semántica empresarial. | Consistencia conceptual entre dominios. |
+| Entity Mapping | Establecer correspondencias entre entidades SID y modelos internos. | Interoperabilidad semántica. |
+| Data Contracts | Definir esquemas, atributos, reglas y versiones de intercambio. | Intercambios controlados y confiables. |
+| API Data Models | Alinear los contratos de APIs con los modelos de información de referencia. | Integración estandarizada. |
+| Master Data Management | Gestionar entidades maestras como Party, Customer y Product. | Reducción de duplicidad e inconsistencias. |
+| Metadata Management | Administrar definiciones, clasificación, propietarios y linaje. | Trazabilidad y descubrimiento de información. |
+| Data Quality | Implementar reglas de calidad y validación por dominio. | Confiabilidad de los activos de datos. |
+| Data Governance | Establecer responsables, políticas y controles federados. | Gobierno y control empresarial. |
 ### Dominios de información
 
-| Dominio SID | Entidades conceptuales |
-|---|---|
-| Customer Domain | Customer, CustomerAccount, CustomerInteraction |
-| Party Domain | Party, Individual, Organization |
-| Product Domain | ProductOffering, ProductSpecification, Product |
-| Service Domain | Service, ServiceSpecification, ServiceConfiguration |
-| Resource Domain | Resource, ResourceSpecification, LogicalResource |
-| Common Domain | Address, GeographicLocation, Agreement |
-| Enterprise Domain | Organization, BusinessInteraction |
+Los dominios de información de NovaTelco representan una organización lógica de los activos de datos de acuerdo con las capacidades y responsabilidades de cada área empresarial. Su estructura se fundamenta en el modelo TM Forum SID, que proporciona una referencia semántica para identificar, clasificar y relacionar las principales entidades de información, mientras que el enfoque Data Mesh establece la responsabilidad de su administración y publicación como productos de datos. **Cada dominio contará con propietarios de datos (Data Owners), responsables de calidad (Data Stewards) y contratos de intercambio** que definirán las condiciones de acceso, consumo, seguridad y actualización de la información. Esta organización permitirá establecer límites de responsabilidad, reducir la duplicidad de datos, facilitar la interoperabilidad entre dominios y garantizar que la información pueda reutilizarse de manera confiable en procesos operativos, analíticos y de inteligencia artificial.
 
-La implementación utilizará un modelo canónico lógico basado en SID, adaptado mediante modelos de dominio específicos.
+### 3.2.1 Dominios de información
+La arquitectura de información de NovaTelco se organizará mediante **dominios conceptuales basados en TM Forum SID**, que permitirán estructurar y clasificar las entidades empresariales de acuerdo con su naturaleza y responsabilidad dentro del ecosistema de telecomunicaciones. Cada dominio agrupa conceptos relacionados con clientes, partes interesadas, productos, servicios, recursos, información transversal y estructura organizacional, estableciendo un modelo semántico común para los sistemas OSS/BSS y las plataformas digitales. Esta clasificación facilitará la definición de modelos de datos canónicos, la integración entre dominios, la trazabilidad de la información y la interoperabilidad mediante APIs. Asimismo, servirá como referencia para diseñar productos de datos bajo el enfoque Data Mesh, manteniendo la consistencia conceptual y permitiendo que cada dominio gestione sus datos de manera autónoma y gobernada.
 
-No se recomienda replicar indiscriminadamente todo el modelo SID en cada microservicio.
+| Dominio de información | Entidades canónicas | Descripción |
+|---|---|---|
+| Party | Party, Individual, Organization | Representa a las personas y organizaciones que participan en las relaciones empresariales. |
+| Customer | Customer, CustomerAccount, CustomerInteraction | Representa a los clientes, sus cuentas y las interacciones con NovaTelco. |
+| Product | ProductOffering, ProductSpecification, Product | Representa las ofertas comerciales, especificaciones y productos disponibles. |
+| Service | Service, ServiceSpecification, ServiceConfiguration | Representa los servicios contratados, sus especificaciones y configuraciones operativas. |
+| Resource | Resource, ResourceSpecification, LogicalResource | Representa los recursos físicos y lógicos que soportan los servicios de telecomunicaciones. |
+| Common | Address, GeographicLocation, Agreement | Agrupa información transversal utilizada por diferentes dominios empresariales. |
+| Enterprise | Organization, BusinessInteraction | Representa estructuras organizacionales e interacciones empresariales. |
+| Billing & Account | CustomerBill, BillingAccount, Payment | Representa la información asociada a facturación, cuentas y pagos. |
+
+*La implementación utilizará un modelo canónico lógico basado en SID, adaptado mediante modelos de dominio específicos.*
+
+>No se recomienda replicar indiscriminadamente todo el modelo SID en cada microservicio.
 
 ### Estrategia de interoperabilidad
+La estrategia de interoperabilidad de NovaTelco establece un modelo de integración semántica y técnica que garantiza la consistencia y el intercambio controlado de información entre los dominios empresariales, las plataformas OSS/BSS y los componentes ODA. TM Forum SID se utilizará como referencia semántica empresarial para estandarizar los conceptos, entidades y relaciones de información, mientras que las **TM Forum Open APIs establecerán los contratos externos de integración entre sistemas y consumidores**. Internamente, cada dominio podrá mantener modelos de información específicos de acuerdo con sus responsabilidades y límites funcionales (Bounded Contexts), evitando dependencias innecesarias respecto de una estructura de datos global. Asimismo, se implementarán Data Contracts para definir esquemas, reglas de calidad, responsabilidades y condiciones de intercambio entre dominios, complementados con mapeos explícitos entre los modelos canónicos, lógicos y físicos. Este enfoque permitirá mantener la autonomía de los dominios sin comprometer la interoperabilidad, trazabilidad y consistencia de la información empresarial.
 
 - SID como referencia semántica empresarial.
 - APIs TM Forum como contratos externos.
@@ -980,8 +1088,8 @@ No se recomienda replicar indiscriminadamente todo el modelo SID en cada microse
 - Mapeos explícitos entre modelos canónicos y físicos.
 
 ## 3.3 Data Mesh por dominios
+El modelo **Data Mesh de NovaTelco** se estructurará en cuatro dominios principales de datos: Network, Customer, Billing y Experience, cada uno responsable de gestionar, gobernar y publicar sus propios productos de datos (*Data Products*) bajo un esquema de propiedad descentralizada. El dominio Network administrará información relacionada con el desempeño, inventario y eventos de red; Customer será responsable de consolidar la información del cliente, sus interacciones y segmentación; Billing gestionará los registros de consumo, historial de pagos y analítica de ingresos; mientras que Experience concentrará los indicadores de satisfacción, recorridos del cliente y señales de abandono (*Churn*). Cada dominio contará con un **Data Owner** encargado de garantizar la calidad, disponibilidad, definición y ciclo de vida de sus activos de información, operando bajo principios de gobierno federado, contratos de datos y estándares empresariales compartidos para asegurar la interoperabilidad y el consumo confiable entre dominios.
 
-Se establecen cuatro dominios principales de datos.
 
 | Dominio | Data Products | Data Owner |
 |---|---|---|
@@ -1004,87 +1112,682 @@ Cada Data Product deberá incluir:
 
 ## 3.4 Arquitectura de streaming y analítica
 
-La telemetría de la red alimentará la plataforma de datos en tiempo real.
-
-### Fuentes de datos
-
-- 5G Core Network Functions.
-- Radio Access Network.
-- Network Management Systems.
-- OSS.
-- Customer Experience Platforms.
-- Billing and Charging.
-- IoT Devices.
-
-### Componentes tecnológicos de referencia
-
-- Apache Kafka para streaming.
-- Kafka Connect para integración.
-- Apache Flink para procesamiento de eventos.
-- Schema Registry para control de esquemas.
-- Object Storage para almacenamiento histórico.
-- Lakehouse para analítica.
-- Spark para procesamiento distribuido.
-- Trino para consultas federadas.
-- Catálogo de metadatos y linaje.
-
-### Diagrama de arquitectura de datos
+La **arquitectura de streaming y analítica de NovaTelco permitirá capturar, transportar, procesar y analizar en tiempo real los eventos y la telemetría generados por la infraestructura de red, los servicios digitales y las plataformas OSS/BSS**. Mediante una plataforma de procesamiento de eventos basada en Apache Kafka, los datos serán ingeridos desde fuentes operacionales, normalizados y procesados mediante motores de streaming para generar indicadores operativos, detectar anomalías y habilitar casos de uso de *analítica avanzada y AIOps*. La información procesada se distribuirá hacia los productos de datos de los dominios correspondientes y se almacenará en una plataforma analítica tipo Lakehouse, facilitando su explotación mediante herramientas de BI, modelos de inteligencia artificial y mecanismos de automatización. Este enfoque permitirá mejorar la observabilidad de la red, anticipar incidentes, optimizar el desempeño de los servicios y habilitar decisiones operativas basadas en datos.
 
 ```mermaid
 flowchart TB
-    subgraph SOURCES["Data Sources"]
-        RAN[5G RAN]
-        CORE[5G Core]
-        OSS[OSS Systems]
-        BSS[BSS and Billing]
-        CRM[CRM and Digital Channels]
+    subgraph SOURCES["Fuentes de datos"]
+        RAN["RAN / Radio Access Network"]
+        CORE["Mobile Core 4G / 5G"]
+        FIXED["Fixed Network"]
+        OSS["OSS / Network Management"]
+        BSS["BSS / Customer Platforms"]
+        IOT["IoT & Edge Devices"]
     end
 
-    subgraph INGESTION["Streaming and Ingestion"]
-        CONNECT[Kafka Connect]
-        KAFKA[Apache Kafka]
-        SCHEMA[Schema Registry]
-        FLINK[Apache Flink]
+    subgraph INGESTION["Ingesta de eventos"]
+        COLLECT["Telemetry Collectors"]
+        AGENTS["Event Agents"]
+        API["API / Webhooks"]
     end
 
-    subgraph PLATFORM["Data Platform"]
-        RAW[Raw Data Zone]
-        CURATED[Curated Data Zone]
-        GOLD[Data Products]
-        CATALOG[Data Catalog and Lineage]
+    subgraph STREAMING["Streaming Platform"]
+        KAFKA["Apache Kafka"]
+        TOPICS["Event Topics"]
+        SCHEMA["Schema Registry"]
     end
 
-    subgraph CONSUMERS["Data Consumers"]
-        BI[Enterprise Analytics]
-        AI[AI and ML Models]
-        AIOPS[AIOps]
-        CX[Customer Experience]
+    subgraph PROCESSING["Procesamiento en tiempo real"]
+        STREAM["Stream Processing"]
+        FILTER["Filtering & Enrichment"]
+        DETECT["Anomaly Detection"]
+        AGG["Real-Time Aggregation"]
     end
 
-    RAN --> CONNECT
-    CORE --> CONNECT
-    OSS --> CONNECT
-    BSS --> CONNECT
-    CRM --> CONNECT
+    subgraph DATA["Plataforma de datos"]
+        LAKE["Data Lakehouse"]
+        TSDB["Time-Series Database"]
+        CATALOG["Data Catalog & Lineage"]
+    end
 
-    CONNECT --> KAFKA
-    SCHEMA --> KAFKA
+    subgraph ANALYTICS["Analítica e inteligencia"]
+        BI["BI & Operational Dashboards"]
+        AI["AI / ML Models"]
+        AIOPS["AIOps & Predictive Analytics"]
+        KPI["Network & Service KPIs"]
+    end
+
+    subgraph ACTIONS["Consumo y automatización"]
+        ALERTS["Real-Time Alerts"]
+        NOC["Network Operations Center"]
+        AUTO["Closed-Loop Automation"]
+        PRODUCTS["Network Data Products"]
+    end
+
+    RAN --> COLLECT
+    CORE --> COLLECT
+    FIXED --> COLLECT
+    OSS --> AGENTS
+    BSS --> API
+    IOT --> COLLECT
+
+    COLLECT --> KAFKA
+    AGENTS --> KAFKA
+    API --> KAFKA
+
+    KAFKA --> TOPICS
+    TOPICS --> SCHEMA
+    TOPICS --> STREAM
+
+    STREAM --> FILTER
+    FILTER --> DETECT
+    FILTER --> AGG
+
+    DETECT --> TSDB
+    AGG --> LAKE
+    KAFKA --> LAKE
+    LAKE --> CATALOG
+
+    LAKE --> BI
+    LAKE --> AI
+    TSDB --> AIOPS
+    AI --> AIOPS
+    AIOPS --> KPI
+
+    KPI --> ALERTS
+    KPI --> PRODUCTS
+    ALERTS --> NOC
+    AIOPS --> AUTO
+    AUTO --> OSS
+```
+---
+### Fuentes de datos
+
+Las fuentes de datos de NovaTelco estarán constituidas por los sistemas, plataformas y dispositivos que generan información operativa, comercial y de experiencia del cliente. Estas fuentes proporcionarán datos estructurados y eventos en tiempo real que alimentarán la arquitectura de streaming y analítica, permitiendo obtener una visión integral del estado de la red, el consumo de servicios, el comportamiento de los clientes y el desempeño de las operaciones. **La integración de estas fuentes se realizará mediante mecanismos de telemetría, APIs, conectores y publicación de eventos, aplicando criterios de estandarización, calidad, seguridad y trazabilidad para garantizar que la información pueda ser procesada y consumida de manera confiable**.
+
+| Fuente de datos | Información generada | Aplicación en NovaTelco |
+|---|---|---|
+| 5G Core Network Functions | Eventos de red, sesiones, movilidad, tráfico y desempeño de funciones 5G. | Monitoreo del Core 5G, análisis de tráfico y optimización de servicios. |
+| Radio Access Network (RAN) | Señales de radio, cobertura, capacidad, calidad y utilización de celdas. | Optimización de cobertura, detección de degradaciones y planificación de capacidad. |
+| Network Management Systems | Alarmas, métricas, configuraciones, inventario y estado de los elementos de red. | Supervisión centralizada, gestión de fallas y administración de recursos. |
+| Operations Support Systems (OSS) | Órdenes de servicio, aprovisionamiento, inventario, incidentes y desempeño operacional. | Automatización de operaciones, gestión del ciclo de vida de servicios y assurance. |
+| Customer Experience Platforms | Interacciones, satisfacción, NPS, recorridos y comportamiento de clientes. | Customer 360, análisis de experiencia y predicción de abandono (Churn). |
+| Billing and Charging | Registros de consumo, cargos, saldos, facturación y transacciones. | Analítica de ingresos, control de consumo y detección de anomalías de facturación. |
+| IoT Devices | Telemetría, mediciones, ubicación, estados y eventos de dispositivos conectados. | Monitoreo de activos, soluciones IoT, analítica operacional y mantenimiento predictivo. |
+
+### Componentes tecnológicos de referencia
+
+La arquitectura tecnológica de referencia de NovaTelco contempla un ecosistema integrado de plataformas, herramientas y servicios que habilitan la transformación digital, la modernización de los sistemas OSS/BSS y la evolución hacia una operación empresarial cloud-native, multicloud, orientada a datos y habilitada por inteligencia artificial. **El catálogo abarca capacidades de integración y streaming de eventos, plataformas de datos y analítica, gobierno de información, arquitectura empresarial, infraestructura multicloud, inteligencia artificial, ciberseguridad, DevSecOps, observabilidad, FinOps, gestión de clientes, ERP e integración empresarial.** Incorpora tecnologías especializadas para la operación de telecomunicaciones, incluyendo gestión de productos, servicios, recursos, facturación y automatización de redes. Las soluciones mencionadas constituyen un conjunto de tecnologías de referencia y alternativas de mercado, cuya selección deberá evaluarse conforme a los requerimientos funcionales, principios arquitectónicos, interoperabilidad, seguridad, costos y capacidades operativas de NovaTelco, evitando dependencias innecesarias de proveedores y promoviendo una evolución tecnológica escalable, gobernada y sostenible.
+
+| Dominio arquitectónico | Capacidad / Componente | Productos y tecnologías de referencia | Aplicación en NovaTelco |
+|---|---|---|---|
+| **Streaming & Integration** | Event Streaming | Apache Kafka, Confluent Platform, Amazon MSK | Transporte y distribución de eventos en tiempo real. |
+| **Streaming & Integration** | Data Integration | Kafka Connect, Debezium, Fivetran, Informatica | Integración, replicación y captura de cambios (CDC). |
+| **Streaming & Integration** | Stream Processing | Apache Flink, Spark Structured Streaming, Kafka Streams | Procesamiento, enriquecimiento y análisis de eventos. |
+| **Streaming & Integration** | Schema Management | Confluent Schema Registry, Apicurio Registry | Control de esquemas, compatibilidad y evolución de contratos. |
+| **Streaming & Integration** | API Management | Apigee, Azure API Management, AWS API Gateway, Kong | Exposición, seguridad y administración de APIs. |
+| **Data Platform** | Data Lake | Amazon S3, Azure Data Lake Storage, Google Cloud Storage | Almacenamiento centralizado de datos estructurados y no estructurados. |
+| **Data Platform** | Lakehouse | Databricks, Snowflake, Microsoft Fabric | Integración de almacenamiento, ingeniería y analítica. |
+| **Data Platform** | Distributed Processing | Apache Spark, Databricks | Procesamiento distribuido y transformación de grandes volúmenes. |
+| **Data Platform** | Federated Query | Trino, Starburst, Dremio | Consultas distribuidas sobre múltiples fuentes de datos. |
+| **Data Platform** | Time-Series Database | InfluxDB, Amazon Timestream, TimescaleDB | Almacenamiento y consulta de métricas y telemetría de red. |
+| **Data Governance** | Data Catalog | Collibra, Alation, Informatica, Microsoft Purview | Catálogo, descubrimiento y clasificación de activos de datos. |
+| **Data Governance** | Data Quality | Informatica Data Quality, Ataccama, Talend | Validación, perfilamiento y monitoreo de calidad. |
+| **Data Governance** | Metadata & Lineage | Collibra, Microsoft Purview, Informatica | Gestión de metadatos, linaje y trazabilidad. |
+| **Data Governance** | Master Data Management | Informatica MDM, Reltio, SAP Master Data Governance | Gestión de entidades maestras como Party, Customer y Product. |
+| **Enterprise Architecture** | Enterprise Architecture Management | SAP LeanIX, Ardoq, Bizzdesign Horizzon | Gestión de capacidades, aplicaciones, tecnologías, dependencias y roadmaps. |
+| **Enterprise Architecture** | Business Process Management | SAP Signavio, ARIS, Camunda | Modelado, análisis y optimización de procesos empresariales. |
+| **Enterprise Architecture** | Enterprise Portfolio Management | Planview, ServiceNow Strategic Portfolio Management | Gestión de iniciativas, inversiones y portafolio de transformación. |
+| **Multicloud & Infrastructure** | Cloud Providers | AWS, Microsoft Azure, Google Cloud Platform | Infraestructura y servicios multicloud. |
+| **Multicloud & Infrastructure** | Container Platform | Red Hat OpenShift, Amazon EKS, Azure AKS, Google GKE | Orquestación y operación de aplicaciones cloud-native. |
+| **Multicloud & Infrastructure** | Infrastructure as Code | Terraform, OpenTofu, AWS CloudFormation | Aprovisionamiento automatizado y estandarizado. |
+| **Multicloud & Infrastructure** | Service Mesh | Istio, Linkerd, OpenShift Service Mesh | Comunicación segura y observabilidad entre servicios. |
+| **AI & Intelligence** | AI / ML Platforms | Amazon SageMaker, Azure Machine Learning, Google Vertex AI | Desarrollo, entrenamiento y despliegue de modelos. |
+| **AI & Intelligence** | Generative AI | Amazon Bedrock, Azure AI Foundry, Google Vertex AI | Implementación de soluciones empresariales basadas en GenAI. |
+| **AI & Intelligence** | Enterprise AI & RAG | Databricks Mosaic AI, LangChain, LlamaIndex | Construcción de asistentes, RAG y aplicaciones inteligentes. |
+| **AI & Intelligence** | Vector Databases | Pinecone, Weaviate, Milvus, pgvector | Indexación y búsqueda semántica para RAG. |
+| **AI & Intelligence** | MLOps / LLMOps | MLflow, Kubeflow, Weights & Biases | Gestión del ciclo de vida, evaluación y monitoreo de modelos. |
+| **AI & Intelligence** | AI Governance | IBM watsonx.governance, Credo AI, Microsoft Purview | Gobierno, evaluación, trazabilidad y control de riesgos de IA. |
+| **Cybersecurity** | Identity & Access Management | Microsoft Entra ID, Okta, Ping Identity | Gestión de identidades, autenticación y autorización. |
+| **Cybersecurity** | Privileged Access Management | CyberArk, BeyondTrust, Delinea | Control de cuentas privilegiadas y accesos administrativos. |
+| **Cybersecurity** | Zero Trust | Zscaler, Palo Alto Networks, Cloudflare | Acceso seguro basado en identidad, contexto y políticas. |
+| **Cybersecurity** | SIEM | Microsoft Sentinel, Splunk Enterprise Security, Google Security Operations | Correlación de eventos, monitoreo y detección de amenazas. |
+| **Cybersecurity** | SOAR / XDR | Palo Alto Cortex XSOAR, Cortex XDR, Microsoft Defender XDR | Automatización de respuesta y detección extendida. |
+| **Cybersecurity** | CNAPP / CSPM | Wiz, Prisma Cloud, Microsoft Defender for Cloud | Seguridad de cargas cloud, postura y riesgos multicloud. |
+| **Cybersecurity** | Vulnerability Management | Tenable, Qualys, Rapid7 | Identificación, priorización y seguimiento de vulnerabilidades. |
+| **Cybersecurity** | Application Security | Snyk, Checkmarx, Veracode, GitHub Advanced Security | Análisis de código, dependencias y seguridad de aplicaciones. |
+| **DevSecOps** | Source Code Management | GitHub Enterprise, GitLab, Bitbucket | Control de versiones y colaboración de desarrollo. |
+| **DevSecOps** | CI/CD | GitLab CI/CD, GitHub Actions, Jenkins, Azure DevOps | Integración, pruebas y despliegue automatizado. |
+| **DevSecOps** | Container Security | Aqua Security, Sysdig, Prisma Cloud | Protección de imágenes, contenedores y Kubernetes. |
+| **DevSecOps** | Secrets Management | HashiCorp Vault, AWS Secrets Manager, Azure Key Vault | Protección y administración de credenciales y secretos. |
+| **Observability & Operations** | Infrastructure Monitoring | Datadog, Dynatrace, New Relic | Monitoreo de infraestructura, aplicaciones y servicios. |
+| **Observability & Operations** | Log Management | Splunk, Elastic Stack, Grafana Loki | Centralización y análisis de registros operativos. |
+| **Observability & Operations** | Metrics & Tracing | Prometheus, Grafana, OpenTelemetry, Jaeger | Métricas, trazas distribuidas y observabilidad. |
+| **Observability & Operations** | ITSM / ITOM | ServiceNow, BMC Helix, Jira Service Management | Gestión de incidentes, cambios, problemas y operaciones TI. |
+| **FinOps** | Cloud Financial Management | Apptio Cloudability, Flexera One, VMware Tanzu CloudHealth | Visibilidad de costos, presupuestos y optimización cloud. |
+| **FinOps** | Cost Allocation | AWS Cost Explorer, Azure Cost Management, Google Cloud Billing | Asignación de costos por dominio, servicio y producto. |
+| **CRM & Customer** | Customer Relationship Management | Salesforce, Microsoft Dynamics 365, Oracle CX | Gestión comercial, clientes, interacciones y Customer 360. |
+| **CRM & Customer** | Customer Experience | Qualtrics, Medallia, Genesys Cloud | Medición de satisfacción, NPS y experiencia omnicanal. |
+| **ERP & Corporate** | Enterprise Resource Planning | SAP S/4HANA, Oracle Fusion Cloud ERP, Microsoft Dynamics 365 Finance | Gestión financiera, compras, recursos y operaciones empresariales. |
+| **ERP & Corporate** | Human Capital Management | Workday, SAP SuccessFactors, Oracle HCM Cloud | Gestión de talento, nómina y recursos humanos. |
+| **Telecom OSS/BSS** | Product & Catalog Management | Amdocs, Netcracker, Ericsson | Gestión de productos, ofertas y catálogos comerciales. |
+| **Telecom OSS/BSS** | Service & Resource Management | Netcracker, Ericsson, Nokia | Inventario, orquestación, aprovisionamiento y aseguramiento de servicios. |
+| **Telecom OSS/BSS** | Billing & Charging | Amdocs, Ericsson Charging, Netcracker | Facturación, rating, charging y gestión de ingresos. |
+| **Telecom OSS/BSS** | Network Automation | Nokia, Ericsson, Juniper Networks | Automatización, configuración y optimización de red. |
+| **Enterprise Integration** | Integration Platform | MuleSoft Anypoint Platform, Boomi, IBM App Connect | Integración entre aplicaciones empresariales y plataformas. |
+| **Enterprise Integration** | Event & Messaging | Apache Kafka, RabbitMQ, IBM MQ | Comunicación asíncrona e intercambio de mensajes. |
+| **Enterprise Integration** | B2B Integration | IBM Sterling, OpenText, Boomi | Integración con socios, proveedores y ecosistemas externos. |
+### Arquitectura Tecnológica Empresarial y Ecosistema de Plataformas de NovaTelco
+El siguiente diagrama presenta la **arquitectura tecnológica de referencia de NovaTelco**, organizada en doce dominios que integran las capacidades de arquitectura empresarial, infraestructura cloud y multicloud, integración, plataformas de datos, inteligencia artificial, ciberseguridad, DevSecOps, observabilidad, FinOps y aplicaciones corporativas. Asimismo, representa las principales relaciones de habilitación e interoperabilidad entre estos dominios y las plataformas de telecomunicaciones OSS/BSS. Esta visión proporciona un marco tecnológico unificado para orientar la modernización de aplicaciones, la automatización de operaciones, el gobierno tecnológico y la evolución hacia servicios digitales escalables, seguros e interoperables.
+```mermaid
+flowchart TB
+
+    N["NOVATELCO<br/>Enterprise Technology Reference Architecture"]
+
+    N --> A
+    N --> B
+    N --> C
+    N --> D
+    N --> E
+    N --> F
+    N --> G
+    N --> H
+    N --> I
+    N --> J
+    N --> K
+    N --> L
+
+    subgraph A["1. Enterprise Architecture"]
+        A1["Enterprise Architecture Management<br/>LeanIX | Ardoq | Bizzdesign"]
+        A2["Business Process Management<br/>Signavio | ARIS | Camunda"]
+        A3["Enterprise Portfolio Management<br/>Planview | ServiceNow SPM"]
+    end
+
+    subgraph B["2. Cloud Platform & Infrastructure"]
+        B1["Cloud Providers<br/>AWS | Microsoft Azure | GCP"]
+        B2["Container Platforms<br/>OpenShift | EKS | AKS | GKE"]
+        B3["Infrastructure as Code<br/>Terraform | OpenTofu | CloudFormation"]
+        B4["Service Mesh<br/>Istio | Linkerd"]
+    end
+
+    subgraph C["3. Streaming & Enterprise Integration"]
+        C1["Event Streaming<br/>Kafka | Confluent | Amazon MSK"]
+        C2["Data Integration & CDC<br/>Kafka Connect | Debezium | Fivetran"]
+        C3["Stream Processing<br/>Flink | Spark | Kafka Streams"]
+        C4["Schema Management<br/>Schema Registry | Apicurio"]
+        C5["API Management<br/>Apigee | Azure APIM | AWS API Gateway | Kong"]
+        C6["Enterprise Integration<br/>MuleSoft | Boomi | IBM App Connect"]
+        C7["Messaging & B2B<br/>RabbitMQ | IBM MQ | IBM Sterling"]
+    end
+
+    subgraph D["4. Data Platform & Governance"]
+        D1["Data Lake<br/>Amazon S3 | ADLS | Google Cloud Storage"]
+        D2["Lakehouse<br/>Databricks | Snowflake | Fabric"]
+        D3["Distributed Processing<br/>Spark | Databricks"]
+        D4["Federated Query<br/>Trino | Starburst | Dremio"]
+        D5["Time-Series Database<br/>InfluxDB | Timestream | TimescaleDB"]
+        D6["Data Catalog & Governance<br/>Collibra | Alation | Purview"]
+        D7["Data Quality & Lineage<br/>Informatica | Ataccama"]
+        D8["Master Data Management<br/>Reltio | Informatica MDM | SAP MDG"]
+    end
+
+    subgraph E["5. AI & Intelligence"]
+        E1["AI / ML Platforms<br/>SageMaker | Azure ML | Vertex AI"]
+        E2["Generative AI<br/>Bedrock | Azure AI Foundry | Vertex AI"]
+        E3["Enterprise AI & RAG<br/>Mosaic AI | LangChain | LlamaIndex"]
+        E4["Vector Databases<br/>Pinecone | Weaviate | Milvus | pgvector"]
+        E5["MLOps / LLMOps<br/>MLflow | Kubeflow | W&B"]
+        E6["AI Governance<br/>watsonx.governance | Credo AI"]
+    end
+
+    subgraph F["6. Cybersecurity & Identity"]
+        F1["Identity & Access Management<br/>Entra ID | Okta | Ping Identity"]
+        F2["Privileged Access Management<br/>CyberArk | BeyondTrust | Delinea"]
+        F3["Zero Trust<br/>Zscaler | Palo Alto | Cloudflare"]
+        F4["SIEM / SOAR / XDR<br/>Sentinel | Splunk | Cortex | Defender"]
+        F5["Cloud Security<br/>Wiz | Prisma Cloud | Defender for Cloud"]
+        F6["Vulnerability Management<br/>Tenable | Qualys | Rapid7"]
+        F7["Application Security<br/>Snyk | Checkmarx | Veracode"]
+    end
+
+    subgraph G["7. DevSecOps & Software Delivery"]
+        G1["Source Code Management<br/>GitHub | GitLab | Bitbucket"]
+        G2["CI/CD Pipelines<br/>GitHub Actions | GitLab CI | Jenkins"]
+        G3["Container Security<br/>Aqua | Sysdig | Prisma Cloud"]
+        G4["Secrets Management<br/>Vault | AWS Secrets Manager | Azure Key Vault"]
+        G5["Artifact Repository<br/>JFrog Artifactory | Nexus | Azure Artifacts"]
+        G6["Container Registry<br/>ECR | ACR | GAR | Harbor"]
+        G7["Software Supply Chain<br/>SBOM | Cosign | Trivy | SCA"]
+    end
+
+    subgraph H["8. Observability & IT Operations"]
+        H1["Infrastructure Monitoring<br/>Datadog | Dynatrace | New Relic"]
+        H2["Log Management<br/>Splunk | Elastic | Grafana Loki"]
+        H3["Metrics & Distributed Tracing<br/>Prometheus | Grafana | OpenTelemetry"]
+        H4["ITSM / ITOM<br/>ServiceNow | BMC Helix | Jira SM"]
+    end
+
+    subgraph I["9. FinOps"]
+        I1["Cloud Financial Management<br/>Cloudability | Flexera | CloudHealth"]
+        I2["Cost Allocation & Optimization<br/>AWS Cost Explorer | Azure Cost Management"]
+    end
+
+    subgraph J["10. CRM & Customer Experience"]
+        J1["Customer Relationship Management<br/>Salesforce | Dynamics 365 | Oracle CX"]
+        J2["Customer Experience<br/>Qualtrics | Medallia | Genesys Cloud"]
+    end
+
+    subgraph K["11. ERP & Corporate Applications"]
+        K1["Enterprise Resource Planning<br/>SAP S/4HANA | Oracle Fusion | Dynamics 365"]
+        K2["Human Capital Management<br/>Workday | SuccessFactors | Oracle HCM"]
+    end
+
+    subgraph L["12. Telecom OSS/BSS"]
+        L1["Product & Catalog Management<br/>Amdocs | Netcracker | Ericsson"]
+        L2["Service & Resource Management<br/>Netcracker | Ericsson | Nokia"]
+        L3["Billing & Charging<br/>Amdocs | Ericsson Charging | Netcracker"]
+        L4["Network Automation<br/>Nokia | Ericsson | Juniper"]
+    end
+
+    B --> C
+    B --> D
+    B --> E
+    B --> F
+    B --> G
+    G --> B
+
+    C --> D
+    C --> J
+    C --> L
+
+    D --> E
+    D --> J
+    D --> L
+
+    F --> B
+    F --> C
+    F --> G
+    F --> J
+    F --> L
+
+    G --> H
+    B --> H
+    D --> H
+    E --> H
+    L --> H
+
+    I --> B
+    I --> D
+    I --> E
+
+    A --> B
+    A --> C
+    A --> D
+    A --> L
+
+    J --> L
+    K --> C
+    K --> D
+
+    L --> C
+    L --> D
+    L --> E
+```
+---
+## Plataformas Cloud, Multicloud Networking e Identidad Empresarial
+
+El **ecosistema tecnológico de referencia de NovaTelco establece las plataformas, herramientas y componentes necesarios para diseñar, desarrollar, integrar, desplegar, proteger y operar las capacidades empresariales y digitales de la organización**. Comprende infraestructura cloud y multicloud, conectividad de redes, gestión de identidades y accesos, plataformas de contenedores, Kubernetes, ingeniería de plataformas, automatización de infraestructura mediante IaC, repositorios de código y artefactos, registros de imágenes, pipelines CI/CD, gestión de secretos y certificados, así como capacidades de seguridad, observabilidad y gobierno tecnológico. Este ecosistema integra tecnologías de AWS, Microsoft Azure y Google Cloud Platform, junto con soluciones especializadas de distintos fabricantes, bajo principios de interoperabilidad, automatización, seguridad por diseño, escalabilidad y portabilidad. Su propósito es proporcionar una base tecnológica estandarizada que habilite arquitecturas cloud-native, microservicios, prácticas DevSecOps y operaciones multicloud, manteniendo el control corporativo sobre el ciclo de vida de las aplicaciones, la infraestructura y los servicios de NovaTelco.
+
+| Dominio arquitectónico | Capacidad / Componente | Productos y tecnologías de referencia | Aplicación en NovaTelco |
+|---|---|---|---|
+| Cloud Platform | Amazon Web Services (AWS) | Amazon EC2, EKS, S3, RDS, Lambda, VPC, IAM, Direct Connect | Plataforma principal para desplegar aplicaciones, servicios digitales, infraestructura y capacidades de datos e IA. |
+| Cloud Platform | Microsoft Azure | Azure Virtual Machines, AKS, Blob Storage, Azure SQL, Functions, Virtual Network | Hospedaje de aplicaciones empresariales, integración con ecosistema Microsoft y servicios corporativos. |
+| Cloud Platform | Google Cloud Platform (GCP) | Compute Engine, GKE, Cloud Storage, BigQuery, Cloud Run, Vertex AI | Analítica avanzada, inteligencia artificial, procesamiento de datos y servicios cloud-native. |
+| Cloud Platform | Hybrid Cloud Management | Azure Arc, AWS Systems Manager, Google Anthos / GKE Enterprise | Administración y gobierno de recursos distribuidos entre nubes públicas y entornos on-premises. |
+| Cloud Platform | Cloud Landing Zones | AWS Control Tower, Azure Landing Zones, Google Cloud Foundation Fabric | Estandarización de cuentas, suscripciones, proyectos, redes, seguridad, políticas y controles de gobierno. |
+| Cloud Platform | Cloud Governance | AWS Organizations, Azure Policy, Google Cloud Organization Policy | Aplicación de políticas empresariales, controles de cumplimiento, segregación de ambientes y gobierno multicloud. |
+| Cloud Platform | Infrastructure as Code | Terraform, OpenTofu, AWS CloudFormation, Azure Bicep, Google Cloud Deployment Manager | Automatización y aprovisionamiento consistente de infraestructura cloud. |
+| Cloud Platform | Cloud FinOps | Apptio Cloudability, Flexera One, VMware Tanzu CloudHealth, AWS Cost Explorer, Azure Cost Management | Gestión financiera, optimización de consumo, asignación de costos y control presupuestal multicloud. |
+| Multicloud Networking | Multicloud Network Architecture | AWS Transit Gateway, Azure Virtual WAN, Google Cloud Network Connectivity Center | Interconexión y administración centralizada de redes entre proveedores cloud y centros de datos. |
+| Multicloud Networking | Multicloud Networking Software | Aviatrix, Alkira, Prosimo, Cisco Multicloud Defense | Diseño, operación, conectividad, segmentación y visibilidad de redes distribuidas entre múltiples nubes. |
+| Multicloud Networking | Network Virtualization / SDN | Cisco ACI, VMware NSX, Juniper Apstra | Segmentación, automatización y administración de redes virtualizadas en entornos empresariales. |
+| Multicloud Networking | Cloud WAN / SD-WAN | Cisco Catalyst SD-WAN, Fortinet Secure SD-WAN, HPE Aruba Networking EdgeConnect | Conectividad segura entre sucursales, centros de datos, nubes públicas y plataformas corporativas. |
+| Multicloud Networking | Cloud Interconnect | AWS Direct Connect, Azure ExpressRoute, Google Cloud Interconnect, Megaport | Conectividad privada, dedicada y de alto rendimiento entre infraestructura empresarial y proveedores cloud. |
+| Multicloud Networking | Network Security | Palo Alto Networks, Fortinet, Check Point, Cisco Secure Firewall | Protección perimetral, inspección de tráfico, segmentación y controles de seguridad entre nubes. |
+| Multicloud Networking | Network Observability | Kentik, ThousandEyes, Datadog, Dynatrace | Monitoreo de conectividad, latencia, disponibilidad, rendimiento y experiencia de red multicloud. |
+| Identity & Access Management | Enterprise IAM | Microsoft Entra ID, Okta, Ping Identity, ForgeRock / PingAM, Keycloak | Administración centralizada de identidades, autenticación, autorización y acceso a aplicaciones empresariales. |
+| Identity & Access Management | Identity Provider (IdP) | Microsoft Entra ID, Okta Workforce Identity, PingOne, Keycloak | Proveedor central de identidad para autenticación de usuarios, aplicaciones, servicios y terceros. |
+| Identity & Access Management | Customer Identity and Access Management (CIAM) | Microsoft Entra External ID, Okta Customer Identity, PingOne for Customers, Auth0 | Gestión de identidades, registro, autenticación y experiencia de acceso para clientes B2C y B2B. |
+| Identity & Access Management | Single Sign-On (SSO) | Microsoft Entra ID, Okta, PingFederate, Keycloak | Acceso unificado a aplicaciones corporativas mediante autenticación federada. |
+| Identity & Access Management | Multi-Factor Authentication (MFA) | Microsoft Authenticator, Okta Verify, PingID, Duo Security | Autenticación reforzada para usuarios, administradores y accesos privilegiados. |
+| Identity & Access Management | Privileged Access Management (PAM) | CyberArk, BeyondTrust, Delinea | Administración, protección y auditoría de cuentas privilegiadas y accesos administrativos. |
+| Identity & Access Management | Identity Governance and Administration (IGA) | SailPoint, Saviynt, Microsoft Entra ID Governance, One Identity | Gestión del ciclo de vida de identidades, aprovisionamiento, recertificación y segregación de funciones. |
+| Identity & Access Management | Directory Services | Microsoft Active Directory, Microsoft Entra Domain Services, OpenLDAP, 389 Directory Server | Administración de directorios empresariales, usuarios, grupos, atributos y políticas de acceso. |
+| Identity & Access Management | LDAP Directory | OpenLDAP, 389 Directory Server, Microsoft Active Directory | Consulta y administración de identidades y atributos mediante el protocolo LDAP. |
+| Identity & Access Management | Identity Federation | Microsoft Entra ID, Okta, PingFederate, Keycloak | Federación de identidades entre organizaciones, aplicaciones, proveedores cloud y socios comerciales. |
+| Identity & Access Management | Identity Protocols | LDAP, LDAPS, SAML 2.0, OAuth 2.0, OpenID Connect (OIDC), SCIM 2.0 | Estandarización de autenticación, autorización, federación y sincronización de identidades. |
+| Identity & Access Management | Workload Identity | AWS IAM Roles, Azure Managed Identities, Google Workload Identity Federation, SPIFFE/SPIRE | Identidades seguras para aplicaciones, contenedores, microservicios y cargas de trabajo sin depender de credenciales estáticas. |
+| Identity & Access Management | Secrets Management | HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, Google Secret Manager | Protección, almacenamiento, rotación y distribución de secretos, certificados y credenciales. |
+| Identity & Access Management | Zero Trust Identity | Microsoft Entra Conditional Access, Zscaler, Okta, Palo Alto Networks | Aplicación de acceso contextual, evaluación continua de confianza y políticas de mínimo privilegio. |
+| Identity & Access Management | Certificate Management / PKI | Microsoft AD CS, DigiCert, Venafi, HashiCorp Vault PKI | Gestión de certificados digitales, infraestructura de clave pública y confianza entre servicios. |
+| **Container Platform** | Container Runtime | containerd, CRI-O, Docker Engine, Podman | Ejecución y administración de contenedores para empaquetar y desplegar aplicaciones de manera consistente. |
+| **Container Platform** | Container Orchestration | Kubernetes, Amazon EKS, Azure AKS, Google GKE | Orquestación de contenedores, escalabilidad, recuperación automática y administración de cargas de trabajo distribuidas. |
+| **Container Platform** | Enterprise Kubernetes Platform | Red Hat OpenShift, VMware Tanzu Kubernetes Grid, SUSE Rancher | Administración empresarial de clústeres Kubernetes, políticas, operación multicluster y despliegues híbridos. |
+| **Container Platform** | Container Image Registry | Amazon Elastic Container Registry (ECR), Azure Container Registry (ACR), Google Artifact Registry, Harbor | Almacenamiento, versionamiento, distribución y control de imágenes de contenedores. |
+| **Container Platform** | Container Image Build | Docker BuildKit, Buildah, Cloud Native Buildpacks | Construcción estandarizada y reproducible de imágenes de contenedores. |
+| **Container Platform** | Container Security | Aqua Security, Sysdig Secure, Prisma Cloud, Microsoft Defender for Containers | Protección de imágenes, contenedores y cargas de trabajo durante las etapas de construcción y ejecución. |
+| **Container Platform** | Kubernetes Security | Kyverno, Open Policy Agent (OPA) Gatekeeper, Falco | Aplicación de políticas, detección de comportamientos anómalos y controles de seguridad en clústeres. |
+| **Container Platform** | Kubernetes Ingress & Gateway | NGINX Ingress Controller, Traefik, Kong Gateway, Istio Gateway | Administración del tráfico de entrada, exposición de servicios y enrutamiento hacia aplicaciones desplegadas en Kubernetes. |
+| **Container Platform** | Kubernetes Backup & Recovery | Velero, Kasten by Veeam, Trilio | Respaldo y recuperación de aplicaciones, configuraciones y recursos persistentes de Kubernetes. |
+| **DevSecOps & Software Delivery** | Source Code Management | GitHub Enterprise, GitLab, Bitbucket, Azure Repos | Administración de repositorios Git, control de versiones, colaboración y trazabilidad del código fuente. |
+| **DevSecOps & Software Delivery** | Code Repository Management | GitHub Enterprise, GitLab, Bitbucket Data Center, Azure Repos | Centralización del código fuente, ramas, etiquetas, revisiones y políticas de protección de repositorios. |
+| **DevSecOps & Software Delivery** | CI/CD Pipelines | GitHub Actions, GitLab CI/CD, Jenkins, Azure DevOps | Automatización de integración continua, pruebas, construcción y despliegue de aplicaciones. |
+| **DevSecOps & Software Delivery** | Artifact Repository | JFrog Artifactory, Sonatype Nexus Repository, Azure Artifacts | Almacenamiento, versionamiento y distribución de artefactos binarios y paquetes de software. |
+| **DevSecOps & Software Delivery** | Package Registry | GitHub Packages, GitLab Package Registry, Azure Artifacts, JFrog Artifactory | Administración de paquetes Maven, npm, NuGet, PyPI, Helm y otros formatos utilizados por los equipos de desarrollo. |
+| **DevSecOps & Software Delivery** | Container Registry | Amazon ECR, Azure Container Registry, Google Artifact Registry, Harbor, JFrog Artifactory | Publicación y distribución controlada de imágenes de contenedores entre ambientes de desarrollo, pruebas y producción. |
+| **DevSecOps & Software Delivery** | Infrastructure as Code (IaC) | Terraform, OpenTofu, Pulumi, AWS CloudFormation, Azure Bicep | Definición, aprovisionamiento y administración automatizada de infraestructura cloud y multicloud. |
+| **DevSecOps & Software Delivery** | Configuration Management | Ansible, Puppet, Chef, Salt Project | Automatización de configuraciones, administración de servidores y estandarización de ambientes tecnológicos. |
+| **DevSecOps & Software Delivery** | GitOps | Argo CD, Flux CD, OpenShift GitOps | Sincronización y despliegue declarativo de aplicaciones e infraestructura mediante repositorios Git como fuente de verdad. |
+| **DevSecOps & Software Delivery** | Release Management | Azure DevOps, GitLab, GitHub Actions, Jenkins, Harness | Control de versiones, promoción entre ambientes, aprobaciones y trazabilidad de liberaciones. |
+| **DevSecOps & Software Delivery** | Artifact Signing & Verification | Sigstore Cosign, Notation, Sigstore Fulcio, Rekor | Firma y verificación de imágenes y artefactos para garantizar su integridad y procedencia. |
+| **DevSecOps & Software Delivery** | Software Supply Chain Security | Snyk, Sonatype Lifecycle, JFrog Xray, GitHub Advanced Security | Identificación de riesgos en dependencias, componentes de terceros y cadena de suministro de software. |
+| **DevSecOps & Software Delivery** | Software Bill of Materials (SBOM) | Syft, CycloneDX, SPDX, Trivy | Generación y administración de inventarios de componentes y dependencias de software. |
+| **DevSecOps & Software Delivery** | Vulnerability Scanning | Trivy, Grype, Snyk, Aqua Security, Qualys | Análisis de vulnerabilidades en código, dependencias, imágenes de contenedores e infraestructura. |
+| **DevSecOps & Software Delivery** | Static Application Security Testing (SAST) | SonarQube, Checkmarx, Veracode, GitHub CodeQL | Identificación temprana de vulnerabilidades y defectos de seguridad en el código fuente. |
+| **DevSecOps & Software Delivery** | Dynamic Application Security Testing (DAST) | OWASP ZAP, Burp Suite Enterprise, Invicti | Evaluación de vulnerabilidades en aplicaciones durante su ejecución. |
+| **DevSecOps & Software Delivery** | Infrastructure Policy as Code | Open Policy Agent, HashiCorp Sentinel, Checkov, Terraform Compliance | Validación automatizada de políticas de seguridad, cumplimiento y configuración de infraestructura. |
+| **Secrets & Certificate Management** | Enterprise Secrets Management | HashiCorp Vault, CyberArk Secrets Manager, Akeyless | Administración centralizada de secretos, credenciales, tokens y claves utilizados por aplicaciones y servicios. |
+| **Secrets & Certificate Management** | Cloud Secrets Management | AWS Secrets Manager, Azure Key Vault, Google Secret Manager | Almacenamiento seguro, acceso controlado y rotación de credenciales en los proveedores cloud. |
+| **Secrets & Certificate Management** | Kubernetes Secrets Management | External Secrets Operator, HashiCorp Vault Secrets Operator, Sealed Secrets | Integración de secretos externos con aplicaciones y cargas de trabajo desplegadas en Kubernetes. |
+| **Secrets & Certificate Management** | Key Management Service (KMS) | AWS KMS, Azure Key Vault Managed HSM, Google Cloud KMS, Thales CipherTrust | Administración del ciclo de vida de claves criptográficas y protección de información sensible. |
+| **Secrets & Certificate Management** | Certificate Lifecycle Management | Venafi, DigiCert, Keyfactor, HashiCorp Vault PKI | Emisión, distribución, renovación, revocación y monitoreo de certificados digitales. |
+| **Secrets & Certificate Management** | Hardware Security Module (HSM) | Thales Luna HSM, AWS CloudHSM, Azure Managed HSM | Protección de claves criptográficas y ejecución de operaciones criptográficas en entornos de alta seguridad. |
+| **Platform Engineering** | Internal Developer Platform (IDP) | Backstage, Humanitec, Port, OpsLevel | Provisión de una plataforma interna para desarrolladores con plantillas, servicios, catálogos y autoservicio. |
+| **Platform Engineering** | Developer Portal | Backstage, Port, Cortex | Catálogo de aplicaciones, APIs, componentes, documentación y capacidades reutilizables de NovaTelco. |
+| **Platform Engineering** | Application Templates / Scaffolding | Backstage Software Templates, Cookiecutter, Yeoman | Estandarización de estructuras de proyectos y creación automatizada de nuevos servicios y aplicaciones. |
+| **Platform Engineering** | Developer Experience | Backstage, GitHub Copilot, GitLab Duo | Simplificación del ciclo de desarrollo, documentación, colaboración y acceso a herramientas empresariales. |
+| **Platform Engineering** | Service Catalog | Backstage, ServiceNow CMDB, Port | Inventario de servicios, componentes tecnológicos, responsables, dependencias y relaciones operativas. |
+| **Platform Engineering** | Platform Observability | Prometheus, Grafana, OpenTelemetry, Datadog | Monitoreo de la plataforma de desarrollo, clústeres, pipelines y servicios compartidos. |
+
+### Ecosistema Tecnológico Cloud-Native, Multicloud y DevSecOps de NovaTelco
+
+El ecosistema tecnológico de referencia de NovaTelco integra las plataformas, herramientas y servicios necesarios para habilitar una infraestructura empresarial moderna, segura, automatizada y escalable. La arquitectura contempla proveedores cloud como AWS, Microsoft Azure y Google Cloud Platform; conectividad multicloud; gestión centralizada de identidades y accesos; orquestación de contenedores mediante Kubernetes; automatización de infraestructura con IaC; repositorios de código, artefactos e imágenes; pipelines CI/CD; gestión de secretos, certificados y claves criptográficas; así como capacidades de Platform Engineering, GitOps y seguridad de la cadena de suministro de software. Estos componentes permiten estandarizar el ciclo de vida de las aplicaciones y servicios digitales, promover prácticas DevSecOps, fortalecer el gobierno tecnológico y facilitar la operación híbrida y multicloud, manteniendo la interoperabilidad, trazabilidad, seguridad por diseño y autonomía de los equipos de desarrollo.
+
+```mermaid
+flowchart TB
+
+    N["NOVATELCO<br/>Cloud-Native & Multicloud Technology Ecosystem"]
+
+    N --> A
+    N --> B
+    N --> C
+    N --> D
+    N --> E
+    N --> F
+    N --> G
+    N --> H
+
+    subgraph A["1. Cloud Platform & Infrastructure"]
+        A1["Cloud Providers<br/>AWS | Microsoft Azure | GCP"]
+        A2["Hybrid Cloud Management<br/>Azure Arc | AWS Systems Manager"]
+        A3["Cloud Landing Zones<br/>Control Tower | Azure Landing Zones"]
+        A4["Cloud Governance<br/>Organizations | Azure Policy"]
+        A5["Cloud FinOps<br/>Cloudability | Flexera"]
+    end
+
+    subgraph B["2. Multicloud Networking"]
+        B1["Multicloud Networking<br/>Aviatrix | Alkira | Prosimo"]
+        B2["Cloud Network Architecture<br/>Transit Gateway | Virtual WAN"]
+        B3["SD-WAN / Cloud WAN<br/>Cisco | Fortinet | HPE Aruba"]
+        B4["Private Connectivity<br/>Direct Connect | ExpressRoute | Interconnect"]
+        B5["Network Security<br/>Palo Alto | Fortinet | Check Point"]
+    end
+
+    subgraph C["3. Identity & Access Management"]
+        C1["Enterprise IdP<br/>Entra ID | Okta | Ping Identity"]
+        C2["Directory Services<br/>Active Directory | OpenLDAP"]
+        C3["Identity Federation<br/>SAML | OAuth 2.0 | OIDC | SCIM"]
+        C4["IAM / CIAM / SSO / MFA"]
+        C5["IGA / PAM<br/>SailPoint | CyberArk | BeyondTrust"]
+        C6["Workload Identity<br/>SPIFFE / SPIRE | Cloud IAM"]
+    end
+
+    subgraph D["4. Container Platform & Kubernetes"]
+        D1["Container Runtime<br/>containerd | CRI-O | Podman"]
+        D2["Container Build<br/>BuildKit | Buildah"]
+        D3["Kubernetes<br/>EKS | AKS | GKE"]
+        D4["Enterprise Kubernetes<br/>OpenShift | Rancher | Tanzu"]
+        D5["Container Registry<br/>ECR | ACR | GAR | Harbor"]
+        D6["Ingress & Service Mesh<br/>NGINX | Kong | Istio | Linkerd"]
+        D7["Kubernetes Security<br/>Kyverno | OPA | Falco"]
+        D8["Backup & Recovery<br/>Velero | Kasten"]
+    end
+
+    subgraph E["5. DevSecOps & Software Delivery"]
+        E1["Source Code Repository<br/>GitHub | GitLab | Bitbucket"]
+        E2["CI/CD Pipelines<br/>GitHub Actions | GitLab CI | Jenkins"]
+        E3["Build & Package<br/>Maven | npm | BuildKit"]
+        E4["Artifact Repository<br/>JFrog Artifactory | Nexus | Azure Artifacts"]
+        E5["Package Registry<br/>Maven | npm | NuGet | PyPI"]
+        E6["GitOps<br/>Argo CD | Flux CD"]
+        E7["Release Management<br/>Harness | Azure DevOps"]
+        E8["Software Supply Chain<br/>SBOM | Cosign | Trivy"]
+    end
+
+    subgraph F["6. Secrets & Certificate Management"]
+        F1["Enterprise Secrets Manager<br/>HashiCorp Vault | CyberArk"]
+        F2["Cloud Secrets Manager<br/>AWS Secrets Manager | Azure Key Vault"]
+        F3["Kubernetes Secrets<br/>External Secrets Operator | Sealed Secrets"]
+        F4["Key Management Service<br/>AWS KMS | Azure Managed HSM | Cloud KMS"]
+        F5["Certificate Lifecycle<br/>Venafi | DigiCert | Keyfactor"]
+        F6["PKI / HSM<br/>Vault PKI | Thales Luna"]
+    end
+
+    subgraph G["7. Platform Engineering"]
+        G1["Internal Developer Platform<br/>Backstage | Humanitec | Port"]
+        G2["Developer Portal<br/>Backstage | Cortex"]
+        G3["Service Catalog<br/>Applications | APIs | Components"]
+        G4["Golden Paths & Templates<br/>Software Scaffolding"]
+        G5["Self-Service Provisioning<br/>Infrastructure | Kubernetes | Pipelines"]
+    end
+
+    subgraph H["8. Security & Observability"]
+        H1["Application & Container Security<br/>Snyk | Aqua | Sysdig"]
+        H2["Infrastructure Security<br/>Wiz | Prisma Cloud"]
+        H3["Policy as Code<br/>OPA | Sentinel | Checkov"]
+        H4["Infrastructure Monitoring<br/>Datadog | Dynatrace"]
+        H5["Logs, Metrics & Traces<br/>Splunk | Prometheus | Grafana | OTel"]
+        H6["ITSM / ITOM<br/>ServiceNow | BMC Helix"]
+    end
+
+    A1 --> B1
+    A1 --> D3
+    A2 --> A1
+    A3 --> A1
+    A4 --> A1
+    A5 --> A1
+
+    B1 --> B2
+    B2 --> B3
+    B2 --> B4
+    B5 --> B1
+
+    C1 --> C3
+    C2 --> C1
+    C3 --> D3
+    C4 --> A1
+    C5 --> C1
+    C6 --> D3
+
+    A1 --> D3
+    D1 --> D2
+    D2 --> D5
+    D3 --> D4
+    D5 --> D3
+    D6 --> D3
+    D7 --> D3
+    D8 --> D3
+
+    E1 --> E2
+    E2 --> E3
+    E3 --> E4
+    E3 --> E5
+    E3 --> D2
+    D2 --> D5
+    E4 --> E2
+    E5 --> E2
+    D5 --> E8
+    E8 --> E6
+    E6 --> D3
+    E7 --> E6
+
+    F1 --> D3
+    F2 --> A1
+    F3 --> D3
+    F4 --> F1
+    F5 --> F6
+    F6 --> A1
+
+    G1 --> G2
+    G2 --> G3
+    G3 --> G4
+    G4 --> G5
+    G5 --> E2
+    G5 --> D3
+    G5 --> A1
+
+    H1 --> D3
+    H2 --> A1
+    H3 --> A1
+    H3 --> D3
+    H4 --> A1
+    H5 --> D3
+    H5 --> A1
+    H6 --> H4
+
+    C1 -. "Identidad y acceso" .-> A1
+    C6 -. "Identidad de cargas" .-> D3
+    F1 -. "Secretos y credenciales" .-> E2
+    F3 -. "Secretos de aplicaciones" .-> D3
+    H5 -. "Telemetría" .-> G1
+```
+---
+### Diagrama de arquitectura de datos de NovaTelco – Ecosistema tecnológico de referencia
+El siguiente diagrama actualiza la arquitectura de datos incorporando los componentes tecnológicos del portafolio que corresponden directamente a este dominio: integración y captura de datos, streaming, procesamiento distribuido, almacenamiento Data Lake y Lakehouse, bases de datos de series temporales, gobierno y calidad de datos, metadatos, linaje y gestión de datos maestros. También contempla las plataformas de analítica e inteligencia artificial como consumidores de los productos de datos, manteniendo la interoperabilidad con los sistemas OSS/BSS, CRM y las plataformas empresariales de NovaTelco.
+
+```mermaid
+flowchart TB
+
+    subgraph SOURCES["1. Fuentes de datos empresariales y telecomunicaciones"]
+        RAN["5G RAN<br/>Telemetría y rendimiento"]
+        CORE["5G Core<br/>Sesiones y eventos"]
+        OSS["OSS<br/>Inventario, órdenes e incidentes"]
+        BSS["BSS & Billing<br/>Consumo, cargos y facturación"]
+        CRM["CRM & Digital Channels<br/>Clientes e interacciones"]
+        ERP["ERP<br/>Finanzas y operaciones"]
+    end
+
+    subgraph INTEGRATION["2. Integración, ingesta y streaming"]
+        API["API Management<br/>Apigee | Azure API Management<br/>AWS API Gateway | Kong"]
+        CDC["Data Integration & CDC<br/>Kafka Connect | Debezium<br/>Fivetran | Informatica"]
+        KAFKA["Event Streaming<br/>Apache Kafka | Confluent<br/>Amazon MSK"]
+        SCHEMA["Schema Management<br/>Confluent Schema Registry<br/>Apicurio Registry"]
+        FLINK["Stream Processing<br/>Apache Flink | Kafka Streams<br/>Spark Structured Streaming"]
+    end
+
+    subgraph DATA_PLATFORM["3. Plataforma de datos"]
+        LAKE["Data Lake<br/>Amazon S3 | Azure Data Lake Storage<br/>Google Cloud Storage"]
+        RAW["Raw Data Zone<br/>Datos originales"]
+        SPARK["Distributed Processing<br/>Apache Spark | Databricks"]
+        CURATED["Curated Data Zone<br/>Datos depurados y estandarizados"]
+        LAKEHOUSE["Lakehouse<br/>Databricks | Snowflake<br/>Microsoft Fabric"]
+        QUERY["Federated Query<br/>Trino | Starburst | Dremio"]
+        TIMESERIES["Time-Series Database<br/>InfluxDB | Amazon Timestream<br/>TimescaleDB"]
+        PRODUCTS["Data Products<br/>Customer 360 | Network Performance<br/>Product Inventory | Revenue Analytics"]
+    end
+
+    subgraph GOVERNANCE["4. Gobierno y gestión de datos"]
+        CATALOG["Data Catalog<br/>Collibra | Alation<br/>Informatica | Microsoft Purview"]
+        QUALITY["Data Quality<br/>Informatica | Ataccama | Talend"]
+        LINEAGE["Metadata & Data Lineage<br/>Collibra | Purview | Informatica"]
+        MDM["Master Data Management<br/>Informatica MDM | Reltio<br/>SAP Master Data Governance"]
+        SID["Modelo semántico empresarial<br/>TM Forum SID"]
+    end
+
+    subgraph CONSUMERS["5. Consumo y explotación de datos"]
+        BI["Enterprise Analytics & BI<br/>Power BI | Tableau | Qlik | Looker"]
+        AI["AI / ML Platforms<br/>SageMaker | Azure ML<br/>Google Vertex AI"]
+        GENAI["Generative AI & RAG<br/>Amazon Bedrock | Azure AI Foundry<br/>Vertex AI | LangChain | LlamaIndex"]
+        VECTOR["Vector Databases<br/>Pinecone | Weaviate<br/>Milvus | pgvector"]
+        MLOPS["MLOps / LLMOps<br/>MLflow | Kubeflow<br/>Weights & Biases"]
+        AIOPS["AIOps & Network Intelligence"]
+        CX["Customer Experience Analytics"]
+    end
+
+    subgraph SECURITY["6. Seguridad y control transversal"]
+        IAM["Identity & Access Management<br/>Microsoft Entra ID | Okta | Ping"]
+        PROTECTION["Data Security & Access Control<br/>Encryption | Masking | Classification"]
+        AUDIT["Audit & Data Observability<br/>Monitoring | Logs | Data Lineage"]
+    end
+
+    RAN --> CDC
+    CORE --> CDC
+    OSS --> CDC
+    BSS --> CDC
+    CRM --> API
+    ERP --> CDC
+
+    API --> KAFKA
+    CDC --> KAFKA
+    SCHEMA -. "Contratos y esquemas" .-> KAFKA
     KAFKA --> FLINK
 
     FLINK --> RAW
-    RAW --> CURATED
-    CURATED --> GOLD
-    CATALOG --- GOLD
+    FLINK --> TIMESERIES
+    RAW --> LAKE
+    LAKE --> SPARK
+    SPARK --> CURATED
+    CURATED --> LAKEHOUSE
+    LAKEHOUSE --> QUERY
+    QUERY --> PRODUCTS
+    CURATED --> PRODUCTS
+    TIMESERIES --> PRODUCTS
 
-    GOLD --> BI
-    GOLD --> AI
-    GOLD --> AIOPS
-    GOLD --> CX
+    SID -. "Referencia semántica" .-> MDM
+    SID -. "Modelo de información" .-> PRODUCTS
+    MDM --> PRODUCTS
+
+    CATALOG -. "Catálogo y descubrimiento" .-> LAKE
+    CATALOG -. "Metadatos" .-> LAKEHOUSE
+    QUALITY -. "Reglas y validaciones" .-> CURATED
+    LINEAGE -. "Trazabilidad" .-> PRODUCTS
+    PRODUCTS --> CATALOG
+    PRODUCTS --> QUALITY
+    PRODUCTS --> LINEAGE
+
+    PRODUCTS --> BI
+    PRODUCTS --> AI
+    PRODUCTS --> GENAI
+    PRODUCTS --> AIOPS
+    PRODUCTS --> CX
+
+    GENAI --> VECTOR
+    VECTOR --> GENAI
+    AI --> MLOPS
+    GENAI --> MLOPS
+
+    IAM -. "Identidad y permisos" .-> LAKE
+    IAM -. "Control de acceso" .-> LAKEHOUSE
+    IAM -. "Acceso a productos" .-> PRODUCTS
+    PROTECTION -. "Protección de información" .-> DATA_PLATFORM
+    AUDIT -. "Monitoreo y trazabilidad" .-> DATA_PLATFORM
+    AUDIT -. "Observabilidad" .-> INTEGRATION
 ```
+---
 
 ## 3.5 Gobierno de datos
 
-El gobierno federado será coordinado por un Data Governance Council.
+El gobierno de datos de NovaTelco establecerá un modelo federado, coordinado por un Data Governance Council, responsable de definir las políticas, estándares, principios y mecanismos de control para garantizar que la información sea confiable, segura, consistente y aprovechable en toda la organización. Este modelo distribuirá las responsabilidades entre los dominios empresariales, manteniendo una dirección estratégica centralizada y una gestión operativa descentralizada. El **Chief Data Officer (CDO)** liderará la estrategia y el gobierno; **Data Domain Owners** asumirán la responsabilidad de sus dominios; los Data Product Owners gestionarán el ciclo de vida de los productos de datos; los Data Stewards velarán por la calidad, definición y semántica; **Data Engineers** implementarán los pipelines; los Data Architects asegurarán el modelado y la interoperabilidad; **Security Officers** establecerán los controles de clasificación y protección de la información. Esta estructura permitirá fortalecer la rendición de cuentas, la calidad de los activos de datos y el cumplimiento de las políticas corporativas.
 
 | Rol | Responsabilidad |
 |---|---|
@@ -1110,24 +1813,27 @@ Controles obligatorios:
 ---
 
 # 4. Inteligencia Artificial y Automatización (Autonomous Networks)
+La estrategia de **Inteligencia Artificial y Automatización de NovaTelco** establece la evolución hacia un modelo operativo *AI-Driven*, en el que la inteligencia artificial, la analítica avanzada y la automatización se integran transversalmente en los procesos empresariales y tecnológicos. El objetivo es transformar progresivamente una operación reactiva en una operación predictiva y autónoma, capaz de anticipar eventos, identificar patrones, optimizar recursos y ejecutar acciones inteligentes con una intervención humana cada vez más enfocada en la supervisión y la toma de decisiones estratégicas. Esta visión contempla la aplicación de IA en la operación y optimización de redes, atención al cliente, gestión comercial, ingeniería, administración de infraestructura, prevención de fraude y gestión de incidentes, estableciendo las bases para implementar capacidades de **AIOps, GenAI, agentes inteligentes, automatización de procesos y Autonomous Networks**.
 
 ## 4.1 Visión AI-Driven
 
-NovaTelco evolucionará de una operación reactiva a una operación predictiva y progresivamente autónoma.
+La visión AI-Driven de NovaTelco plantea una transformación progresiva desde un modelo operativo reactivo hacia uno predictivo , cada vez más autónomo, mediante la incorporación de inteligencia artificial, analítica avanzada , automatización en los procesos empresariales y tecnológicos. **La IA se establecerá como una capacidad transversal para optimizar la operación de redes, mejorar la atención y experiencia del cliente, fortalecer la toma de decisiones comerciales, acelerar las actividades de ingeniería, gestionar eficientemente la infraestructura, prevenir fraudes y anticipar o resolver incidentes**. Esta evolución permitirá aprovechar los datos operativos y comerciales para identificar patrones, predecir comportamientos, recomendar acciones y automatizar decisiones bajo mecanismos de supervisión, gobierno y control, sentando las bases para desarrollar capacidades de AIOps, GenAI y Autonomous Networks.
 
 La inteligencia artificial se convertirá en una capacidad transversal para:
 
-- Operación de redes.
-- Atención al cliente.
-- Optimización comercial.
-- Ingeniería.
-- Gestión de infraestructura.
-- Prevención de fraude.
-- Gestión de incidentes.
+| Dominio de aplicación | Capacidad de inteligencia artificial | Tecnologías y enfoques de referencia | Aplicación en NovaTelco | Beneficio esperado |
+|---|---|---|---|---|
+| Operación de redes | AIOps & Network Intelligence | Machine Learning, Anomaly Detection, Predictive Analytics | Detectar anomalías, anticipar degradaciones y optimizar el rendimiento de la red. | Mayor disponibilidad y reducción de incidentes. |
+| Atención al cliente | Conversational AI & Customer Intelligence | GenAI, LLMs, RAG, Virtual Assistants | Implementar asistentes inteligentes, automatizar consultas y personalizar la atención. | Mejor experiencia del cliente y reducción de tiempos de atención. |
+| Optimización comercial | AI-Driven Sales & Personalization | Predictive Models, Recommendation Engines, Customer Analytics | Identificar oportunidades comerciales, recomendar ofertas y anticipar necesidades de los clientes. | Incremento de conversión, ARPU y retención. |
+| Ingeniería | AI-Assisted Engineering | Generative AI, Code Assistants, AIOps, Knowledge Assistants | Apoyar el desarrollo de software, análisis de código, documentación y resolución de problemas técnicos. | Mayor productividad y aceleración del ciclo de desarrollo. |
+| Gestión de infraestructura | Predictive Infrastructure Management | Predictive Maintenance, ML, Resource Optimization | Anticipar fallas, optimizar capacidad y administrar recursos de infraestructura cloud y de red. | Reducción de costos y mayor eficiencia operativa. |
+| Prevención de fraude | Fraud Detection & Risk Intelligence | Anomaly Detection, Classification Models, Graph Analytics | Identificar transacciones sospechosas, patrones anómalos y comportamientos potencialmente fraudulentos. | Reducción de pérdidas y fortalecimiento de controles. |
+| Gestión de incidentes | Intelligent Incident Management | Event Correlation, Root Cause Analysis, Generative AI | Correlacionar eventos, identificar causas raíz, priorizar incidentes y recomendar acciones correctivas. | Menor MTTR y mayor continuidad del servicio. |
 
 ## 4.2 Autonomous Networks: niveles 4 y 5
 
-Se utilizará el modelo de madurez de Autonomous Networks de TM Forum.
+El modelo de Autonomous Networks de TM Forum establece una escala de madurez que permite a NovaTelco evaluar y orientar la evolución de sus operaciones de red hacia niveles crecientes de automatización e inteligencia. La estrategia tendrá como objetivo alcanzar los niveles **L4 (Alta autonomía) y L5 (Autonomía completa)**, pasando de la ejecución de tareas automatizadas a la gestión inteligente de operaciones de extremo a extremo. En el nivel L4, la red podrá tomar decisiones y ejecutar acciones autónomas dentro de escenarios, condiciones y políticas previamente definidos, manteniendo mecanismos de supervisión y escalamiento humano. En el nivel L5, se buscará una operación autónoma integral, capaz de percibir, analizar, decidir y actuar de manera inteligente a lo largo del ciclo de vida de los servicios y recursos de red. Esta evolución se apoyará en capacidades de AIOps, analítica predictiva, closed-loop automation, inteligencia artificial y orquestación, acompañadas de indicadores de madurez, gobierno y control para asegurar una transición gradual, confiable y medible.
 
 | Nivel | Características | Objetivo |
 |---|---|---|
@@ -1139,24 +1845,86 @@ Se utilizará el modelo de madurez de Autonomous Networks de TM Forum.
 
 La meta es alcanzar nivel 4 en dominios operativos seleccionados y establecer una trayectoria hacia nivel 5.
 
-No se asumirá que toda la red puede alcanzar L5 de forma simultánea.
+>No se asumirá que toda la red puede alcanzar L5 de forma simultánea.
 
+### Diagrama de secuencia – Autonomous Networks L4 y L5
+
+El diagrama representa la interacción entre la infraestructura de red, la plataforma de monitoreo, los motores de AIOps e inteligencia artificial, el orquestador autónomo y el equipo de operaciones. Se muestran los escenarios de decisión para los niveles L4 y L5, diferenciando las acciones que pueden ejecutarse autónomamente de aquellas que requieren validación o intervención humana.
+```mermaid
+sequenceDiagram
+    autonumber
+
+    participant RED as Infraestructura de Red
+    participant MON as Monitoreo y Telemetría
+    participant AIOPS as Motor AIOps / IA
+    participant POL as Motor de Políticas
+    participant ORQ as Orquestador Autónomo
+    participant OPS as NOC / Equipo de Operaciones
+    participant AUD as Gobierno y Auditoría
+
+    loop Monitoreo continuo
+        RED->>MON: Enviar métricas, eventos y alarmas
+        MON->>AIOPS: Transmitir telemetría procesada
+        AIOPS->>AIOPS: Detectar anomalías y analizar causa raíz
+
+        alt No se detecta anomalía
+            AIOPS-->>MON: Mantener operación normal
+        else Se detecta anomalía
+            AIOPS->>POL: Enviar diagnóstico y acción recomendada
+            POL->>POL: Evaluar riesgo, impacto y políticas
+
+            alt Nivel L4 - Acción dentro de escenarios definidos
+                POL->>ORQ: Autorizar ejecución autónoma
+                ORQ->>RED: Ejecutar acción correctiva
+                RED-->>ORQ: Confirmar resultado
+                ORQ->>AIOPS: Reportar resultado de ejecución
+
+            else Nivel L4 - Acción fuera de políticas
+                POL->>OPS: Solicitar intervención humana
+                OPS->>POL: Autorizar, rechazar o ajustar acción
+                POL->>ORQ: Enviar decisión autorizada
+                ORQ->>RED: Ejecutar acción aprobada
+                RED-->>ORQ: Confirmar resultado
+
+            else Nivel L5 - Acción segura y dentro de límites
+                POL->>ORQ: Autorizar decisión autónoma end-to-end
+                ORQ->>RED: Ejecutar acciones coordinadas
+                RED-->>ORQ: Reportar estado de los servicios
+                ORQ->>AIOPS: Confirmar resultado y aprendizaje
+
+            else Nivel L5 - Riesgo o condición no controlada
+                POL->>OPS: Escalar situación excepcional
+                OPS->>ORQ: Definir acción supervisada
+                ORQ->>RED: Ejecutar acción de contingencia
+                RED-->>ORQ: Confirmar resultado
+            end
+
+            ORQ->>AUD: Registrar decisión, ejecución y evidencias
+            AIOPS->>AUD: Reportar métricas y resultados
+            AUD-->>AIOPS: Retroalimentar políticas y controles
+        end
+    end
+```
 ## 4.3 Casos de uso prioritarios
+Los **casos de uso prioritarios de inteligencia artificial y automatización de NovaTelco** representan las iniciativas de mayor valor para acelerar la transformación hacia una operación empresarial inteligente, predictiva y progresivamente autónoma. Su selección considera el impacto en la experiencia del cliente, la eficiencia operativa, la disponibilidad de los servicios, la optimización de costos y la generación de nuevas oportunidades de negocio. Estos casos contemplan la aplicación de AIOps para redes 5G, asistentes inteligentes basados en GenAI, mantenimiento predictivo de infraestructura, detección de fraude, automatización de procesos empresariales, análisis predictivo de clientes y optimización comercial. Cada iniciativa contará con objetivos, capacidades tecnológicas, indicadores de desempeño y mecanismos de gobierno que permitan evaluar sus resultados, gestionar los riesgos asociados y establecer una hoja de ruta de implementación alineada con la estrategia empresarial de NovaTelco.
 
 ### Caso 1. AIOps para redes 5G
 
-**Problema:** Los incidentes de red pueden generar degradación del servicio y afectar a miles de clientes.
+**Problema:** Los incidentes y anomalías en la infraestructura de redes 5G pueden provocar degradación del servicio, interrupciones de conectividad y afectaciones a miles de clientes, impactando los niveles de disponibilidad, calidad y experiencia del usuario. Los modelos tradicionales de monitoreo reactivo dificultan la correlación de eventos, la identificación oportuna de causas raíz y la anticipación de fallas, incrementando los tiempos de diagnóstico y resolución (MTTR).
 
+**Objetivo:** Implementar una plataforma de AIOps que permita evolucionar hacia una operación de red predictiva y automatizada, mediante el análisis inteligente de telemetría, eventos, alarmas y métricas de desempeño.
 **Solución:**
 
-- Recopilación de métricas y eventos.
-- Detección de anomalías.
-- Correlación de alarmas.
-- Predicción de fallas.
-- Identificación de causa raíz.
-- Ejecución de acciones correctivas controladas.
+- Recopilación y procesamiento de telemetría de RAN, 5G Core y redes de transporte.
+- Integración de eventos mediante una plataforma de streaming basada en Apache Kafka.
+- Detección de anomalías utilizando modelos de Machine Learning.
+- Correlación inteligente de alarmas e identificación de causas raíz.
+- Predicción de fallas y degradaciones de servicio.
+- Evaluación de impacto, confianza y riesgo de las acciones recomendadas.
+- Ejecución de remediaciones automatizadas mediante orquestación.
+- Validación de resultados y retroalimentación continua de los modelos de IA.
 
-Flujo:
+**Flujo:**
 
 ```mermaid
 flowchart TD
@@ -1179,10 +1947,20 @@ Ejemplos de automatización:
 - Ajustes de configuración.
 - Mitigación de degradación de servicios.
 
-Las acciones que afecten servicios críticos deberán utilizar políticas de autorización, límites operativos y mecanismos de rollback.
+>Las acciones que afecten servicios críticos deberán utilizar políticas de autorización, límites operativos y mecanismos de rollback.
 
 ### Caso 2. GenAI y agentes autónomos
+**Problema:** La dispersión de información entre plataformas empresariales, OSS/BSS, sistemas de atención al cliente y repositorios técnicos dificulta el acceso oportuno al conocimiento, incrementa los tiempos de respuesta y genera actividades manuales en los procesos operativos y de ingeniería. Asimismo, la falta de integración entre herramientas limita la capacidad de automatizar tareas y aprovechar el conocimiento institucional.
 
+**Objetivo:** Implementar una plataforma empresarial de IA generativa (GenAI) y agentes autónomos que permita interactuar con los sistemas corporativos, consultar información contextualizada, ejecutar tareas y asistir a los equipos de negocio, operaciones, ingeniería y arquitectura, bajo mecanismos de seguridad, autorización y supervisión.
+
+**Solución propuesta:**
+
+| Agente inteligente | Capacidades funcionales | Aplicación en NovaTelco |
+|---|---|---|
+| Customer Service Agent | Consultar productos, revisar pedidos, explicar facturas, consultar inventarios y crear solicitudes de soporte. | Automatizar la atención al cliente y habilitar experiencias conversacionales omnicanal. |
+| Engineering Copilot | Analizar incidentes, consultar documentación técnica, interpretar logs, recomendar procedimientos y generar borradores de cambios de infraestructura. | Acelerar el diagnóstico, la resolución de problemas y las actividades de ingeniería. |
+| Architecture Copilot | Evaluar el cumplimiento de estándares, consultar Architecture Decision Records (ADR), detectar desviaciones arquitectónicas y recomendar patrones de integración. | Fortalecer el gobierno de arquitectura y facilitar la toma de decisiones tecnológicas. |
 Aplicaciones:
 
 **Customer Service Agent**
@@ -1227,11 +2005,30 @@ flowchart TB
     GUARD --> RESPONSE[Response to User]
 ```
 
-Los agentes no tendrán acceso irrestricto a sistemas productivos. Las herramientas deberán aplicar autenticación, autorización granular, validación de parámetros, auditoría y segregación de funciones.
+>Los agentes no tendrán acceso irrestricto a sistemas productivos. Las herramientas deberán aplicar autenticación, autorización granular, validación de parámetros, auditoría y segregación de funciones.
 
-### Caso 3. Churn Prediction
+### Caso 3. Churn Prediction (Predicción de abandono de clientes)
 
-Objetivo: anticipar la probabilidad de abandono de clientes.
+**Problema:** La pérdida de clientes (Customer Churn) representa un riesgo para los ingresos, la rentabilidad y la participación de mercado de NovaTelco. La identificación tardía de clientes insatisfechos o con alta probabilidad de abandono limita la capacidad de implementar estrategias de retención oportunas y personalizadas.
+
+**Objetivo:** Implementar modelos de Machine Learning y analítica predictiva que permitan identificar clientes con alta probabilidad de abandono, anticipar sus patrones de comportamiento y generar acciones proactivas de retención, optimizando la experiencia del cliente y reduciendo la pérdida de ingresos.
+
+**Capacidades analíticas**
+| Capacidad analítica | Descripción | Aplicación en NovaTelco | Resultado esperado |
+|---|---|---|---|
+| Customer 360 | Consolidación de información comercial, contractual, operativa y de interacción del cliente. | Integrar datos de CRM, BSS, facturación, consumo, soporte y canales digitales. | Visión integral del cliente para mejorar la precisión analítica. |
+| Data Quality & Data Integration | Validación, estandarización e integración de datos provenientes de diferentes sistemas. | Garantizar consistencia, integridad y disponibilidad de las variables utilizadas en los modelos de churn. | Mayor confiabilidad de los modelos predictivos. |
+| Behavioral Analytics | Análisis de patrones de consumo, interacción y comportamiento digital. | Identificar cambios en hábitos de consumo, disminución de actividad y señales tempranas de desinterés. | Detección anticipada de comportamientos asociados al abandono. |
+| Churn Propensity Scoring | Asignación de una puntuación de propensión al abandono para cada cliente. | Calcular y actualizar periódicamente el riesgo individual de churn. | Priorización de clientes según su probabilidad de abandono. |
+| Early Warning System | Identificación de señales tempranas que indican un posible abandono. | Generar alertas ante incidentes recurrentes, caída de consumo, quejas o cambios de comportamiento. | Intervención proactiva antes de la cancelación. |
+| Survival Analysis | Estimación del tiempo probable hasta que ocurra el abandono. | Identificar ventanas de riesgo y momentos oportunos para ejecutar campañas de retención. | Mejor planificación de las acciones comerciales. |
+| Customer Lifetime Value (CLV) | Estimación del valor económico esperado de la relación con cada cliente. | Priorizar estrategias de retención considerando rentabilidad, ingresos y valor futuro. | Optimización de inversiones y presupuestos de retención. |
+| Sentiment Analysis | Análisis de sentimientos y opiniones expresadas en interacciones con clientes. | Procesar comentarios, reclamaciones, encuestas y conversaciones de soporte. | Identificación de insatisfacción y riesgos de abandono. |
+| Campaign Optimization | Optimización de campañas comerciales mediante modelos predictivos y experimentación. | Seleccionar clientes, ofertas, canales y momentos adecuados para ejecutar campañas de retención. | Incremento de conversión y efectividad comercial. |
+| Uplift Modeling | Estimación del impacto incremental de una acción de retención sobre el comportamiento del cliente. | Identificar qué clientes tienen mayor probabilidad de permanecer gracias a una intervención específica. | Evitar incentivos innecesarios y mejorar el retorno de inversión. |
+| Recommendation Engine | Generación de recomendaciones personalizadas de productos, servicios y beneficios. | Proponer cambios de plan, paquetes, descuentos y servicios adicionales según las necesidades del cliente. | Mayor personalización, fidelización y retención. |
+| Model Monitoring & Drift Detection | Supervisión del desempeño de los modelos y detección de cambios en los datos o patrones de comportamiento. | Monitorear precisión, estabilidad, sesgos y degradación de los modelos de churn. | Mantener la confiabilidad y vigencia de las predicciones. |
+| Retention KPI & ROI Analytics | Medición del impacto de las estrategias de retención y su rentabilidad. | Evaluar churn rate, retention rate, CLV, tasa de conversión y costo por cliente retenido. | Demostrar el valor de negocio de la solución. |
 
 Variables:
 
@@ -1253,30 +2050,325 @@ Modelo:
 
 Resultado esperado: campañas de retención basadas en señales de comportamiento y valor empresarial, respetando las preferencias y derechos de privacidad.
 
-### Caso 4. Hiper-personalización
+#### Arquitectura analítica integral de Customer Churn
+El **siguiente diagrama representa el flujo integral de la arquitectura analítica de Customer Churn de NovaTelco, desde la consolidación de información mediante Customer 360 , los procesos de integración y calidad de datos, hasta la generación de predicciones y ejecución de estrategias de retención**. El proceso incorpora ingeniería de características, análisis del comportamiento, modelos predictivos, explicabilidad y puntuación de propensión al abandono para identificar y segmentar clientes según su nivel de riesgo. Posteriormente, utiliza métricas de valor del cliente (CLV), modelos de impacto incremental (Uplift Modeling) y motores de recomendación (Next Best Action) para seleccionar y optimizar las acciones comerciales de retención. Finalmente, los indicadores de desempeño y retorno de inversión permiten evaluar los resultados, mientras que la supervisión de modelos y la retroalimentación continua facilitan su recalibración y mejora. Este enfoque transforma la predicción del abandono en una estrategia proactiva, medible y orientada a maximizar la fidelización y el valor del ciclo de vida del cliente.
 
-Aplicación de IA para:
+```mermaid
+flowchart TD
+    A[Customer 360 y fuentes de datos] --> B[Data Quality e Integration]
+    B --> C[Feature Engineering y Behavioral Analytics]
+    C --> D[Churn Prediction Models]
+    D --> E[Explainability y Propensity Scoring]
+    E --> F[Customer Segmentation y Early Warning]
+    F --> G[CLV y Uplift Modeling]
+    G --> H[Next Best Action y Recommendation Engine]
+    H --> I[Campaign Optimization]
+    I --> J[Customer Retention]
+    J --> K[Retention KPI y ROI Analytics]
+    K --> L[Model Monitoring y Feedback]
+    L --> D
+```
+### Caso 4. Hiper-personalización (AI-Driven Customer Experience)
 
-- Recomendación de productos.
-- Optimización de ofertas.
-- Segmentación dinámica.
-- Personalización de experiencias.
-- Next Best Offer.
-- Customer Lifetime Value.
+**Problema:** NovaTelco gestiona clientes con diferentes necesidades, patrones de consumo, preferencias y comportamientos digitales. Las estrategias comerciales tradicionales, basadas en segmentos estáticos y campañas generalizadas, limitan la capacidad de ofrecer productos y servicios relevantes en el momento adecuado. Esta situación puede generar ofertas poco atractivas, menor conversión comercial, oportunidades de venta no identificadas y una experiencia de cliente poco diferenciada.
 
-## 4.4 Plataforma MLOps / LLMOps
+**Objetivo:** Implementar una plataforma de hiper-personalización basada en inteligencia artificial y analítica avanzada que permita comprender el comportamiento individual de cada cliente, anticipar sus necesidades y generar recomendaciones, ofertas y experiencias personalizadas en tiempo real. La solución buscará incrementar la conversión comercial, fortalecer la fidelización, optimizar el ARPU y maximizar el Customer Lifetime Value (CLV).
 
-| Capa | Componentes | Responsabilidad |
+**Solución propuesta:**
+
+| Capacidad analítica | Descripción | Aplicación en NovaTelco | Resultado esperado |
+|---|---|---|---|
+| Customer 360 | Consolidación de información comercial, contractual, transaccional y de comportamiento. | Integrar datos de CRM, BSS, facturación, consumo, canales digitales e interacciones. | Visión integral y contextualizada de cada cliente. |
+| Recommendation Engine | Modelos de recomendación basados en preferencias, consumo y comportamiento. | Recomendar planes móviles, paquetes de datos, servicios digitales, entretenimiento y soluciones adicionales. | Incrementar la relevancia de las recomendaciones y las oportunidades de venta. |
+| Dynamic Customer Segmentation | Segmentación dinámica mediante modelos de Machine Learning y clustering. | Agrupar clientes según necesidades, patrones de consumo, preferencias, rentabilidad y comportamiento. | Adaptar las estrategias comerciales a segmentos cambiantes. |
+| Next Best Offer (NBO) | Motor de decisión que identifica la oferta comercial más relevante para cada cliente. | Seleccionar planes, descuentos, beneficios y servicios complementarios considerando el contexto y perfil del cliente. | Mejorar la conversión comercial y el ARPU. |
+| Next Best Action (NBA) | Recomendación de la siguiente acción óptima durante el ciclo de relación con el cliente. | Determinar si conviene ofrecer una promoción, contactar al cliente, resolver una incidencia o evitar una comunicación comercial. | Optimizar la interacción y la experiencia del cliente. |
+| Customer Lifetime Value (CLV) | Estimación del valor económico esperado de la relación con cada cliente. | Calcular el valor presente y potencial de los clientes para priorizar inversiones comerciales y de fidelización. | Maximizar la rentabilidad y el valor de vida del cliente. |
+| Offer Optimization | Optimización de ofertas mediante modelos predictivos y análisis de respuesta comercial. | Determinar descuentos, beneficios, paquetes y condiciones comerciales adecuados para cada perfil. | Incrementar la efectividad de las campañas y controlar costos promocionales. |
+| Real-Time Personalization | Personalización contextual basada en eventos y comportamiento en tiempo real. | Adaptar ofertas y contenidos en aplicaciones móviles, portales web, contact center y canales digitales. | Proporcionar experiencias oportunas y consistentes en todos los canales. |
+| Customer Journey Analytics | Análisis de recorridos e interacciones del cliente a través de los distintos canales. | Identificar puntos de fricción, oportunidades de venta y momentos relevantes para personalizar la experiencia. | Mejorar la experiencia omnicanal y reducir el abandono. |
+| Campaign Optimization | Optimización de campañas mediante experimentación, modelos de respuesta y análisis de resultados. | Seleccionar audiencias, canales, horarios y ofertas para cada campaña comercial. | Mejorar conversión, retorno de inversión y eficiencia comercial. |
+
+**Flujo de arquitectura y procesamiento**
+
+El siguiente diagrama representa el **flujo de arquitectura y procesamiento de la solución de hiper-personalización de NovaTelco**, desde la integración de información proveniente de CRM, BSS, facturación y canales digitales hasta la generación de experiencias comerciales personalizadas. La arquitectura consolida los datos mediante una visión unificada del cliente (*Customer 360*) y una plataforma de datos que habilita procesos de calidad, integración e ingeniería de características (*Feature Engineering*). Posteriormente, los modelos de Machine Learning analizan patrones de comportamiento, segmentación y valor del cliente (CLV) para alimentar motores de recomendación, *Next Best Offer* y *Next Best Action*. Estas capacidades convergen en un motor de decisiones que selecciona las ofertas y acciones más relevantes para cada cliente, habilitando su entrega contextual en los diferentes canales de interacción. Finalmente, las respuestas de los clientes y los resultados de las campañas retroalimentan los modelos y mecanismos de optimización, estableciendo un ciclo continuo de aprendizaje y mejora de la experiencia, la conversión comercial y la fidelización.
+
+```mermaid
+flowchart TD
+    A[Fuentes de datos: CRM, BSS, Billing, Digital Channels] --> B[Customer 360]
+    B --> C[Data Integration and Quality]
+    C --> D[Customer Data Platform / Data Products]
+    D --> E[Feature Engineering]
+    E --> F[Behavioral Analytics and Customer Segmentation]
+    F --> G[Machine Learning Models]
+    G --> H[Customer Lifetime Value]
+    G --> I[Recommendation Engine]
+    G --> J[Next Best Offer]
+    G --> K[Next Best Action]
+    H --> L[Decision Engine]
+    I --> L
+    J --> L
+    K --> L
+    L --> M[Real-Time Personalization]
+    M --> N[Omnichannel Engagement]
+    N --> O[Customer Interaction and Feedback]
+    O --> P[Campaign and Model Optimization]
+    P --> G
+```
+
+**Tecnologías de referencia:**
+
+| Dominio tecnológico | Productos y tecnologías | Aplicación en NovaTelco |
 |---|---|---|
-| Data Foundation | Data Lakehouse, Feature Store | Datos y características |
-| Model Development | Notebooks, Training Pipelines | Desarrollo |
-| Model Registry | Model Registry | Versionamiento |
-| Model Deployment | Model Serving | Inferencia |
-| Monitoring | Model Observability | Drift y rendimiento |
-| LLMOps | Prompt Registry, RAG, Evaluation | Ciclo de vida de LLM |
-| AI Governance | Risk Registry, Model Cards | Gobierno y cumplimiento |
+| Customer Data Platform (CDP) | Salesforce Data Cloud, Adobe Real-Time CDP, Twilio Segment. | Consolidación y activación de perfiles unificados de clientes. |
+| Data & Analytics | Databricks, Snowflake, Microsoft Fabric, Apache Spark. | Procesamiento de información y construcción de productos de datos. |
+| Machine Learning | Amazon SageMaker, Azure Machine Learning, Google Vertex AI. | Entrenamiento y ejecución de modelos predictivos y de recomendación. |
+| Recommendation & Decisioning | Salesforce Einstein, Pega Customer Decision Hub, Adobe Journey Optimizer. | Recomendaciones, decisiones comerciales y optimización de ofertas. |
+| Customer Experience | Salesforce Marketing Cloud, Adobe Experience Platform, Genesys. | Activación de experiencias personalizadas y campañas omnicanal. |
+| Streaming & Real-Time | Apache Kafka, Confluent, Amazon MSK, Apache Flink. | Procesamiento de eventos y personalización contextual en tiempo real. |
+| Model Governance | MLflow, Amazon SageMaker Model Monitor, Azure ML Model Monitoring. | Seguimiento del desempeño, trazabilidad y control de modelos. |
 
-### Ciclo de vida
+**Indicadores de éxito (KPIs):**
+
+| Indicador | Propósito |
+|---|---|
+| Conversion Rate | Medir la conversión de recomendaciones y ofertas personalizadas. |
+| Average Revenue Per User (ARPU) | Evaluar el incremento del ingreso promedio por cliente. |
+| Customer Lifetime Value (CLV) | Medir el valor económico esperado de los clientes. |
+| Offer Acceptance Rate | Medir la aceptación de ofertas comerciales. |
+| Cross-Sell / Up-Sell Rate | Evaluar la venta de productos complementarios y servicios superiores. |
+| Campaign ROI | Medir la rentabilidad de las campañas personalizadas. |
+| Customer Engagement Rate | Evaluar la interacción de los clientes con los canales digitales. |
+| Customer Churn Rate | Medir el impacto de la hiper-personalización en la retención. |
+
+**Resultado esperado:** Construir una experiencia comercial inteligente, contextual y omnicanal que permita ofrecer el producto, servicio o beneficio adecuado a cada cliente, en el momento y canal más conveniente. NovaTelco podrá evolucionar desde campañas masivas hacia estrategias de interacción individualizadas, incrementando la conversión, el ARPU, la fidelización y el valor del ciclo de vida del cliente.
+
+**Consideración de gobierno:** La personalización deberá respetar el consentimiento y las preferencias de los clientes, las políticas de privacidad, la protección de datos personales y los controles de uso responsable de IA. Las recomendaciones deberán ser trazables y evitar prácticas discriminatorias o el uso de variables sensibles.
+
+## 4.4 Plataforma MLOps, LLMOps, AIOps y AgentOps
+
+La plataforma de inteligencia artificial de NovaTelco establecerá las capacidades tecnológicas y operativas necesarias para desarrollar, industrializar, desplegar, monitorear y gobernar modelos de Machine Learning, modelos generativos, agentes inteligentes y soluciones de automatización operacional. La arquitectura integrará MLOps para gestionar el ciclo de vida de los modelos predictivos; LLMOps para administrar modelos de lenguaje, prompts, arquitecturas RAG y evaluación de respuestas; AIOps para aplicar inteligencia artificial en la observabilidad, correlación de eventos, detección de anomalías, análisis de causa raíz y automatización de operaciones; y AgentOps para administrar el ciclo de vida, ejecución, seguridad, coordinación y supervisión de agentes autónomos. Estas capacidades compartirán servicios de datos, infraestructura cloud-native, pipelines de CI/CD, observabilidad, gestión de identidades y gobierno de IA. Asimismo, incorporarán mecanismos de trazabilidad, evaluación continua, gestión de riesgos y controles de seguridad para garantizar que las soluciones sean escalables, confiables, auditables y alineadas con los objetivos empresariales de NovaTelco.
+
+### 4.4.1 Capacidades de la plataforma de IA
+
+La plataforma de IA de NovaTelco se estructurará en cinco dominios de capacidades complementarias: **MLOps, LLMOps, AIOps, AgentOps y AI Governance**, que permitirán gestionar de forma integral el ciclo de vida de los modelos, aplicaciones generativas y agentes inteligentes. MLOps proporcionará las capacidades para preparar datos, desarrollar, entrenar, versionar, desplegar y monitorear modelos predictivos; LLMOps gestionará modelos fundacionales, prompts, arquitecturas RAG, evaluación y observabilidad de soluciones generativas; AIOps utilizará telemetría, eventos y algoritmos de inteligencia artificial para detectar anomalías, correlacionar incidentes, identificar causas raíz y ejecutar acciones correctivas; mientras que AgentOps permitirá diseñar, registrar, orquestar, evaluar y supervisar agentes autónomos, incluyendo el acceso controlado a herramientas, APIs y servidores MCP. De manera transversal, **AI Governance** establecerá los mecanismos de gestión de riesgos, documentación de modelos, políticas de uso responsable, seguridad, auditoría y cumplimiento, alineados con marcos como NIST AI RMF e ISO/IEC 42001. Esta estructura permitirá industrializar las soluciones de inteligencia artificial, fortalecer la automatización empresarial y avanzar hacia operaciones inteligentes, seguras, trazables y progresivamente autónomas.
+
+| Dominio | Capa / Componente | Responsabilidad | Aplicación en NovaTelco |
+|---|---|---|---|
+| MLOps | Data Foundation | Gestionar Data Lakehouse, Feature Store y datasets. | Preparar datos para modelos predictivos y analíticos. |
+| MLOps | Model Development | Notebooks, experimentación y pipelines de entrenamiento. | Desarrollar modelos de churn, fraude y predicción de demanda. |
+| MLOps | Experiment Tracking | Registrar experimentos, parámetros y métricas. | Comparar y reproducir entrenamientos. |
+| MLOps | Model Registry | Versionamiento, metadatos y aprobación de modelos. | Mantener modelos controlados y reutilizables. |
+| MLOps | Model Deployment | Model Serving, endpoints y ejecución batch o streaming. | Publicar modelos para inferencia en sistemas empresariales. |
+| MLOps | Model Monitoring | Supervisar rendimiento, precisión, Data Drift y Model Drift. | Detectar degradación y activar procesos de reentrenamiento. |
+| LLMOps | Foundation Models | Gestionar modelos fundacionales y modelos de lenguaje. | Habilitar asistentes y aplicaciones de GenAI. |
+| LLMOps | Prompt Management | Prompt Registry, versionamiento y plantillas. | Controlar instrucciones y configuraciones de modelos generativos. |
+| LLMOps | RAG Pipeline | Recuperación documental, embeddings y generación contextualizada. | Consultar conocimiento corporativo y documentación técnica. |
+| LLMOps | LLM Evaluation | Evaluar calidad, relevancia, factualidad, latencia y costos. | Validar respuestas y desempeño de aplicaciones GenAI. |
+| LLMOps | Guardrails | Aplicar filtros de seguridad y restricciones de contenido. | Prevenir respuestas inseguras y uso indebido de información. |
+| LLMOps | LLM Observability | Supervisar tokens, latencia, costos, errores y calidad. | Controlar el comportamiento de modelos generativos. |
+| AIOps | Data Ingestion | Capturar logs, métricas, trazas, eventos y telemetría. | Integrar información de redes 5G, OSS/BSS, cloud e infraestructura. |
+| AIOps | Event Correlation | Correlacionar eventos y alarmas de múltiples sistemas. | Reducir ruido operacional e identificar incidentes relacionados. |
+| AIOps | Anomaly Detection | Identificar comportamientos anómalos mediante IA y ML. | Detectar degradaciones y fallas potenciales en servicios y redes. |
+| AIOps | Root Cause Analysis | Analizar dependencias, eventos y posibles causas raíz. | Acelerar el diagnóstico de incidentes. |
+| AIOps | Predictive Analytics | Predecir fallas, capacidad y degradación de servicios. | Anticipar problemas y optimizar infraestructura. |
+| AIOps | Automated Remediation | Ejecutar acciones correctivas mediante automatización controlada. | Habilitar operaciones autónomas y Closed-Loop Automation. |
+| AgentOps | Agent Development | Diseñar, configurar y probar agentes inteligentes. | Construir Customer Service Agent, Engineering Copilot y Architecture Copilot. |
+| AgentOps | Agent Registry | Registrar agentes, versiones, capacidades y propietarios. | Mantener inventario y control del ecosistema de agentes. |
+| AgentOps | Agent Orchestration | Coordinar agentes, herramientas y flujos multiagente. | Ejecutar procesos empresariales y tecnológicos complejos. |
+| AgentOps | Tool Management | Gestionar herramientas, APIs, conectores y servidores MCP. | Controlar el acceso de agentes a sistemas empresariales. |
+| AgentOps | Agent Evaluation | Evaluar precisión, cumplimiento de objetivos y uso de herramientas. | Validar el desempeño y confiabilidad de agentes. |
+| AgentOps | Agent Monitoring | Supervisar ejecuciones, decisiones, errores, costos y trazabilidad. | Controlar el comportamiento de agentes en producción. |
+| AgentOps | Human-in-the-Loop | Incorporar aprobaciones y supervisión humana. | Controlar acciones críticas y operaciones de alto impacto. |
+| AI Governance | AI Risk Registry | Identificar, clasificar y gestionar riesgos de IA. | Mantener un inventario de riesgos y controles. |
+| AI Governance | Model Cards | Documentar propósito, datos, limitaciones y desempeño. | Asegurar transparencia y trazabilidad de modelos. |
+| AI Governance | AI Policies | Definir políticas, estándares y controles de IA. | Alinear las soluciones con NIST AI RMF e ISO/IEC 42001. |
+| AI Governance | Audit & Compliance | Registrar decisiones, evidencias y controles. | Facilitar auditorías y cumplimiento regulatorio. |
+| AI Governance | AI Security | Gestionar protección de modelos, datos, prompts y agentes. | Aplicar controles contra amenazas de LLM y sistemas de IA. |
+
+### 4.4.2 Arquitectura tecnológica de referencia
+
+| Dominio | Capacidades tecnológicas | Productos y tecnologías de referencia |
+|---|---|---|
+| MLOps | Experiment Tracking, Model Registry, Model Serving, Model Monitoring | MLflow, Kubeflow, Amazon SageMaker, Azure Machine Learning, Google Vertex AI, Weights & Biases. |
+| LLMOps | Prompt Management, RAG, LLM Evaluation, LLM Observability | LangChain, LlamaIndex, LangSmith, Langfuse, Arize Phoenix, MLflow. |
+| AIOps | Observabilidad, Event Correlation, Anomaly Detection, Root Cause Analysis | Datadog, Dynatrace, Splunk, Elastic, Moogsoft, BigPanda, ServiceNow ITOM. |
+| AgentOps | Agent Orchestration, Agent Registry, Tool Management, Agent Evaluation | LangGraph, Semantic Kernel, AutoGen, CrewAI, Amazon Bedrock Agents, Vertex AI Agent Builder. |
+| Model Serving | Inferencia, escalabilidad y administración de endpoints | KServe, Seldon Core, NVIDIA Triton Inference Server, vLLM, cloud model endpoints. |
+| Vector Database | Embeddings, búsqueda semántica y recuperación contextual | Pinecone, Weaviate, Milvus, pgvector, Azure AI Search, OpenSearch. |
+| AI Security | Guardrails, protección de modelos, evaluación de amenazas y seguridad de agentes | NVIDIA NeMo Guardrails, Lakera, Protect AI, HiddenLayer, Azure AI Content Safety. |
+| AI Governance | Riesgos, políticas, auditoría y cumplimiento | IBM watsonx.governance, Credo AI, Microsoft Purview, NIST AI RMF, ISO/IEC 42001. |
+| Platform Engineering | Kubernetes, CI/CD, GitOps, infraestructura como código y secretos | Kubernetes, OpenShift, Argo CD, GitHub Actions, GitLab CI/CD, Terraform, HashiCorp Vault. |
+| Observability | Logs, métricas, trazas y monitoreo distribuido | OpenTelemetry, Prometheus, Grafana, Jaeger, Datadog, Dynatrace. |
+
+### 4.4.3 Diagrama de arquitectura integral de IA
+El siguiente diagrama representa la arquitectura integral de la plataforma de inteligencia artificial de NovaTelco, mostrando la interacción entre los dominios de Data Foundation, MLOps, LLMOps, AIOps y AgentOps, habilitados por una infraestructura cloud-native y mecanismos transversales de gobierno y seguridad. La arquitectura contempla el flujo desde la ingesta y preparación de datos hasta el desarrollo, entrenamiento, registro, despliegue y monitoreo de modelos de Machine Learning, así como la gestión de modelos fundacionales, prompts, soluciones RAG y agentes inteligentes. Asimismo, incorpora capacidades de AIOps para analizar telemetría, correlacionar eventos, identificar anomalías, determinar causas raíz y ejecutar acciones de remediación automatizada. Los componentes de AI Governance establecen controles sobre riesgos, políticas, seguridad, trazabilidad y cumplimiento, mientras que Kubernetes, CI/CD, GitOps, IAM y la observabilidad empresarial proporcionan servicios compartidos para la operación de estas capacidades. **En conjunto, este modelo permitirá a NovaTelco industrializar y administrar soluciones de IA de extremo a extremo, promoviendo la reutilización tecnológica, la escalabilidad, la automatización y una operación empresarial inteligente, segura y gobernada.**
+
+```mermaid
+flowchart TB
+
+    subgraph DATA["1. Data Foundation"]
+        DS[Enterprise Data Sources]
+        DL[Data Lakehouse]
+        FS[Feature Store]
+        VDB[Vector Database]
+        DS --> DL
+        DL --> FS
+        DL --> VDB
+    end
+
+    subgraph MLOPS["2. MLOps"]
+        DEV[Model Development]
+        EXP[Experiment Tracking]
+        TRAIN[Training Pipelines]
+        MR[Model Registry]
+        SERVE[Model Serving]
+        MM[Model Monitoring]
+        DEV --> TRAIN
+        TRAIN --> EXP
+        EXP --> MR
+        MR --> SERVE
+        SERVE --> MM
+    end
+
+    subgraph LLMOPS["3. LLMOps"]
+        FM[Foundation Models]
+        PROMPT[Prompt Registry]
+        RAG[RAG Pipeline]
+        EVAL[LLM Evaluation]
+        GUARD[Guardrails]
+        LLMOBS[LLM Observability]
+        PROMPT --> RAG
+        FM --> RAG
+        RAG --> EVAL
+        EVAL --> GUARD
+        GUARD --> LLMOBS
+    end
+
+    subgraph AIOPS["4. AIOps"]
+        TELE[Telemetry and Event Ingestion]
+        CORR[Event Correlation]
+        ANOM[Anomaly Detection]
+        RCA[Root Cause Analysis]
+        PRED[Predictive Analytics]
+        REM[Automated Remediation]
+        TELE --> CORR
+        CORR --> ANOM
+        ANOM --> RCA
+        RCA --> PRED
+        PRED --> REM
+    end
+
+    subgraph AGENTOPS["5. AgentOps"]
+        AD[Agent Development]
+        AR[Agent Registry]
+        AO[Agent Orchestration]
+        TM[Tool and MCP Management]
+        AE[Agent Evaluation]
+        AM[Agent Monitoring]
+        AD --> AR
+        AR --> AO
+        TM --> AO
+        AO --> AE
+        AE --> AM
+    end
+
+    subgraph GOV["6. AI Governance and Security"]
+        RISK[AI Risk Registry]
+        MC[Model Cards]
+        POLICY[AI Policies and Controls]
+        SEC[AI Security]
+        AUDIT[Audit and Compliance]
+        RISK --> POLICY
+        MC --> AUDIT
+        SEC --> AUDIT
+        POLICY --> AUDIT
+    end
+
+    subgraph PLATFORM["7. Cloud Native AI Platform"]
+        K8S[Kubernetes / OpenShift]
+        CICD[CI/CD and GitOps]
+        IAM[IAM and Secrets Management]
+        OBS[Enterprise Observability]
+    end
+
+    FS --> DEV
+    DL --> TRAIN
+    MR --> EVAL
+    VDB --> RAG
+    SERVE --> AIOPS
+    MM --> TRAIN
+
+    LLMOBS --> AM
+    REM --> OBS
+    AO --> TM
+
+    K8S --> MLOPS
+    K8S --> LLMOPS
+    K8S --> AIOPS
+    K8S --> AGENTOPS
+
+    CICD --> MLOPS
+    CICD --> LLMOPS
+    CICD --> AGENTOPS
+
+    IAM --> MLOPS
+    IAM --> LLMOPS
+    IAM --> AIOPS
+    IAM --> AGENTOPS
+
+    GOV -.-> MLOPS
+    GOV -.-> LLMOPS
+    GOV -.-> AIOPS
+    GOV -.-> AGENTOPS
+    OBS -.-> MLOPS
+    OBS -.-> LLMOPS
+    OBS -.-> AIOPS
+    OBS -.-> AGENTOPS
+```
+
+### 4.4.4 Relación entre los dominios operativos de IA
+La relación entre los dominios operativos de IA de NovaTelco establece un modelo de responsabilidades complementarias que permite gestionar de manera coordinada el desarrollo, despliegue, operación y control de las soluciones de inteligencia artificial. MLOps se enfoca en industrializar el ciclo de vida de los modelos predictivos; LLMOps, en administrar aplicaciones basadas en modelos de lenguaje, incluyendo prompts, RAG, evaluación y observabilidad; AIOps, en aplicar inteligencia artificial para optimizar las operaciones tecnológicas mediante la detección, predicción, diagnóstico y remediación de incidentes; y AgentOps, en gestionar el desarrollo, la orquestación, evaluación y supervisión de agentes autónomos y sus herramientas. De manera transversal, AI Governance establece las políticas, controles de seguridad, gestión de riesgos, mecanismos de auditoría y cumplimiento que deben aplicarse a todos los dominios. **Esta separación funcional permite definir responsabilidades claras, evitar duplicidades, promover la interoperabilidad y consolidar un modelo operativo de IA escalable, seguro y alineado con los objetivos estratégicos de NovaTelco.**
+
+| Dominio | Pregunta que resuelve | Responsabilidad principal |
+|---|---|---|
+| MLOps | ¿Cómo desarrollar y operar modelos predictivos? | Industrialización del ciclo de vida de Machine Learning. |
+| LLMOps | ¿Cómo desarrollar y operar aplicaciones basadas en LLM? | Gestión de prompts, RAG, evaluación y observabilidad generativa. |
+| AIOps | ¿Cómo utilizar IA para optimizar las operaciones tecnológicas? | Detección, diagnóstico, predicción y remediación de incidentes. |
+| AgentOps | ¿Cómo desarrollar, controlar y operar agentes autónomos? | Gestión de agentes, herramientas, orquestación y supervisión. |
+| AI Governance | ¿Cómo asegurar un uso responsable, seguro y controlado de IA? | Gestión de riesgos, políticas, auditoría y cumplimiento. |
+
+### 4.4.5 Gobierno y estándares de referencia
+El modelo de gobierno y estándares de referencia de IA de NovaTelco establecerá los principios, políticas, controles y mecanismos de supervisión necesarios para garantizar que las soluciones de inteligencia artificial sean seguras, confiables, transparentes y responsables durante todo su ciclo de vida. Para ello, se adoptará ISO/IEC 42001 como referencia para establecer un sistema de gestión de inteligencia artificial y NIST AI RMF para identificar, evaluar y tratar los riesgos asociados a modelos, aplicaciones generativas y agentes autónomos. La seguridad de la información se fortalecerá mediante ISO/IEC 27001 y el NIST Cybersecurity Framework, mientras que OWASP Top 10 for LLM Applications, OWASP Top 10 for Agentic Applications y MITRE ATLAS servirán como referencias para identificar amenazas, evaluar vulnerabilidades y establecer controles de seguridad específicos para sistemas de IA. Complementariamente, FinOps Framework permitirá gestionar y optimizar los costos asociados a infraestructura, entrenamiento, inferencia y consumo de modelos. La aplicación coordinada de estos marcos proporcionará un esquema de gobierno integral, con trazabilidad, gestión de riesgos, cumplimiento y mejora continua para las capacidades MLOps, LLMOps, AIOps y AgentOps de NovaTelco.
+
+| Marco o estándar | Aplicación en NovaTelco |
+|---|---|
+| ISO/IEC 42001 | Sistema de gestión de inteligencia artificial. |
+| NIST AI RMF | Identificación, evaluación y tratamiento de riesgos de IA. |
+| ISO/IEC 27001 | Sistema de gestión de seguridad de la información. |
+| OWASP Top 10 for LLM Applications | Gestión de amenazas y vulnerabilidades en aplicaciones LLM. |
+| OWASP Top 10 for Agentic Applications | Referencia para amenazas y controles de seguridad en sistemas agénticos. |
+| MITRE ATLAS | Identificación y análisis de amenazas contra sistemas de inteligencia artificial. |
+| NIST Cybersecurity Framework | Gestión de riesgos de ciberseguridad. |
+| FinOps Framework | Control y optimización de costos de infraestructura, modelos e inferencia. |
+
+### 4.4.6 Resultados esperados
+Los resultados esperados de la plataforma de IA de NovaTelco se orientan a medir su contribución a la eficiencia operativa, la confiabilidad tecnológica, la calidad de los servicios inteligentes y la generación de valor empresarial. Para ello, se establecerán indicadores que permitan evaluar la velocidad de industrialización y puesta en producción de modelos, su disponibilidad y desempeño, la calidad de las respuestas generadas por aplicaciones de GenAI y la efectividad de los agentes autónomos. Asimismo, se medirá el impacto de AIOps mediante la reducción de los tiempos de detección y resolución de incidentes (MTTD y MTTR), así como el incremento de la automatización de procesos operativos. La gestión de costos permitirá controlar el consumo de infraestructura, entrenamiento e inferencia, mientras que los indicadores de gobierno de IA medirán la cobertura de políticas, controles de seguridad, documentación y auditoría. En conjunto, estos indicadores proporcionarán un mecanismo de seguimiento y mejora continua para validar la madurez de las capacidades MLOps, LLMOps, AIOps y AgentOps, asegurando su alineación con los objetivos estratégicos y operativos de NovaTelco.
+
+| Objetivo | Indicador de referencia | Beneficio empresarial |
+|---|---|---|
+| Acelerar la puesta en producción de modelos | Model Deployment Lead Time | Reducir el tiempo entre desarrollo y producción. |
+| Mejorar la confiabilidad de modelos | Model Availability / Model Performance | Mantener modelos estables y confiables. |
+| Controlar la calidad de GenAI | LLM Evaluation Score | Mejorar la precisión y relevancia de las respuestas. |
+| Optimizar operaciones tecnológicas | MTTR / MTTD | Reducir los tiempos de detección y resolución de incidentes. |
+| Incrementar la autonomía operacional | Automation Rate | Reducir intervenciones manuales en procesos controlados. |
+| Mejorar la confiabilidad de agentes | Agent Task Success Rate | Medir la ejecución correcta de tareas autónomas. |
+| Controlar costos de IA | Cost per Inference / Cost per Task | Optimizar el consumo de recursos y servicios de IA. |
+| Fortalecer el gobierno de IA | AI Governance Coverage | Incrementar la cobertura de controles, documentación y auditoría. |
+
+### Ciclo de vida de modelos de Machine Learning (MLOps)
+
+El ciclo de vida de MLOps de NovaTelco establece un proceso controlado y automatizado para gestionar los modelos de Machine Learning, desde la adquisición y validación de datos hasta su entrenamiento, evaluación, registro, despliegue y monitoreo en producción. Cada etapa incorpora criterios de calidad, rendimiento y cumplimiento que permiten determinar si el modelo puede avanzar a la siguiente fase o requiere ajustes. Durante la operación, se supervisarán indicadores como precisión, rendimiento, disponibilidad y cambios en la distribución de los datos (Data Drift y Model Drift). En función de los resultados del monitoreo, se podrán activar procesos de reentrenamiento, mantener el modelo vigente o retirarlo cuando deje de cumplir los objetivos establecidos, garantizando así una mejora continua y una gestión controlada de los modelos.
 
 1. Data Acquisition.
 2. Data Validation.
@@ -1287,64 +2379,118 @@ Aplicación de IA para:
 7. Model Deployment.
 8. Model Monitoring.
 9. Retraining / Retirement.
+```mermaid
+flowchart TD
+    A([Inicio]) --> B[1. Data Acquisition]
+    B --> C[2. Data Validation]
+    C --> D{¿Datos válidos y completos?}
 
-## 4.5 AI Governance
+    D -->|No| E[Corregir datos y fuentes]
+    E --> B
 
-Marcos de referencia:
+    D -->|Sí| F[3. Feature Engineering]
+    F --> G[4. Model Training]
+    G --> H[5. Model Evaluation]
+    H --> I{¿Cumple métricas y criterios de aceptación?}
 
-- NIST AI Risk Management Framework.
-- ISO/IEC 42001.
-- EU AI Act cuando resulte aplicable.
-- ISO/IEC 27001.
-- OWASP Top 10 for LLM Applications.
+    I -->|No| J[Ajustar características, hiperparámetros o algoritmo]
+    J --> G
+
+    I -->|Sí| K[6. Model Registration]
+    K --> L{¿Modelo aprobado para producción?}
+
+    L -->|No| M[Rechazar o mantener en revisión]
+    M --> J
+
+    L -->|Sí| N[7. Model Deployment]
+    N --> O[8. Model Monitoring]
+    O --> P{¿Modelo mantiene desempeño esperado?}
+
+    P -->|Sí| Q{¿Continúa siendo necesario?}
+    Q -->|Sí| O
+    Q -->|No| R[9. Model Retirement]
+    R --> S([Fin])
+
+    P -->|No| T{¿Requiere reentrenamiento?}
+    T -->|Sí| U[Retraining]
+    U --> C
+    T -->|No| V[Investigar degradación y aplicar correcciones]
+    V --> O
+```
+---
 
 ### Guardrails obligatorios
+Los Guardrails de IA establecerán un conjunto de controles técnicos, operativos y de gobierno destinados a proteger los modelos de Machine Learning, aplicaciones de GenAI y agentes autónomos durante todo su ciclo de vida. Su implementación permitirá prevenir comportamientos no deseados, reducir riesgos de seguridad, proteger la información empresarial y garantizar que las decisiones y acciones automatizadas se ejecuten dentro de límites autorizados. Estos controles se aplicarán en las etapas de entrada de datos, procesamiento, inferencia, interacción con herramientas y ejecución de acciones, incorporando mecanismos de validación, filtrado, evaluación, autorización, supervisión humana y auditoría. Asimismo, se considerarán amenazas específicas de modelos generativos y sistemas agénticos, como Prompt Injection, fuga de información, alucinaciones, uso indebido de herramientas y autonomía excesiva. De esta manera, NovaTelco establecerá una arquitectura de IA segura por diseño (Secure AI by Design), alineada con sus políticas corporativas, los principios de IA responsable y los marcos de seguridad y gobierno aplicables.
 
-| Riesgo | Control |
-|---|---|
-| Hallucinations | RAG, grounding, evaluación |
-| Prompt Injection | Input filtering y separación de instrucciones |
-| Data Leakage | DLP, masking, control de contexto |
-| Model Drift | Model Monitoring |
-| Unauthorized Actions | Tool Authorization |
-| Bias | Fairness Evaluation |
-| Untraceable Decisions | Audit Logging |
-| Excessive Agency | Human Approval y límites de ejecución |
+| Dominio de riesgo | Riesgo / Amenaza | Control técnico u operativo | Aplicación en NovaTelco |
+|---|---|---|---|
+| Model Reliability | Hallucinations | RAG, Grounding, Citation Validation y Evaluation | Fundamentar las respuestas en fuentes corporativas verificables. |
+| Input Security | Prompt Injection | Input Filtering, Instruction Separation y Prompt Hardening | Prevenir instrucciones maliciosas en prompts y documentos externos. |
+| Data Protection | Data Leakage | DLP, Data Masking, PII Detection y Context Filtering | Evitar la exposición de información confidencial y datos personales. |
+| Model Integrity | Model Drift | Model Monitoring, Drift Detection y Retraining | Detectar degradación de modelos y activar procesos correctivos. |
+| Identity & Access | Unauthorized Actions | RBAC, ABAC, IAM y Tool Authorization | Restringir las acciones de modelos y agentes según sus permisos. |
+| Responsible AI | Bias and Discrimination | Fairness Evaluation, Bias Detection y Explainability | Identificar resultados discriminatorios y evaluar impactos. |
+| Auditability | Untraceable Decisions | Audit Logging, Decision Traceability y Model Cards | Registrar decisiones, versiones, entradas y resultados relevantes. |
+| Agent Security | Excessive Agency | Human Approval, Execution Limits y Policy Enforcement | Limitar la autonomía de agentes y exigir aprobación para acciones críticas. |
+| Output Security | Insecure Output Handling | Output Validation, Sanitization y Content Filtering | Validar las respuestas antes de entregarlas o utilizarlas en otros sistemas. |
+| Model Security | Model Theft and Extraction | Rate Limiting, Authentication y Model Access Control | Prevenir consultas abusivas y extracción no autorizada de modelos. |
+| Supply Chain Security | Compromised Models and Dependencies | Model Provenance, Artifact Signing, SBOM y Vulnerability Scanning | Verificar el origen, integridad y seguridad de modelos y dependencias. |
+| Retrieval Security | RAG Data Poisoning | Source Validation, Document Integrity y Access Control | Evitar que documentos manipulados contaminen las fuentes de conocimiento. |
+| Vector Database Security | Unauthorized Retrieval | Tenant Isolation, Metadata Filtering y Vector Access Control | Restringir la recuperación de información según identidad y dominio. |
+| Agent Tool Security | Tool Abuse | Allowlisting, Scoped Permissions y Tool Validation | Autorizar únicamente herramientas y operaciones previamente aprobadas. |
+| Agent Communication | Insecure Agent-to-Agent Communication | Mutual Authentication, Encryption y Message Validation | Proteger la comunicación entre agentes y servicios. |
+| Availability | Denial of Service / Resource Exhaustion | Rate Limiting, Quotas, Timeouts y Circuit Breakers | Evitar saturación de modelos, endpoints y servicios de inferencia. |
+| Cost Governance | Uncontrolled AI Consumption | Token Budgets, Usage Limits y FinOps Monitoring | Controlar costos de inferencia, tokens y ejecución de agentes. |
+| Privacy | Sensitive Data Exposure | PII Redaction, Consent Management y Data Minimization | Proteger datos personales y respetar preferencias de los clientes. |
+| Human Oversight | Uncontrolled Automated Decisions | Human-in-the-Loop y Approval Workflows | Mantener supervisión humana en decisiones de alto impacto. |
+| Compliance | Policy Violations | AI Policies, Risk Assessment y Compliance Monitoring | Asegurar el cumplimiento de políticas y estándares corporativos. |
+| Logging & Privacy | Sensitive Information in Logs | Log Sanitization, Encryption y Retention Policies | Evitar que los registros expongan credenciales o datos sensibles. |
+| Model Evaluation | Unsafe or Inaccurate Responses | Red Teaming, Adversarial Testing y Continuous Evaluation | Evaluar la resistencia de modelos ante escenarios adversariales. |
+| Runtime Security | Unauthorized Code Execution | Sandboxing, Container Isolation y Runtime Protection | Aislar la ejecución de código y herramientas invocadas por agentes. |
+| Configuration Security | Insecure AI Configuration | Secure Configuration Baselines y Configuration Validation | Evitar configuraciones inseguras en modelos, endpoints y agentes. |
 
-Los modelos que intervengan en decisiones con efectos significativos sobre personas deberán contar con evaluación de riesgo, explicabilidad, supervisión y controles jurídicos aplicables.
+>Los modelos que intervengan en decisiones con efectos significativos sobre personas deberán contar con evaluación de riesgo, explicabilidad, supervisión y controles jurídicos aplicables.
 
 ---
 
 # 5. Arquitectura Tecnológica y Cloud (Telco Cloud & 5G)
 
+La **Arquitectura Tecnológica y Cloud de NovaTelco** establecerá la infraestructura, las plataformas y los servicios tecnológicos necesarios para soportar la transformación digital, la modernización de los sistemas empresariales y la evolución de las redes de telecomunicaciones hacia un modelo **Hybrid / Multi-Cloud, Cloud-Native y 5G**. Esta arquitectura integrará capacidades de nube pública, privada y centros de datos propios, diferenciando los dominios de IT Cloud y Telco Cloud para atender sus respectivos requerimientos de procesamiento, conectividad, disponibilidad, latencia y seguridad. Asimismo, incorporará tecnologías de virtualización, contenedores, Kubernetes, Software-Defined Networking (SDN), Network Functions Virtualization (NFV), Edge Computing y automatización de infraestructura, habilitando plataformas escalables, interoperables y resilientes. Su objetivo será proporcionar una base tecnológica flexible y segura que permita modernizar aplicaciones, optimizar recursos, acelerar la entrega de servicios digitales y avanzar hacia redes 5G inteligentes, automatizadas y progresivamente autónomas.
+
 ## 5.1 Estrategia Hybrid / Multi-Cloud
+La estrategia Hybrid / Multi-Cloud de NovaTelco establecerá un modelo de infraestructura distribuido que combinará servicios de nube pública, privada y centros de datos propios, organizando las capacidades tecnológicas en dos dominios principales: IT Cloud y Telco Cloud. El dominio IT Cloud concentrará las aplicaciones empresariales, CRM, Billing, canales digitales, plataformas de datos, inteligencia artificial, APIs y sistemas corporativos, proporcionando servicios escalables para soportar los procesos de negocio y la transformación digital. Por su parte, Telco Cloud estará orientado a la infraestructura especializada de telecomunicaciones, integrando 5G Core, funciones de red, Control Plane, User Plane, Network Slicing, gestión de red y Edge Computing, mediante tecnologías de virtualización, contenedores y orquestación cloud-native. Ambos dominios mantendrán una separación lógica y operativa para atender sus diferentes requerimientos de rendimiento, disponibilidad, latencia y seguridad, pero estarán interconectados mediante redes privadas, APIs, mecanismos de integración y políticas centralizadas de identidad y acceso. Este enfoque permitirá aprovechar las capacidades de cada entorno, optimizar la distribución de cargas de trabajo y garantizar una operación interoperable, segura y resiliente.
 
 La arquitectura separará dos grandes dominios tecnológicos:
 
 **IT Cloud**
-- Aplicaciones empresariales.
-- CRM.
-- Billing.
-- Digital Channels.
-- Data Platform.
-- AI Platform.
-- APIs.
-- Sistemas corporativos.
+| Dominio tecnológico | Capacidad / Componente | Responsabilidad arquitectónica | Aplicación en NovaTelco |
+|---|---|---|---|
+| IT Cloud | Enterprise Applications | Ejecutar aplicaciones que soportan los procesos empresariales. | Gestión de operaciones y servicios corporativos. |
+| IT Cloud | CRM | Administrar clientes, interacciones y relaciones comerciales. | Customer 360, atención y fidelización. |
+| IT Cloud | Billing | Gestionar facturación, cuentas, cargos y pagos. | Facturación de servicios móviles, fijos y digitales. |
+| IT Cloud | Digital Channels | Proporcionar canales digitales de interacción. | Portales web, aplicaciones móviles y autoservicio. |
+| IT Cloud | Data Platform | Integrar, almacenar, procesar y gobernar datos. | Data Lakehouse, analítica y productos de datos. |
+| IT Cloud | AI Platform | Desarrollar, desplegar y operar soluciones de IA. | MLOps, LLMOps, AIOps y AgentOps. |
+| IT Cloud | API Management | Gestionar exposición, seguridad y ciclo de vida de APIs. | Integración OSS/BSS, servicios digitales y partners. |
+| IT Cloud | Corporate Systems | Soportar procesos administrativos y de gestión empresarial. | ERP, finanzas, recursos humanos y compras. |
 
 **Telco Cloud**
-- 5G Core.
-- Network Functions.
-- Control Plane.
-- User Plane.
-- Network Slicing.
-- Network Management.
-- Edge Computing.
+| Dominio tecnológico | Capacidad / Componente | Responsabilidad arquitectónica | Aplicación en NovaTelco |
+|---|---|---|---|
+| Telco Cloud | 5G Core | Proporcionar las funciones centrales de la red 5G. | Gestión de sesiones, movilidad, autenticación y conectividad. |
+| Telco Cloud | Network Functions | Ejecutar funciones de red virtualizadas y cloud-native. | Implementación de funciones de telecomunicaciones mediante CNF y VNF. |
+| Telco Cloud | Control Plane | Gestionar señalización, control y coordinación de la red. | Administración de sesiones, políticas y movilidad. |
+| Telco Cloud | User Plane | Procesar y transportar el tráfico de datos de usuario. | Enrutamiento de tráfico y aplicación de políticas de calidad de servicio. |
+| Telco Cloud | Network Slicing | Crear y administrar segmentos lógicos de red. | Servicios diferenciados para B2C, B2B, IoT y aplicaciones críticas. |
+| Telco Cloud | Network Management | Supervisar, configurar y optimizar la infraestructura de red. | Gestión de inventario, rendimiento, fallas y automatización operacional. |
+| Telco Cloud | Edge Computing | Ejecutar cargas de trabajo cerca del origen o consumo de los datos. | Servicios de baja latencia, IoT industrial y aplicaciones distribuidas. |
 
-La separación no implica aislamiento absoluto: existirán interfaces controladas entre los dominios mediante redes, APIs y políticas de seguridad.
+>La separación no implica aislamiento absoluto: existirán interfaces controladas entre los dominios mediante redes, APIs y políticas de seguridad.
 
 ## 5.2 Topología Central Cloud, Regional Edge y Far Edge
 
 ### Central Cloud
+La **capa Central Cloud concentrará las capacidades tecnológicas y empresariales de alcance corporativo que requieren administración centralizada, escalabilidad y procesamiento de grandes volúmenes de información**. Alojará las aplicaciones empresariales, la plataforma Data Lakehouse, los servicios de AI/ML, la gestión de APIs, los servicios corporativos y las capacidades centralizadas de observabilidad. Esta capa proporcionará servicios compartidos para los dominios de IT Cloud y Telco Cloud, facilitando el gobierno tecnológico, la administración de plataformas, la integración empresarial y la optimización de recursos mediante infraestructuras cloud públicas, privadas o híbridas.
 
 Responsabilidades:
 
@@ -1357,6 +2503,8 @@ Responsabilidades:
 
 ### Regional Edge
 
+La capa Regional Edge proporcionará capacidades de procesamiento y operación distribuidas geográficamente, acercando determinados servicios y funciones de red a las regiones donde se generan o consumen los datos. **Integrará funciones regionales de 5G, orquestación local de servicios, procesamiento regional de información, aplicaciones de baja latencia y mecanismos de optimización del tráfico**. Su propósito será reducir la dependencia de la infraestructura central, mejorar los tiempos de respuesta, distribuir las cargas de trabajo y fortalecer la continuidad operativa de los servicios empresariales y de telecomunicaciones.
+
 Responsabilidades:
 
 - Regional 5G Functions.
@@ -1366,7 +2514,7 @@ Responsabilidades:
 - Regional Traffic Optimization.
 
 ### Far Edge / MEC
-
+La capa Far Edge / Multi-access Edge Computing (MEC) habilitará capacidades de procesamiento y ejecución directamente en ubicaciones cercanas a los dispositivos, usuarios, instalaciones industriales o puntos de acceso de red. Estará orientada a aplicaciones de latencia ultrabaja, soluciones Industrial IoT, analítica de video en tiempo real, infraestructura inteligente y aplicaciones empresariales localizadas. Esta arquitectura permitirá procesar información cerca de su origen, reducir el tráfico hacia las plataformas centrales y responder oportunamente a eventos que requieren decisiones inmediatas, especialmente en escenarios industriales, logísticos, urbanos y de conectividad empresarial.
 Responsabilidades:
 
 - Ultra-Low-Latency Applications.
@@ -1375,9 +2523,11 @@ Responsabilidades:
 - Smart Infrastructure.
 - Localized Enterprise Applications.
 
-La ubicación física y los objetivos de latencia dependerán del caso de uso, la topología de transporte y las funciones de red desplegadas.
+>La ubicación física y los objetivos de latencia dependerán del caso de uso, la topología de transporte y las funciones de red desplegadas.
 
 ## 5.3 Plataforma Cloud-Native
+
+La plataforma Cloud-Native de NovaTelco establecerá una infraestructura tecnológica basada en contenedores, orquestación, automatización, servicios desacoplados y observabilidad, diseñada para soportar aplicaciones empresariales, plataformas de datos, soluciones de inteligencia artificial y funciones de telecomunicaciones. **Su arquitectura integrará Kubernetes como plataforma de orquestación, containerd como runtime de ejecución y CNI/eBPF** para proporcionar conectividad y políticas de red entre contenedores. Asimismo, incorporará Istio como Service Mesh para gestionar la comunicación segura entre servicios, Argo CD o Flux para implementar prácticas GitOps y Terraform y Crossplane para automatizar el aprovisionamiento y la administración de infraestructura. La capa de observabilidad utilizará OpenTelemetry para instrumentar aplicaciones y servicios, Prometheus para recopilar métricas, Grafana para visualización, OpenSearch o Loki para centralizar registros y Tempo o Jaeger para habilitar trazabilidad distribuida. Esta plataforma promoverá la estandarización, portabilidad, escalabilidad y resiliencia de las cargas de trabajo, priorizando tecnologías alineadas con los estándares y las prácticas del ecosistema Cloud Native Computing Foundation (CNCF).
 
 | Componente | Tecnología de referencia | Función |
 |---|---|---|
@@ -1394,35 +2544,52 @@ La ubicación física y los objetivos de latencia dependerán del caso de uso, l
 | Logging | OpenSearch / Loki | Gestión de logs |
 | Tracing | Tempo / Jaeger | Trazabilidad |
 
-Se priorizarán componentes conformes con los estándares y prácticas del ecosistema CNCF.
+>Se priorizarán componentes conformes con los estándares y prácticas del ecosistema CNCF.
 
 ## 5.4 Arquitectura 5G Standalone
 
-La arquitectura utilizará 3GPP 5G System Architecture como referencia.
+La arquitectura 5G Standalone (5G SA) de NovaTelco adoptará como referencia el modelo de arquitectura del sistema 5G definido por 3GPP, utilizando un núcleo de red independiente de la infraestructura 4G LTE para proporcionar servicios de conectividad de nueva generación. Esta arquitectura estará basada en funciones de red desacopladas y orientadas a servicios (Service-Based Architecture – SBA), que permitirán gestionar de manera independiente la movilidad, las sesiones, la autenticación, las políticas, el tráfico de usuario y la administración de segmentos de red. El núcleo 5G integrará funciones como AMF, SMF, UPF, AUSF, UDM, PCF, NRF, NSSF, NEF y SEPP, facilitando la interoperabilidad, escalabilidad y automatización de los servicios. Asimismo, permitirá habilitar capacidades avanzadas como Network Slicing, exposición controlada de APIs de red, baja latencia y conectividad diferenciada para clientes B2C, B2B, IoT y servicios empresariales. Su implementación se alineará con las especificaciones técnicas de 3GPP para garantizar una arquitectura interoperable, segura y preparada para la evolución de los servicios 5G.
 
-Componentes principales:
+**Componentes principales**
 
-- AMF: Access and Mobility Management Function.
-- SMF: Session Management Function.
-- UPF: User Plane Function.
-- AUSF: Authentication Server Function.
-- UDM: Unified Data Management.
-- PCF: Policy Control Function.
-- NRF: Network Repository Function.
-- NSSF: Network Slice Selection Function.
-- NEF: Network Exposure Function.
-- SEPP: Security Edge Protection Proxy.
+| Función 5G Core | Nombre completo | Responsabilidad arquitectónica | Aplicación en NovaTelco |
+|---|---|---|---|
+| AMF | Access and Mobility Management Function | Gestionar registro, movilidad, accesibilidad y conexión de los dispositivos a la red. | Administrar movilidad y acceso de usuarios y dispositivos 5G. |
+| SMF | Session Management Function | Gestionar sesiones PDU, asignación de direcciones IP y selección de UPF. | Administrar sesiones de conectividad y políticas de encaminamiento. |
+| UPF | User Plane Function | Procesar, enrutar y reenviar el tráfico de datos de usuario. | Transportar tráfico de aplicaciones, servicios empresariales e IoT. |
+| AUSF | Authentication Server Function | Gestionar funciones de autenticación de usuarios y dispositivos. | Validar identidades y credenciales de acceso a la red. |
+| UDM | Unified Data Management | Administrar datos de suscripción, perfiles y credenciales de los usuarios. | Mantener información de suscriptores y servicios contratados. |
+| PCF | Policy Control Function | Proporcionar reglas y políticas de control para sesiones y servicios. | Aplicar políticas de QoS, acceso y uso de recursos. |
+| NRF | Network Repository Function | Registrar y descubrir funciones de red disponibles. | Facilitar el descubrimiento dinámico de funciones del núcleo 5G. |
+| NSSF | Network Slice Selection Function | Seleccionar y administrar la asignación de Network Slices. | Asignar segmentos de red según el servicio y perfil del cliente. |
+| NEF | Network Exposure Function | Exponer capacidades y eventos de red de manera controlada. | Habilitar Network APIs para aplicaciones empresariales y partners. |
+| SEPP | Security Edge Protection Proxy | Proteger la señalización entre redes de diferentes operadores. | Asegurar interconexiones y comunicaciones 5G con redes externas. |
 
-Referencias principales:
+**Referencias principales**
 
-- 3GPP TS 23.501: System Architecture for the 5G System.
-- 3GPP TS 23.502: Procedures for the 5G System.
-- 3GPP TS 23.503: Policy and Charging Control Framework.
-- 3GPP TS 28.530 y familia relacionada: Management and orchestration of network slicing.
+| Estándar / Especificación | Descripción | Aplicación en NovaTelco |
+|---|---|---|
+| 3GPP TS 23.501 | System Architecture for the 5G System. | Definir la arquitectura funcional, las entidades y las interfaces del sistema 5G. |
+| 3GPP TS 23.502 | Procedures for the 5G System. | Establecer los procedimientos de registro, movilidad, sesiones y operación del núcleo 5G. |
+| 3GPP TS 23.503 | Policy and Charging Control Framework for the 5G System. | Definir el control de políticas, QoS y mecanismos relacionados con charging. |
+| 3GPP TS 28.530 | Management and orchestration concepts for network slicing. | Establecer conceptos de gestión y orquestación de Network Slicing. |
+| 3GPP TS 28.531 | Management and orchestration procedures for network slicing. | Definir procedimientos de gestión del ciclo de vida de Network Slices. |
+| 3GPP TS 28.532 | Management services for communication service management. | Establecer servicios de gestión para la administración de redes y servicios. |
 
+**Capacidades arquitectónicas habilitadas**
+| Capacidad | Descripción | Beneficio para NovaTelco |
+|---|---|---|
+| Service-Based Architecture (SBA) | Comunicación entre funciones 5G mediante servicios y APIs. | Modularidad, interoperabilidad y escalabilidad. |
+| Network Slicing | Creación de redes lógicas con características diferenciadas. | Servicios especializados para B2C, B2B e IoT. |
+| Quality of Service (QoS) | Gestión de prioridades y requisitos de calidad del tráfico. | Garantizar niveles de servicio según cada aplicación. |
+| Network Exposure | Exposición controlada de capacidades de red mediante APIs. | Monetización de capacidades y servicios para partners. |
+| Cloud-Native Network Functions | Despliegue de funciones de red mediante contenedores y orquestación. | Flexibilidad, automatización y escalabilidad operacional. |
+| Network Automation | Automatización de configuración, operación y gestión de funciones. | Reducción de intervención manual y mejora operativa. |
+| Edge Integration | Integración del núcleo 5G con plataformas MEC y Edge Computing. | Habilitar servicios distribuidos y aplicaciones de baja latencia. |
+| Inter-PLMN Security | Protección de comunicaciones entre redes de operadores. | Seguridad en roaming e interconexiones. |
 ## 5.5 Network Slicing
 
-NovaTelco implementará Network Slicing para ofrecer servicios diferenciados.
+>NovaTelco implementará Network Slicing para ofrecer servicios diferenciados.
 
 | Slice | Caso de uso | Características |
 |---|---|---|
@@ -1443,6 +2610,8 @@ La arquitectura deberá administrar:
 - Tenant Isolation.
 
 ## 5.6 Diagrama de despliegue Cloud-Edge-Network
+
+El siguiente diagrama representa la arquitectura de despliegue distribuido Cloud-Edge-Network de NovaTelco, mostrando la distribución e interconexión de las cargas de trabajo entre las capas Central Cloud, Regional Edge, Far Edge/MEC y la infraestructura de red 5G. **La capa Central Cloud concentra las plataformas empresariales, aplicaciones basadas en TM Forum ODA, Data Lakehouse, inteligencia artificial, gestión de APIs y el plano de control GitOps, desde donde se administran y despliegan de manera centralizada las cargas de trabajo.** Regional Edge aproxima las funciones del núcleo 5G, la orquestación de red y el procesamiento de datos a las regiones donde se requieren menores tiempos de respuesta, mientras que Far Edge/MEC habilita la ejecución de aplicaciones locales y soluciones Industrial IoT cerca de los dispositivos y puntos de consumo. Finalmente, la capa 5G Network integra la infraestructura RAN, las funciones UPF, los segmentos de red (Network Slicing) y los dispositivos de usuario. Esta distribución permitirá optimizar la latencia, el procesamiento, el uso de recursos y la continuidad operativa, estableciendo una infraestructura escalable, automatizada y preparada para soportar servicios empresariales, aplicaciones de baja latencia y redes 5G inteligentes.
 
 ```mermaid
 flowchart TB
@@ -1499,28 +2668,34 @@ flowchart TB
 
 ## 5.7 Estrategia de disponibilidad y resiliencia
 
+La estrategia de disponibilidad y resiliencia de NovaTelco establecerá los principios arquitectónicos, mecanismos tecnológicos y controles operativos necesarios para garantizar la continuidad de los servicios empresariales, las plataformas cloud-native y las funciones críticas de telecomunicaciones ante fallas de infraestructura, interrupciones de red, errores de aplicación o eventos de desastre. El modelo contemplará despliegues Multi-AZ para distribuir cargas de trabajo entre zonas de disponibilidad, arquitecturas regionales para servicios sensibles a la latencia y esquemas Active-Active cuando los requerimientos funcionales y técnicos lo permitan. **Incorporará mecanismos de respaldo y recuperación ante desastres (Backup and Disaster Recovery), conmutación automática (Automated Failover), escalamiento horizontal mediante Horizontal Pod Autoscaler, Pod Disruption Budgets y Resource Quotas para proteger la estabilidad de los clústeres Kubernetes**. La resiliencia será fortalecida mediante prácticas de Chaos Engineering, monitoreo continuo de indicadores SLI, cumplimiento de objetivos SLO y administración de Error Budgets. Finalmente, los objetivos de recuperación RTO y RPO se definirán de acuerdo con la criticidad, impacto al negocio, dependencias y requerimientos de cada servicio, evitando establecer parámetros uniformes para toda la plataforma.
 Principios:
 
-- Multi-AZ para servicios críticos.
-- Despliegue regional para cargas sensibles a latencia.
-- Active-Active donde sea viable.
-- Backup and Disaster Recovery.
-- Automated Failover.
-- Horizontal Pod Autoscaling.
-- Pod Disruption Budgets.
-- Resource Quotas.
-- Chaos Engineering.
-- SLO/SLI y Error Budgets.
+| Principio / Capacidad | Tecnología o mecanismo de referencia | Función arquitectónica | Aplicación en NovaTelco |
+|---|---|---|---|
+| Multi-AZ | Availability Zones, Kubernetes | Distribuir cargas de trabajo entre zonas de disponibilidad independientes. | Mantener servicios críticos operativos ante fallas de una zona. |
+| Regional Deployment | Multi-Region Cloud, Regional Kubernetes | Desplegar servicios en distintas regiones geográficas. | Acercar servicios a los usuarios y reducir la latencia. |
+| Active-Active | Load Balancers, Global Traffic Management | Operar múltiples instancias o regiones simultáneamente. | Mantener disponibilidad y distribuir tráfico entre entornos. |
+| Backup and Disaster Recovery | AWS Backup, Azure Backup, Velero | Respaldar y recuperar datos, configuraciones y cargas de trabajo. | Recuperar servicios y plataformas ante eventos de desastre. |
+| Automated Failover | Health Checks, DNS Failover, Load Balancers | Detectar fallas y redirigir automáticamente el tráfico. | Reducir interrupciones y tiempos de recuperación. |
+| Horizontal Pod Autoscaling | Kubernetes HPA | Ajustar dinámicamente el número de réplicas de los pods. | Responder a variaciones de demanda en aplicaciones. |
+| Pod Disruption Budgets | Kubernetes PDB | Limitar interrupciones voluntarias simultáneas de pods. | Proteger la disponibilidad durante mantenimientos y actualizaciones. |
+| Resource Quotas | Kubernetes ResourceQuota / LimitRange | Controlar el consumo de recursos por namespace. | Evitar que una carga de trabajo afecte a otras aplicaciones. |
+| Chaos Engineering | LitmusChaos, Chaos Mesh, Gremlin | Simular fallas y validar la resiliencia de los servicios. | Identificar debilidades antes de que ocurran incidentes reales. |
+| SLI / SLO | Prometheus, Grafana, OpenTelemetry | Medir indicadores y establecer objetivos de nivel de servicio. | Supervisar disponibilidad, latencia y confiabilidad. |
+| Error Budgets | SRE Practices | Administrar el margen de indisponibilidad permitido por los SLO. | Equilibrar velocidad de despliegue y estabilidad operativa. |
+| RTO / RPO | DR Plans, Backup Policies | Definir objetivos de recuperación de servicios y datos. | Establecer prioridades y estrategias de recuperación según criticidad. |
 
-Los objetivos RTO/RPO se definirán por criticidad de cada servicio y no como valores uniformes para toda la plataforma.
+>Los objetivos RTO/RPO se definirán por criticidad de cada servicio y no como valores uniformes para toda la plataforma.
 
 ---
 
 # 6. Arquitectura de Seguridad (Zero Trust & Telco Security)
+La Arquitectura de Seguridad de NovaTelco establecerá un modelo integral de protección basado en los principios de Zero Trust, seguridad por diseño (Security by Design) y defensa en profundidad (Defense in Depth), con el propósito de proteger los activos de información, aplicaciones, infraestructura cloud, plataformas de datos y redes de telecomunicaciones. **Este enfoque integrará controles de identidad y acceso, protección de cargas de trabajo, segmentación de redes, cifrado, monitoreo continuo, gestión de vulnerabilidades y respuesta ante incidentes, considerando los riesgos asociados a entornos híbridos, multicloud, cloud-native y 5G.** Adoptará NIST SP 800-207 como referencia para implementar una arquitectura Zero Trust, complementada con estándares y prácticas de seguridad aplicables al ecosistema Telco. El modelo buscará garantizar la confidencialidad, integridad, disponibilidad y trazabilidad de los servicios, estableciendo controles consistentes en todos los dominios tecnológicos y operativos de NovaTelco.
 
 ## 6.1 Modelo Zero Trust
 
-Se utilizará NIST SP 800-207 como fundamento de Zero Trust Architecture.
+El modelo Zero Trust de NovaTelco adoptará el principio Never Trust, Always Verify, estableciendo que ningún usuario, dispositivo, aplicación o función de red será considerado confiable únicamente por encontrarse dentro del perímetro corporativo o de una red autorizada. Cada solicitud de acceso será evaluada de manera contextual y continua mediante políticas que consideren la identidad del solicitante, el estado de seguridad del dispositivo, el contexto de conexión, el nivel de riesgo, el recurso solicitado y los privilegios requeridos. **La autorización se determinará aplicando políticas de acceso de mínimo privilegio, autenticación robusta y validación dinámica, con mecanismos de monitoreo y revocación cuando cambien las condiciones de confianza**. De esta manera, NovaTelco establecerá un esquema de acceso granular y adaptativo para proteger sus aplicaciones, datos, APIs, infraestructura cloud y funciones de red 5G.
 
 Principio central:
 
@@ -1540,37 +2715,42 @@ Cada solicitud deberá evaluarse considerando:
 
 ## 6.2 Aplicación de Zero Trust
 
+La aplicación del modelo Zero Trust en NovaTelco establecerá controles de seguridad diferenciados para proteger las comunicaciones externas e internas de las plataformas empresariales, aplicaciones cloud-native y funciones de red 5G. Para el tráfico North-South, que comprende las comunicaciones entre usuarios, dispositivos, partners y servicios externos hacia la infraestructura corporativa, se implementarán mecanismos de protección perimetral mediante API Gateway, Web Application Firewall (WAF), OAuth 2.0, OpenID Connect, Mutual TLS, limitación de solicitudes (Rate Limiting), protección contra ataques DDoS y detección de amenazas en APIs. Por su parte, el tráfico East-West, correspondiente a las comunicaciones entre microservicios, contenedores y Cloud-Native Network Functions (CNFs), estará protegido mediante Service Mesh, autenticación Mutual TLS, identidad de cargas de trabajo (Workload Identity), políticas de red, Kubernetes RBAC, seguridad en tiempo de ejecución (Runtime Security), aplicación de políticas y segmentación. Este enfoque permitirá establecer una arquitectura de seguridad basada en la verificación continua, el mínimo privilegio y la segmentación granular, reduciendo la superficie de ataque y limitando los movimientos laterales ante posibles compromisos de seguridad.
+
 ### North-South Traffic
 
-Protección de interfaces externas.
+La protección del tráfico North-South de NovaTelco estará orientada a asegurar las interfaces de comunicación entre usuarios, dispositivos, partners y servicios externos con las plataformas empresariales y tecnológicas. Para ello, se implementará una capa de seguridad que integre API Gateway para controlar y administrar el acceso a las APIs, Web Application Firewall (WAF) para proteger las aplicaciones web, y mecanismos de autenticación y autorización basados en OAuth 2.0 y OpenID Connect. Asimismo, se utilizará Mutual TLS (mTLS) para autenticar y cifrar las comunicaciones entre sistemas, Rate Limiting para controlar el volumen de solicitudes, protección DDoS para mitigar ataques de denegación de servicio distribuido y herramientas de API Threat Detection para identificar comportamientos anómalos y posibles amenazas. En conjunto, estos controles permitirán proteger los puntos de exposición de NovaTelco, garantizar el acceso autorizado y reducir los riesgos asociados a las comunicaciones externas.
 
-Controles:
-
-- API Gateway.
-- Web Application Firewall.
-- OAuth 2.0.
-- OpenID Connect.
-- Mutual TLS.
-- Rate Limiting.
-- DDoS Protection.
-- API Threat Detection.
+| Control de seguridad | Tecnología / Mecanismo | Función | Aplicación en NovaTelco |
+|---|---|---|---|
+| API Gateway | Apigee, Kong, AWS API Gateway, Azure API Management | Gestionar y proteger el acceso a APIs. | Controlar las interfaces entre canales digitales, partners y servicios empresariales. |
+| Web Application Firewall | AWS WAF, Azure WAF, Cloudflare WAF | Detectar y bloquear ataques dirigidos a aplicaciones web. | Proteger portales, aplicaciones y servicios publicados. |
+| OAuth 2.0 | Authorization Framework | Gestionar autorización delegada mediante tokens. | Controlar el acceso de aplicaciones y consumidores de APIs. |
+| OpenID Connect | OIDC / Identity Providers | Proporcionar autenticación federada basada en OAuth 2.0. | Validar identidades de usuarios y aplicaciones. |
+| Mutual TLS | mTLS / PKI | Autenticar mutuamente los extremos de una comunicación mediante certificados. | Proteger conexiones entre partners, APIs y servicios externos. |
+| Rate Limiting | API Gateway / WAF | Limitar la frecuencia de solicitudes. | Prevenir abusos, consumo excesivo y ciertos ataques automatizados. |
+| DDoS Protection | AWS Shield, Azure DDoS Protection, Cloudflare | Mitigar ataques de denegación de servicio distribuido. | Proteger servicios digitales y puntos de exposición pública. |
+| API Threat Detection | Salt Security, Noname Security, Imperva | Detectar comportamientos anómalos y amenazas contra APIs. | Identificar abuso de APIs, accesos anómalos y patrones de ataque. |
 
 ### East-West Traffic
 
-Protección entre microservicios y CNFs.
+La protección del tráfico East-West de NovaTelco estará enfocada en asegurar las comunicaciones internas entre microservicios, contenedores, aplicaciones cloud-native y funciones de red virtualizadas o nativas de la nube (VNFs/CNFs). Para ello, se implementará Service Mesh mediante tecnologías como Istio o Linkerd para administrar y proteger las interacciones entre servicios, complementado con Mutual TLS (mTLS) para autenticar y cifrar las comunicaciones y Workload Identity para asignar identidades verificables a cada carga de trabajo, evitando el uso de credenciales estáticas. Asimismo, se establecerán políticas de red mediante Kubernetes NetworkPolicy y Cilium, controles de acceso basados en roles con Kubernetes RBAC, mecanismos de seguridad en tiempo de ejecución (Runtime Security) y herramientas de aplicación de políticas como OPA Gatekeeper y Kyverno. La segmentación de cargas de trabajo permitirá restringir las comunicaciones a los flujos estrictamente necesarios y reducir los movimientos laterales ante posibles compromisos. En conjunto, estos controles fortalecerán el aislamiento, la autenticación y la autorización entre componentes, aplicando los principios de mínimo privilegio y verificación continua en toda la infraestructura cloud-native y Telco Cloud.
 
-Controles:
 
-- Service Mesh.
-- Mutual TLS.
-- Workload Identity.
-- Network Policies.
-- Kubernetes RBAC.
-- Runtime Security.
-- Policy Enforcement.
-- Segmentation.
+| Control de seguridad | Tecnología / Mecanismo | Función | Aplicación en NovaTelco |
+|---|---|---|---|
+| Service Mesh | Istio, Linkerd | Gestionar y proteger la comunicación entre servicios. | Controlar las interacciones entre microservicios y componentes cloud-native. |
+| Mutual TLS | Istio mTLS, SPIFFE/SPIRE | Autenticar y cifrar comunicaciones entre cargas de trabajo. | Proteger el tráfico interno entre aplicaciones y CNFs. |
+| Workload Identity | SPIFFE/SPIRE, AWS IAM Roles for Service Accounts, Azure Workload Identity | Asignar identidades verificables a las cargas de trabajo. | Evitar credenciales estáticas y validar identidades de servicios. |
+| Network Policies | Kubernetes NetworkPolicy, Cilium | Controlar el tráfico de red entre pods y namespaces. | Restringir comunicaciones según las necesidades de cada aplicación. |
+| Kubernetes RBAC | Kubernetes Role-Based Access Control | Gestionar permisos sobre recursos del clúster. | Aplicar mínimo privilegio a usuarios, equipos y cuentas de servicio. |
+| Runtime Security | Falco, Sysdig, Aqua Security | Detectar comportamientos anómalos y amenazas durante la ejecución. | Identificar actividades sospechosas en contenedores y nodos. |
+| Policy Enforcement | OPA Gatekeeper, Kyverno | Validar y aplicar políticas de seguridad y configuración. | Evitar despliegues que incumplan los estándares corporativos. |
+| Segmentation | Cilium, Calico, NSX | Aislar cargas de trabajo y limitar comunicaciones no autorizadas. | Reducir movimientos laterales entre dominios y aplicaciones. |
 
 ## 6.3 Seguridad 5G
+
+La estrategia de **seguridad 5G** establecerá un conjunto de controles de protección para garantizar la confidencialidad, integridad, disponibilidad y resiliencia de la infraestructura de telecomunicaciones. Para ello, se implementará el *hardening* de las funciones de red del 5G Core, la protección de la señalización entre redes mediante SEPP, el aislamiento lógico de los segmentos de red (*Network Slicing*) y la seguridad de las interfaces de servicio (SBI) mediante OAuth 2.0 y los mecanismos definidos por 3GPP. Asimismo, se incorporarán controles de segmentación y protección del tráfico en UPF, autenticación y autorización de funciones de red mediante NRF, gestión restringida de accesos privilegiados al plano de administración y mecanismos de detección, filtrado y mitigación de ataques DDoS. Estos controles permitirán fortalecer la arquitectura 5G bajo un enfoque de *Security by Design* y *Zero Trust*, reduciendo la superficie de ataque y protegiendo las comunicaciones, los servicios y los recursos de la infraestructura.
 
 | Elemento | Control |
 |---|---|
@@ -1583,109 +2763,129 @@ Controles:
 | Management Plane | Acceso privilegiado controlado |
 | DDoS | Detección, filtrado y mitigación |
 
-La separación de Network Slices debe cubrir plano de control, plano de usuario, políticas, recursos, interfaces y dominios de administración. La identificación de un S-NSSAI por sí sola no garantiza aislamiento completo.
+>La separación de Network Slices debe cubrir plano de control, plano de usuario, políticas, recursos, interfaces y dominios de administración. La identificación de un S-NSSAI por sí sola no garantiza aislamiento completo.
 
 ## 6.4 IAM y CIAM
 
-Se implementará una estrategia centralizada de identidad.
+La estrategia de Identity and Access Management (IAM) y Customer Identity and Access Management (CIAM) establecerá un modelo centralizado de gestión de identidades, autenticación, autorización y control de accesos para usuarios internos, clientes, aplicaciones, servicios y cargas de trabajo. **Su implementación permitirá administrar el ciclo de vida de las identidades, aplicar el principio de mínimo privilegio (Least Privilege), fortalecer la autenticación y garantizar que cada acceso esté sujeto a políticas de seguridad, contexto y nivel de riesgo.** La arquitectura incorporará mecanismos de federación de identidades, control de acceso basado en roles y atributos (RBAC y ABAC), gestión de cuentas privilegiadas (PAM), identidades de servicio y autenticación adaptativa. Asimismo, CIAM permitirá gestionar de forma segura las identidades de clientes, sus mecanismos de autenticación, preferencias y consentimientos, proporcionando una experiencia digital confiable, escalable y alineada con los principios de Zero Trust.
+**Capacidades de IAM (Workforce y Workload Identity)**
 
-**IAM**
-- Workforce Identity.
-- Privileged Access Management.
-- Workload Identity.
-- Service Accounts.
-- Federation.
-- Role-Based Access Control.
-- Attribute-Based Access Control.
+| Capacidad | Descripción |
+|---|---|
+| Workforce Identity | Gestión de identidades de empleados, administradores y colaboradores. |
+| Privileged Access Management (PAM) | Control, monitoreo y auditoría de accesos privilegiados. |
+| Workload Identity | Identificación y autenticación de aplicaciones y cargas de trabajo. |
+| Service Accounts | Administración de cuentas técnicas utilizadas por aplicaciones y servicios. |
+| Identity Federation | Federación de identidades entre dominios, organizaciones y proveedores. |
+| Role-Based Access Control (RBAC) | Asignación de permisos de acuerdo con roles organizacionales. |
+| Attribute-Based Access Control (ABAC) | Autorización basada en atributos del usuario, recurso, acción y contexto. |
 
-**CIAM**
-- Customer Identity.
-- Customer Authentication.
-- Consent Management.
-- Identity Federation.
-- Adaptive Authentication.
+**Capacidades de CIAM (Customer Identity)**
+
+| Capacidad | Descripción |
+|---|---|
+| Customer Identity | Gestión del ciclo de vida de las identidades de clientes. |
+| Customer Authentication | Autenticación segura para aplicaciones y canales digitales. |
+| Consent Management | Administración de consentimientos, preferencias y autorizaciones de uso de datos. |
+| Identity Federation | Integración de identidades con proveedores externos y mecanismos de autenticación federada. |
+| Adaptive Authentication | Autenticación contextual basada en riesgo, comportamiento y características de acceso. |
+
+**Principios arquitectónicos**
+
+- **Zero Trust:** verificar explícitamente cada solicitud de acceso.
+- **Least Privilege:** otorgar únicamente los permisos necesarios.
+- **Identity-First Security:** utilizar la identidad como elemento central del modelo de seguridad.
+- **Separation of Duties:** establecer segregación de funciones y responsabilidades.
+- **Continuous Authentication:** evaluar continuamente el contexto y riesgo de acceso.
+- **Centralized Governance:** mantener políticas y controles de identidad consistentes.
+- **Auditability:** garantizar trazabilidad de accesos, cambios y autorizaciones.
 
 ## 6.5 DevSecOps
 
-El pipeline CI/CD incluirá controles de seguridad automatizados.
+La estrategia de **DevSecOps** integrará controles de seguridad automatizados a lo largo de todo el ciclo de desarrollo, integración, entrega y despliegue continuo (CI/CD), incorporando el principio de *Shift Left Security* para identificar y mitigar vulnerabilidades desde las primeras etapas del desarrollo de software. El pipeline contemplará análisis estático de código (SAST), análisis de dependencias y componentes de terceros (SCA), detección de secretos expuestos, compilaciones seguras, análisis de vulnerabilidades en imágenes de contenedores y validación de políticas de seguridad antes de autorizar la liberación de artefactos. Asimismo, se incorporarán mecanismos de firma y verificación de integridad de artefactos, despliegues automatizados mediante GitOps, protección durante la ejecución (*Runtime Security*) y monitoreo continuo. Este enfoque permitirá establecer una cadena de suministro de software segura, trazable y verificable, reduciendo los riesgos asociados con vulnerabilidades, configuraciones incorrectas, dependencias comprometidas y modificaciones no autorizadas durante el ciclo de vida de las aplicaciones.
+
+### Flujo de seguridad del pipeline CI/CD
+
+| Etapa | Control de seguridad | Objetivo |
+|---|---|---|
+| Source Code | Gestión de código fuente | Mantener trazabilidad y control de versiones. |
+| SAST | Análisis estático de código | Detectar vulnerabilidades en el código fuente. |
+| SCA | Análisis de composición de software | Identificar dependencias vulnerables y componentes de terceros. |
+| Secret Scanning | Detección de secretos | Prevenir exposición de credenciales, tokens y claves. |
+| Secure Build | Compilación segura | Garantizar procesos de construcción controlados y reproducibles. |
+| Container Image Scan | Análisis de imágenes | Identificar vulnerabilidades en imágenes de contenedores. |
+| Policy Validation | Validación de políticas | Verificar cumplimiento de estándares y reglas de seguridad. |
+| Artifact Signing | Firma de artefactos | Garantizar autenticidad e integridad de los artefactos. |
+| GitOps Deployment | Despliegue controlado | Automatizar liberaciones mediante configuraciones declarativas. |
+| Runtime Security | Seguridad en ejecución | Detectar amenazas y comportamientos anómalos. |
+| Continuous Monitoring | Monitoreo continuo | Supervisar vulnerabilidades, eventos y cumplimiento de seguridad. |
+
+### Principios arquitectónicos
+
+- **Shift Left Security:** incorporar controles de seguridad desde las primeras etapas del desarrollo.
+- **Security as Code:** definir políticas y controles mediante código.
+- **Immutable Infrastructure:** promover despliegues reproducibles e infraestructura inmutable.
+- **Software Supply Chain Security:** proteger el origen, construcción, distribución y consumo de artefactos.
+- **Policy as Code:** automatizar la validación de políticas de seguridad y cumplimiento.
+- **Continuous Compliance:** verificar continuamente el cumplimiento de los controles.
+- **Zero Trust:** validar identidades, permisos y recursos en cada etapa del pipeline.
+- **DevSecOps Automation:** automatizar pruebas, validaciones y controles de seguridad.
+
+### Diagrama de proceso DevSecOps
 
 ```mermaid
 flowchart LR
-    CODE[Source Code] --> SAST[SAST]
-    SAST --> SCA[Software Composition Analysis]
-    SCA --> SECRET[Secret Scanning]
-    SECRET --> BUILD[Secure Build]
-    BUILD --> IMAGE[Container Image Scan]
-    IMAGE --> POLICY[Policy Validation]
-    POLICY --> SIGN[Artifact Signing]
-    SIGN --> DEPLOY[GitOps Deployment]
-    DEPLOY --> RUNTIME[Runtime Security]
-    RUNTIME --> MONITOR[Continuous Monitoring]
+    CODE["Código fuente"] --> SAST["Análisis estático<br/>SAST"]
+    SAST --> SCA["Análisis de dependencias<br/>SCA"]
+    SCA --> SECRET["Detección de secretos"]
+    SECRET --> BUILD["Compilación segura"]
+    BUILD --> IMAGE["Análisis de imágenes<br/>de contenedores"]
+    IMAGE --> POLICY["Validación de políticas"]
+    POLICY --> SIGN["Firma de artefactos"]
+    SIGN --> DEPLOY["Despliegue GitOps"]
+    DEPLOY --> RUNTIME["Seguridad en ejecución"]
+    RUNTIME --> MONITOR["Monitoreo continuo"]
+
+    classDef source fill:#EAF2F8,stroke:#2874A6,color:#17324D
+    classDef security fill:#E8F8F5,stroke:#148F77,color:#145A4A
+    classDef governance fill:#FCF3CF,stroke:#C89B32,color:#674D00
+    classDef operations fill:#F4ECF7,stroke:#884EA0,color:#512E5F
+
+    class CODE source
+    class SAST,SCA,SECRET,IMAGE security
+    class POLICY,SIGN governance
+    class BUILD,DEPLOY,RUNTIME,MONITOR operations
 ```
-
-Controles:
-
-- SAST.
-- DAST.
-- SCA.
-- SBOM.
-- Container Scanning.
-- IaC Scanning.
-- Secrets Management.
-- Image Signing.
-- Admission Policies.
-- Runtime Threat Detection.
-
-## 6.6 Marcos de cumplimiento
-
-| Framework | Aplicación |
-|---|---|
-| NIST SP 800-207 | Zero Trust |
-| ISO/IEC 27001 | Sistema de gestión de seguridad |
-| ISO/IEC 27017 | Seguridad de servicios cloud |
-| ISO/IEC 27018 | Protección de información personal en cloud |
-| GDPR | Protección de datos personales cuando resulte aplicable |
-| EU AI Act | Gobierno de sistemas de IA cuando resulte aplicable |
-| NIST AI RMF | Gestión de riesgos de IA |
-| 3GPP Security Specifications | Seguridad de redes móviles |
-| OWASP Top 10 | Seguridad de aplicaciones y APIs |
-
-Para una operación en México, se deberá incorporar además la legislación mexicana vigente en materia de protección de datos personales, telecomunicaciones y conservación de información, según la naturaleza de cada servicio.
-
 ---
-
 # 7. De la Estrategia a la Implementación (Roadmap & ADRs)
+La estrategia de implementación de NovaTelco establecerá una hoja de ruta arquitectónica (Architecture Roadmap) para transformar progresivamente la visión empresarial y tecnológica en iniciativas, proyectos y capacidades operativas medibles. Este enfoque permitirá priorizar las inversiones, gestionar dependencias, reducir riesgos y coordinar la evolución de las arquitecturas de negocio, aplicaciones, datos, inteligencia artificial, cloud, redes y seguridad. La ejecución se organizará mediante fases incrementales, considerando la situación actual (As-Is), la arquitectura objetivo (To-Be), las brechas identificadas (Gap Analysis) y las capacidades necesarias para alcanzar los objetivos estratégicos. Asimismo, se establecerá un modelo de gobierno de decisiones arquitectónicas mediante Architecture Decision Records (ADRs), que documentará las decisiones relevantes, sus alternativas, justificaciones, implicaciones y consecuencias. De esta manera, NovaTelco mantendrá trazabilidad entre la estrategia, las decisiones de diseño, las iniciativas de transformación y los resultados empresariales, asegurando una evolución tecnológica controlada, sostenible y alineada con los principios arquitectónicos corporativos.
 
 ## 7.1 Método de transformación: TOGAF 10 ADM
 
-El programa se gobernará utilizando el ciclo ADM de TOGAF 10.
+El programa de transformación de NovaTelco utilizará el método Architecture Development Method (ADM) de TOGAF 10 como marco de referencia para estructurar, desarrollar, gobernar y evolucionar la arquitectura empresarial. El ciclo ADM permitirá establecer una metodología iterativa para definir la visión arquitectónica, analizar las capacidades del negocio, diseñar las arquitecturas de datos, aplicaciones y tecnología, identificar brechas y construir una hoja de ruta de implementación. Cada fase estará vinculada con objetivos, entregables y mecanismos de validación que facilitarán la coordinación entre las áreas de negocio, arquitectura empresarial, tecnología, datos, seguridad y operaciones.**Requirements Management** mantendrá la trazabilidad continua de los requerimientos y su impacto en las decisiones arquitectónicas durante todo el ciclo de transformación. Este enfoque permitirá a NovaTelco gestionar la transición desde la arquitectura actual (As-Is) hacia la arquitectura objetivo (To-Be) de manera incremental, controlada y alineada con las prioridades estratégicas.
 
-| Fase ADM | Aplicación en NovaTelco |
-|---|---|
-| Preliminary | Gobierno, principios y capacidad arquitectónica |
-| Phase A | Architecture Vision |
-| Phase B | Business Architecture |
-| Phase C | Data and Application Architecture |
-| Phase D | Technology Architecture |
-| Phase E | Opportunities and Solutions |
-| Phase F | Migration Planning |
-| Phase G | Implementation Governance |
-| Phase H | Architecture Change Management |
-| Requirements Management | Trazabilidad continua |
+| Fase ADM | Aplicación en NovaTelco | Entregables principales |
+|---|---|---|
+| Preliminary | Establecer el gobierno, los principios, el alcance y la capacidad de arquitectura empresarial. | Architecture Principles, Architecture Governance Model, Architecture Capability. |
+| Phase A – Architecture Vision | Definir la visión, los objetivos, el alcance y los beneficios de la transformación. | Architecture Vision, Business Goals, Stakeholder Map. |
+| Phase B – Business Architecture | Diseñar capacidades, procesos, modelos operativos y estructuras empresariales objetivo. | Business Capability Map, Value Streams, Business Process Architecture. |
+| Phase C – Information Systems Architecture | Diseñar las arquitecturas de datos y aplicaciones, considerando SID, Data Mesh, ODA y Open APIs. | Data Architecture, Application Architecture, Information Model. |
+| Phase D – Technology Architecture | Definir plataformas cloud, infraestructura, redes, seguridad y tecnologías habilitadoras. | Technology Architecture, Cloud Reference Architecture, Security Architecture. |
+| Phase E – Opportunities and Solutions | Identificar iniciativas, soluciones, paquetes de trabajo y alternativas de implementación. | Architecture Roadmap, Solution Building Blocks, Work Packages. |
+| Phase F – Migration Planning | Priorizar iniciativas y establecer secuencias, dependencias, recursos y cronogramas. | Implementation and Migration Plan, Transition Architectures. |
+| Phase G – Implementation Governance | Supervisar que las soluciones implementadas cumplan con la arquitectura aprobada. | Architecture Compliance Assessments, Governance Reviews, Exception Records. |
+| Phase H – Architecture Change Management | Gestionar cambios, desviaciones y evolución de la arquitectura empresarial. | Architecture Change Requests, Updated Architecture Roadmap. |
+| Requirements Management | Mantener la trazabilidad y gestión continua de requerimientos en todas las fases del ADM. | Requirements Repository, Traceability Matrix, Change Log. |
 
 ### Arquitectura Baseline, Target y Transition
 
-**Baseline Architecture**
+La estrategia de transformación arquitectónica de NovaTelco se estructurará mediante tres estados de referencia: Baseline Architecture (As-Is), Target Architecture (To-Be) y Transition Architecture, que permitirán representar la situación tecnológica actual, definir la visión futura y establecer los estados intermedios necesarios para ejecutar la transformación de manera progresiva. La arquitectura Baseline documentará el entorno existente, caracterizado por plataformas OSS/BSS monolíticas, integraciones punto a punto, automatización limitada y silos de información. La arquitectura Target establecerá el modelo tecnológico deseado, basado en TM Forum ODA, APIs abiertas, Data Mesh, Telco Cloud, 5G Standalone, AIOps y operaciones inteligentes, con capacidades modulares, interoperables y automatizadas. Por su parte, las arquitecturas Transition definirán las etapas evolutivas entre ambos estados, identificando las capacidades que deberán implementarse, los sistemas que coexistirán temporalmente, las dependencias tecnológicas y los hitos de modernización. Este enfoque permitirá gestionar la transformación sin requerir el reemplazo simultáneo de las plataformas existentes, reduciendo riesgos operativos y manteniendo la continuidad del negocio.
 
-Representa el estado actual: OSS/BSS monolítico, integraciones punto a punto, automatización limitada y silos de información.
-
-**Target Architecture**
-
-Representa el estado futuro: ODA, APIs abiertas, Data Mesh, Telco Cloud, 5G SA, AIOps y operación inteligente.
-
-**Transition Architecture**
-
-Define los estados intermedios necesarios para migrar progresivamente desde la situación actual hacia la arquitectura objetivo.
+| Estado arquitectónico | Descripción | Características en NovaTelco | Resultado esperado |
+|---|---|---|---|
+| Baseline Architecture (As-Is) | Representa la arquitectura empresarial y tecnológica actual. | OSS/BSS monolítico, integraciones punto a punto, silos de información, infraestructura tradicional y automatización limitada. | Establecer una línea base para identificar capacidades, restricciones y brechas. |
+| Target Architecture (To-Be) | Define la arquitectura empresarial y tecnológica objetivo. | TM Forum ODA, Open APIs, Data Mesh, Cloud-Native, Telco Cloud, 5G SA, AIOps, GenAI y Autonomous Networks. | Establecer un ecosistema modular, interoperable, escalable, seguro e inteligente. |
+| Transition Architecture | Define los estados intermedios entre la arquitectura actual y la objetivo. | Modernización progresiva de OSS/BSS, integración mediante APIs, implementación de Data Lakehouse, adopción de Kubernetes, automatización y despliegue gradual de capacidades 5G y AI. | Ejecutar la transformación por etapas, controlando dependencias, riesgos y continuidad operativa. |
 
 ## 7.2 Roadmap de transformación de 24 meses
 
