@@ -121,7 +121,7 @@ La evolución estará basada en:
 - AI-Driven Network Optimization.
 
 ### Flujo de automatización inteligente
-
+El flujo representa el ciclo de automatización inteligente de las operaciones de red de NovaTelco, desde la captura de telemetría hasta la ejecución de acciones correctivas y la retroalimentación continua.
 ```mermaid
 flowchart TD
     A["Network Telemetry"] --> B["Data Ingestion"]
@@ -141,18 +141,64 @@ flowchart TD
 ```
 
 ## 7. Seguridad
+La arquitectura de seguridad de NovaTelco establecerá un modelo integral de protección para los dominios OSS/BSS, plataformas de integración, aplicaciones y componentes de infraestructura, basado en un enfoque de Security by Design y Zero Trust Architecture. Este modelo permitirá gestionar de manera centralizada las identidades, controlar los accesos, proteger las comunicaciones y garantizar la trazabilidad de las operaciones mediante políticas de seguridad consistentes. Asimismo, incorporará mecanismos de segregación de dominios, protección de APIs, administración de privilegios, auditoría de cambios, monitoreo continuo y gestión de vulnerabilidades, con el propósito de reducir la superficie de ataque, prevenir accesos no autorizados y fortalecer la capacidad de detección y respuesta ante incidentes. Los controles deberán alinearse con los estándares y marcos de referencia corporativos, particularmente ISO/IEC 27001 y NIST Cybersecurity Framework.
+```mermaid
+flowchart TB
+    A["Security Governance<br/>ISO 27001 / NIST"] --> B["Zero Trust Architecture"]
 
-La arquitectura OSS/BSS incorporará:
+    B --> C["Identity & Access Management"]
+    B --> D["Domain Segmentation"]
+    B --> E["Communications Encryption"]
+    B --> F["API Security"]
 
-- Zero Trust Architecture.
-- IAM y gestión de identidades.
-- Segregación de dominios.
-- Cifrado de comunicaciones.
-- Protección de APIs.
-- Gestión de privilegios.
-- Auditoría de cambios.
-- Monitoreo continuo.
-- Gestión de vulnerabilidades.
+    C --> G["IAM / Authentication / Authorization"]
+    C --> H["Privileged Access Management"]
+
+    D --> I["BSS Domain"]
+    D --> J["OSS Domain"]
+    D --> K["Integration Domain"]
+    D --> L["Data & Network Domain"]
+
+    F --> M["API Gateway / TM Forum Open APIs"]
+
+    E --> N["TLS / mTLS / Secure Protocols"]
+
+    H --> O["Privileged Accounts & Administrative Access"]
+
+    I --> P["OSS/BSS Applications"]
+    J --> P
+    K --> P
+    L --> P
+    M --> P
+    N --> P
+    O --> P
+
+    P --> Q["Security Monitoring & Audit"]
+
+    Q --> R["Continuous Monitoring"]
+    Q --> S["Change Auditing"]
+    Q --> T["Vulnerability Management"]
+
+    R --> U["SIEM / SOC"]
+    S --> U
+    T --> V["Risk Assessment & Remediation"]
+
+    U --> W["Security Incident Response"]
+    V --> W
+
+    W -.-> B
+```
+| Control de seguridad | Descripción | Aplicación en OSS/BSS |
+|---|---|---|
+| Zero Trust Architecture | Verificar continuamente cada identidad, dispositivo y solicitud, sin confiar implícitamente en la ubicación o red de origen. | Validación de accesos entre aplicaciones, servicios, usuarios y componentes de red. |
+| IAM y gestión de identidades | Centralizar la autenticación, autorización y administración del ciclo de vida de identidades. | Gestión de usuarios, operadores, administradores, aplicaciones y cuentas de servicio. |
+| Segregación de dominios | Separar los dominios funcionales, tecnológicos y de seguridad para limitar accesos y movimientos laterales. | Aislamiento de entornos BSS, OSS, integración, datos y operaciones de red. |
+| Cifrado de comunicaciones | Proteger la información en tránsito mediante protocolos y mecanismos criptográficos seguros. | Comunicaciones entre APIs, microservicios, plataformas, sistemas legados y componentes OSS/BSS. |
+| Protección de APIs | Aplicar autenticación, autorización, validación de solicitudes, control de tráfico y protección contra amenazas. | API Gateway, TM Forum Open APIs e interfaces de integración. |
+| Gestión de privilegios (PAM) | Controlar, limitar y supervisar las cuentas privilegiadas y accesos administrativos. | Administración de infraestructura, bases de datos, plataformas cloud y sistemas críticos. |
+| Auditoría de cambios | Registrar y mantener trazabilidad de modificaciones sobre configuraciones, aplicaciones e infraestructura. | Cambios en servicios, reglas comerciales, inventarios, configuraciones y componentes de red. |
+| Monitoreo continuo | Supervisar eventos, accesos, actividad de usuarios y comportamiento de los sistemas para detectar anomalías. | SIEM, SOC, monitoreo de aplicaciones, infraestructura y operaciones de red. |
+| Gestión de vulnerabilidades | Identificar, evaluar, priorizar y remediar vulnerabilidades de manera continua. | Aplicaciones, contenedores, APIs, sistemas operativos, infraestructura cloud y sistemas legados. |
 
 ## 8. Indicadores operativos
 
