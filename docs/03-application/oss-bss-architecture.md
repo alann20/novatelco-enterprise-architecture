@@ -40,6 +40,8 @@ El dominio OSS administrará las capacidades operativas y técnicas de los servi
 
 ## 4. Arquitectura OSS/BSS
 
+El diagrama representa la arquitectura de referencia OSS/BSS de NovaTelco, separando los sistemas comerciales (BSS), la capa de integración y los sistemas operativos (OSS). Para complementar la vista, conviene incorporar los flujos de eventos y la relación entre la gestión comercial, la provisión de servicios y la operación de red.
+
 ```mermaid
 flowchart TB
     subgraph BSS["Business Support Systems"]
