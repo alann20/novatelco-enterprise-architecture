@@ -183,6 +183,10 @@ flowchart TD
 
 ## 7. Estándares de modelado
 
+NovaTelco establecerá un conjunto de estándares y referencias para definir, estructurar, intercambiar, administrar y gobernar la información a lo largo de los dominios empresariales, comerciales y operativos. El enfoque estará alineado con TM Forum SID como referencia para el modelo de información de telecomunicaciones y TM Forum Open APIs / OpenAPI para la definición de contratos de integración. Se utilizarán modelos conceptuales, lógicos y físicos para mantener consistencia entre las necesidades del negocio y su implementación tecnológica.
+
+Definir criterios de calidad, gestión de metadatos, trazabilidad del linaje de datos y administración de información maestra. Los mecanismos de intercambio estarán respaldados por esquemas versionados, Schema Registry y Data Contracts, permitiendo establecer estructuras consistentes, validar compatibilidad entre productores y consumidores y reducir dependencias entre plataformas. Estos lineamientos facilitarán la interoperabilidad entre OSS, BSS, Data Platform y los servicios de analítica e inteligencia artificial.
+
 | Categoría | Estándar / Referencia |
 |---|---|
 | Information Model | TM Forum SID |
@@ -209,6 +213,9 @@ El modelo SID deberá evolucionar bajo un esquema de gobierno que permita contro
 | Architecture Review Board | Revisar decisiones de alto impacto. |
 
 ## 9. Indicadores
+NovaTelco establecerá indicadores para medir el nivel de alineación del modelo de información empresarial con TM Forum SID, la reutilización de entidades de negocio y la consistencia semántica entre los diferentes dominios. Estos indicadores permitirán evaluar la madurez del modelado de datos, identificar duplicidades e inconsistencias y verificar que las entidades y sus relaciones cuenten con responsables, definiciones y trazabilidad documentada.
+
+Se medirá el cumplimiento de los contratos de datos y la asignación de responsabilidades mediante Data Ownership, con el propósito de fortalecer la interoperabilidad entre OSS, BSS, plataformas de integración y servicios de datos. Cada indicador deberá contar con una fórmula de cálculo, fuente de información, responsable, periodicidad de medición y objetivo de cumplimiento.
 
 - Porcentaje de entidades alineadas con SID.
 - Número de entidades empresariales reutilizadas.
