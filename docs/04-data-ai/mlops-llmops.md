@@ -229,18 +229,20 @@ La selección tecnológica definitiva deberá evaluarse mediante criterios de in
 
 Los indicadores permitirán evaluar la eficiencia operativa, calidad, confiabilidad, seguridad y costo de los procesos MLOps y LLMOps. Su seguimiento proporcionará visibilidad sobre la frecuencia de despliegues, estabilidad de los modelos, desempeño de los pipelines, calidad de las respuestas generativas y consumo de recursos de inferencia. Estos resultados permitirán identificar oportunidades de optimización y establecer objetivos de mejora continua.
 
-- Model Deployment Frequency.
-- Model Rollback Rate.
-- Training Pipeline Success Rate.
-- Model Accuracy.
-- Data Drift Detection Rate.
-- Model Latency.
-- LLM Response Quality.
-- Groundedness Score.
-- Token Consumption.
-- Cost per Inference.
-- Prompt Version Adoption.
-- Guardrail Violation Rate.
+| KPI | Descripción | Fórmula de cálculo | Fuente de información | Frecuencia |
+|---|---|---|---|---|
+| Model Deployment Frequency | Mide la frecuencia de despliegues de nuevas versiones de modelos en producción. | Número de despliegues exitosos por periodo. | CI/CD, Model Registry, Deployment Logs. | Semanal / Mensual |
+| Model Rollback Rate | Mide el porcentaje de despliegues que requieren regresar a una versión anterior por fallas o degradación. | (Número de rollbacks / Total de despliegues) × 100. | CI/CD, Deployment Logs, Incident Management. | Mensual |
+| Training Pipeline Success Rate | Evalúa la proporción de ejecuciones de pipelines de entrenamiento que finalizan correctamente. | (Ejecuciones exitosas / Total de ejecuciones) × 100. | MLflow, Kubeflow, Airflow, Pipeline Logs. | Diario / Semanal |
+| Model Accuracy | Mide la proporción de predicciones correctas realizadas por un modelo respecto al total de predicciones evaluadas. | (Predicciones correctas / Total de predicciones) × 100. | Model Evaluation, MLflow, Validation Dataset. | Por versión / Mensual |
+| Data Drift Detection Rate | Mide la proporción de variables monitoreadas que presentan desviaciones significativas respecto a su distribución de referencia. | (Variables con drift detectado / Total de variables monitoreadas) × 100. | Data Observability, Evidently AI, Model Monitoring. | Diario / Semanal |
+| Model Latency | Mide el tiempo que tarda un modelo en procesar una solicitud y devolver una predicción. | Tiempo de respuesta por solicitud. Monitoreo de percentiles P50, P95 y P99. | Model Serving, API Gateway, OpenTelemetry. | Continuo |
+| LLM Response Quality | Evalúa la calidad de las respuestas generadas por un LLM considerando relevancia, coherencia, precisión y cumplimiento de criterios de evaluación. | (Respuestas que cumplen criterios de calidad / Total de respuestas evaluadas) × 100. | LLM Evaluation, Evaluation Frameworks, User Feedback. | Diario / Semanal |
+| Groundedness Score | Mide el grado en que las respuestas generadas están respaldadas por información recuperada de fuentes autorizadas. | Respuestas respaldadas por evidencia / Total de respuestas evaluadas. | RAG Evaluation, Vector Database, Knowledge Base. | Diario / Semanal |
+| Token Consumption | Monitorea el volumen de tokens utilizados durante las interacciones con modelos de lenguaje. | Tokens de entrada + Tokens de salida por periodo. | LLM Gateway, Model Usage Logs, Provider Metrics. | Diario / Mensual |
+| Cost per Inference | Calcula el costo promedio asociado a cada solicitud procesada por un modelo de IA. | Costo total de inferencia / Número total de inferencias. | Cloud Billing, LLM Gateway, AI Cost Monitoring. | Diario / Mensual |
+| Prompt Version Adoption | Mide el porcentaje de solicitudes procesadas mediante versiones de prompts aprobadas. | (Solicitudes con prompts aprobados / Total de solicitudes) × 100. | Prompt Registry, LLM Gateway, Application Logs. | Semanal / Mensual |
+| Guardrail Violation Rate | Mide el porcentaje de solicitudes o respuestas que infringen políticas de seguridad, privacidad y uso responsable de IA. | (Violaciones detectadas / Total de solicitudes evaluadas) × 100. | AI Guardrails, Security Logs, AI Observability, SIEM. | Continuo / Mensual |
 
 Cada indicador deberá contar con una definición, fórmula de cálculo, fuente de información, responsable, periodicidad de medición y objetivo de cumplimiento. Cuando corresponda, se deberán establecer umbrales diferenciados para modelos predictivos, aplicaciones generativas y agentes inteligentes.
 
