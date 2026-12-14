@@ -134,6 +134,8 @@ flowchart TD
 
 ## 7. Estrategia de racionalización
 
+La estrategia de racionalización del portafolio de aplicaciones de NovaTelco tiene como objetivo optimizar el ecosistema tecnológico, reducir la complejidad operativa, eliminar redundancias y asegurar que las inversiones estén alineadas con las prioridades estratégicas del negocio. Para ello, se adoptará un modelo de evaluación que permita determinar el tratamiento adecuado para cada aplicación en función de su valor empresarial, criticidad, costos de operación, nivel de obsolescencia, riesgos tecnológicos y alineación con la arquitectura objetivo. Las aplicaciones estratégicas que aporten ventajas competitivas recibirán inversiones bajo el enfoque Invest, mientras que aquellas con oportunidades de mejora evolucionarán mediante iniciativas de Modernize. El **enfoque Migrate** facilitará su transición hacia plataformas tecnológicas objetivo,  Replace permitirá sustituir soluciones obsoletas o que ya no respondan a las necesidades del negocio. **Consolidate** buscará unificar aplicaciones con funcionalidades duplicadas, Retire permitirá retirar aquellas que hayan perdido su valor o vigencia operativa, y Retain contemplará el mantenimiento temporal de soluciones que continúen siendo necesarias por dependencias funcionales, regulatorias o de negocio. La aplicación de estas estrategias estará respaldada por criterios de evaluación y decisiones arquitectónicas documentadas, con el propósito de construir un portafolio más eficiente, sostenible, interoperable y preparado para la transformación digital de NovaTelco.
+
 | Estrategia | Descripción |
 |---|---|
 | Invest | Invertir en aplicaciones estratégicas. |
@@ -149,7 +151,42 @@ flowchart TD
 Enterprise Architecture será responsable de mantener la visión integral del portafolio, mientras que los Application Owners y Technical Owners deberán garantizar la actualización de sus respectivas fichas.
 
 El Architecture Review Board revisará las iniciativas de alto impacto, excepciones tecnológicas y decisiones de racionalización.
+```mermaid
+flowchart TD
+    A["Enterprise Architecture"] --> B["Mantener la visión integral del Application Portfolio"]
+    A --> C["Definir estándares y lineamientos arquitectónicos"]
 
+    B --> D["Application Owners"]
+    B --> E["Technical Owners"]
+
+    D --> F["Actualizar fichas funcionales de aplicaciones"]
+    E --> G["Actualizar fichas técnicas de aplicaciones"]
+
+    F --> H["Application Portfolio Repository"]
+    G --> H
+
+    H --> I["Architecture Review Board (ARB)"]
+
+    I --> J{"¿Requiere revisión arquitectónica?"}
+
+    J -->|Alto impacto| K["Evaluar iniciativa"]
+    J -->|Excepción tecnológica| L["Evaluar excepción"]
+    J -->|Racionalización| M["Evaluar consolidación o retiro"]
+
+    K --> N["Validar alineación con arquitectura objetivo"]
+    L --> N
+    M --> N
+
+    N --> O{"¿Cumple los principios arquitectónicos?"}
+
+    O -->|Sí| P["Aprobar y registrar decisión"]
+    O -->|No| Q["Definir acciones correctivas o alternativa"]
+
+    P --> R["Actualizar arquitectura y ADR"]
+    Q --> R
+
+    R --> H
+```mermaid
 ## 9. Indicadores
 
 - Aplicaciones con propietario asignado.
