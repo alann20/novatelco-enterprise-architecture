@@ -191,6 +191,8 @@ flowchart TD
 ---
 ## 9. Indicadores
 
+El desempeño y la evolución del portafolio de aplicaciones de NovaTelco se medirán mediante un conjunto de indicadores clave de desempeño (KPIs) orientados a evaluar su nivel de gobierno, alineación estratégica, eficiencia operativa y madurez tecnológica. **Entre los principales indicadores se contempla el porcentaje de aplicaciones con responsables funcionales y técnicos asignados**, así como el nivel de alineación de las aplicaciones con las capacidades empresariales definidas en el modelo de arquitectura. También se supervisará el porcentaje de aplicaciones fuera de soporte, el número de integraciones punto a punto y la reducción de duplicidades funcionales, con el propósito de identificar riesgos tecnológicos y oportunidades de simplificación. Desde una perspectiva financiera, se evaluará el Total Cost of Ownership (TCO) para determinar el costo integral de operación, mantenimiento y evolución de las soluciones. Se dará seguimiento al avance de las iniciativas de modernización y al porcentaje de aplicaciones que cuentan con documentación arquitectónica vigente. Estos indicadores permitirán establecer líneas base, definir objetivos de mejora, monitorear la efectividad de la estrategia de racionalización y proporcionar información objetiva para la toma de decisiones del **Enterprise Architecture Governance y del Architecture Review Board (ARB)**.
+
 - Aplicaciones con propietario asignado.
 - Aplicaciones alineadas con capacidades empresariales.
 - Porcentaje de aplicaciones fuera de soporte.
