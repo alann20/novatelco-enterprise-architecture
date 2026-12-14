@@ -151,6 +151,7 @@ La estrategia de racionalización del portafolio de aplicaciones de NovaTelco ti
 Enterprise Architecture será responsable de mantener la visión integral del portafolio, mientras que los Application Owners y Technical Owners deberán garantizar la actualización de sus respectivas fichas.
 
 El Architecture Review Board revisará las iniciativas de alto impacto, excepciones tecnológicas y decisiones de racionalización.
+
 ```mermaid
 flowchart TD
     A["Enterprise Architecture"] --> B["Mantener la visión integral del Application Portfolio"]
@@ -186,7 +187,8 @@ flowchart TD
     Q --> R
 
     R --> H
-```mermaid
+```
+---
 ## 9. Indicadores
 
 - Aplicaciones con propietario asignado.
